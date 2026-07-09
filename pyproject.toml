@@ -1,0 +1,26 @@
+[project]
+name = "spatial-kg"
+version = "0.1.0"
+description = "Spatial Knowledge Graph and GraphRAG framework for explainable BIM and floor-plan compliance reasoning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "spatial_KG contributors" }]
+keywords = ["knowledge-graph", "graphrag", "neo4j", "bim", "ifc", "compliance", "llm"]
+
+dependencies = [
+    "neo4j",
+    "python-dotenv",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "networkx",
+    "pandas",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["kg_builder", "retrieval", "gnn", "evaluation", "backend"]

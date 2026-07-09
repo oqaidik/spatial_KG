@@ -1,0 +1,88 @@
+# Spatial Knowledge Graph and GraphRAG Framework for Explainable BIM and Floor-Plan Compliance Reasoning
+
+> **Status: Phase 0/1 — repository initialization, schema design, and minimal sample pipeline.**
+
+## Project Goal
+
+Build a research framework that represents BIM / floor-plan data as a **Neo4j spatial knowledge graph** and uses **GraphRAG** (graph-augmented retrieval with LLMs) to answer design-compliance questions with **explainable, graph-grounded evidence** — e.g. *"Why is this layout invalid?"* answered with an explicit path of rooms, requirements, and violations.
+
+## Research Motivation
+
+- LLMs and vector-only RAG struggle with **spatial and relational reasoning** (adjacency, connectivity, containment) and with **rule-based compliance checks** that require exact facts, not fuzzy similarity.
+- Building codes and design requirements are naturally **relational constraints** over building entities — a knowledge graph is the natural substrate.
+- Grounding LLM answers in explicit graph paths enables **auditable, low-hallucination explanations**, which matter for regulated AEC (Architecture, Engineering, Construction) workflows.
+
+## Target Architecture
+
+```
+IFC / floor-plan data ──► kg_builder ──► Neo4j spatial knowledge graph
+                                             │
+Regulations / requirements ──► DocumentChunk nodes + vector index
+                                             │
+User question ──► retrieval (vector | Cypher | hybrid GraphRAG) ──► LLM ──► grounded answer + graph evidence
+                                             │
+                     evaluation (benchmark QA)   gnn (layout classification, later)
+                                             │
+                          backend (FastAPI)  /  cloud (Docker, GCP, later)
+```
+
+## Main Technologies
+
+- **Neo4j** (graph database, Cypher, APOC)
+- **Python** (neo4j driver, FastAPI, networkx, pandas)
+- **GraphRAG**: hybrid vector + Cypher retrieval feeding an LLM (planned)
+- **IFC / BIM** parsing via IfcOpenShell (planned)
+- **GNNs** (PyTorch Geometric, planned) for layout validity classification
+- **GCP** deployment (planned)
+
+## Research Questions
+
+- **RQ1** — How can BIM/floor-plan entities, spatial relations, and design requirements be represented as a knowledge graph?
+- **RQ2** — Does GraphRAG improve compliance-question answering compared with vector-only RAG?
+- **RQ3** — Which retrieval strategy is more effective: vector-only, Cypher-only, or hybrid vector–Cypher GraphRAG?
+- **RQ4** — Can graph-grounded explanations reduce hallucination in LLM-based design validation?
+
+See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.md](docs/graph_schema.md).
+
+## Current Status
+
+- [x] Repository skeleton, docs, schema proposal
+- [x] Sample floor-plan graph (`kg_builder/sample_data.py`) with one intentional violation
+- [x] Neo4j loader (`kg_builder/load_to_neo4j.py`)
+- [x] Minimal FastAPI backend with placeholder endpoints
+- [x] Initial 5-question compliance benchmark
+- [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
+
+## Run Locally
+
+```bash
+# 1. Start Neo4j
+docker compose up -d
+
+# 2. Install dependencies
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 3. Configure environment
+cp .env.example .env    # then edit if needed
+
+# 4. Load the sample graph
+python -m kg_builder.load_to_neo4j
+
+# 5. Start the API
+uvicorn backend.main:app --reload
+# → http://localhost:8000/health
+```
+
+Neo4j Browser: http://localhost:7474 (default: `neo4j` / `password12345`).
+
+## Expected Paper Contribution
+
+1. A **reusable spatial KG schema** unifying BIM entities, spatial relations, design requirements, and regulation text.
+2. A **hybrid GraphRAG pipeline** (vector + Cypher) for compliance QA over floor plans.
+3. A **compliance-QA benchmark** with graph-grounded gold explanations.
+4. An **empirical comparison** of vector-only vs. Cypher-only vs. hybrid retrieval, including hallucination/faithfulness analysis (RQ2–RQ4).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

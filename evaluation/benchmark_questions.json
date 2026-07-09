@@ -1,0 +1,36 @@
+{
+  "version": "0.1",
+  "description": "Seed compliance-QA benchmark over the sample floor-plan graph. Each item will gain gold_evidence graph paths in Phase 3.",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Why is the sample layout invalid?",
+      "question_type": "explanatory",
+      "expected_answer": "The bedroom (7.5 m2) is below the 9.0 m2 minimum area required by MinBedroomArea (SAMPLE-CODE 4.2.1)."
+    },
+    {
+      "id": "Q2",
+      "question": "Which room violates the minimum area requirement?",
+      "question_type": "factual",
+      "expected_answer": "The Bedroom (R4)."
+    },
+    {
+      "id": "Q3",
+      "question": "Is the kitchen adjacent to the living room?",
+      "question_type": "relational",
+      "expected_answer": "Yes, Kitchen (R3) is ADJACENT_TO Living Room (R2)."
+    },
+    {
+      "id": "Q4",
+      "question": "Which requirement is violated by the bedroom?",
+      "question_type": "factual",
+      "expected_answer": "MinBedroomArea (REQ1): bedrooms must be at least 9.0 m2."
+    },
+    {
+      "id": "Q5",
+      "question": "What graph evidence supports the violation?",
+      "question_type": "explanatory",
+      "expected_answer": "Path: (Room Bedroom, area_m2=7.5)-[:VIOLATES]->(Requirement MinBedroomArea, threshold=9.0)-[:SUPPORTED_BY]->(RegulationClause SAMPLE-CODE 4.2.1)."
+    }
+  ]
+}
