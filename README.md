@@ -55,6 +55,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 2B**: DocumentChunk ingestion + Neo4j vector index + vector-only RAG baseline
 - [x] **Phase 2C**: Hybrid GraphRAG retrieval (vector + entity anchoring + Cypher expansion + evidence fusion, no LLM)
 - [x] **Phase 2D**: Evidence-grounded LLM answer generation with citations + automatic faithfulness checks (mock provider by default)
+- [x] **Phase 3A**: 30-question benchmark with gold evidence + quantitative evaluation framework (retrieval and answer metrics over all 7 conditions)
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -163,6 +164,16 @@ Additional API endpoints:
 | `/llm/cypher/ask` | POST | Cypher retrieval + LLM with `[G*]` citations |
 | `/llm/hybrid/ask` | POST | Hybrid GraphRAG + LLM with `[V*]`/`[G*]`/`[P*]` citations |
 | `/llm/status` | GET | Active provider and supported conditions |
+
+## Phase 3A: Quantitative evaluation framework
+
+The benchmark ([evaluation/benchmark_questions.json](evaluation/benchmark_questions.json)) now has **30 questions across 10 categories** with entity-level gold evidence (rooms, requirements, clauses, chunks, reasoning paths). A unified runner evaluates all 7 conditions and computes retrieval metrics (evidence precision/recall/F1, per-category hit rates) and answer metrics (citation validity, evidence coverage, abstention on unanswerable questions, keyword overlap). Runs fully offline with the mock provider. See [docs/evaluation_framework.md](docs/evaluation_framework.md).
+
+```bash
+python evaluation/run_full_evaluation.py
+```
+
+Results are saved to `evaluation/results/`: raw per-method outputs in `raw/`, aggregates in `full_evaluation_results.json`, `full_evaluation_table.csv`, and the readable `full_evaluation_summary.md`.
 
 ## Expected Paper Contribution
 
