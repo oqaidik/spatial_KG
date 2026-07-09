@@ -42,6 +42,22 @@ def cypher_llm_prompt(question: str, evidence_text: str) -> str:
     )
 
 
+def hybrid_abstention_prompt(question: str, evidence_text: str,
+                             confidence_score: float) -> str:
+    """Condition 4 when retrieval abstained: do NOT attempt an answer."""
+    return (
+        f"{GROUNDING_RULES}\n\n"
+        "The retrieval system abstained: its confidence "
+        f"({confidence_score}) is below the reliability threshold, and the "
+        "graph contains no matching evidence for this question.\n"
+        "Do NOT attempt to answer the question. State clearly that the "
+        "available evidence is insufficient. You may reference the weakly "
+        "related text chunks below (with [V*] citations) only to explain "
+        "what WAS retrieved, never to answer.\n\n"
+        f"{evidence_text}\n\nQuestion: {question}\n\nAnswer:"
+    )
+
+
 def hybrid_graphrag_prompt(question: str, evidence_text: str) -> str:
     """Condition 4: vector chunks + graph evidence + reasoning paths."""
     return (

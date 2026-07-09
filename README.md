@@ -56,6 +56,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 2C**: Hybrid GraphRAG retrieval (vector + entity anchoring + Cypher expansion + evidence fusion, no LLM)
 - [x] **Phase 2D**: Evidence-grounded LLM answer generation with citations + automatic faithfulness checks (mock provider by default)
 - [x] **Phase 3A**: 30-question benchmark with gold evidence + quantitative evaluation framework (retrieval and answer metrics over all 7 conditions)
+- [x] **Phase 3B**: Evaluation audit (macro + micro metrics), retrieval confidence scoring, calibrated abstention in hybrid GraphRAG, and abstention metrics
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -174,6 +175,16 @@ python evaluation/run_full_evaluation.py
 ```
 
 Results are saved to `evaluation/results/`: raw per-method outputs in `raw/`, aggregates in `full_evaluation_results.json`, `full_evaluation_table.csv`, and the readable `full_evaluation_summary.md`.
+
+## Phase 3B: Evaluation audit and calibrated abstention
+
+The evaluation now reports **macro and micro** precision/recall/F1 side by side (macro-F1 is the mean of per-question F1 values, so it legitimately differs from the F1 of the averaged P/R — both are reported to avoid ambiguity), plus grouped breakdowns by question type, reasoning type, and required capability. Hybrid GraphRAG scores each retrieval with a deterministic **confidence** (vector similarity, graph evidence, reasoning paths, entity anchoring; thresholds in [config/settings.py](config/settings.py)) and **abstains** on low-confidence questions instead of asserting weak evidence; the LLM layer respects the abstention. Abstention quality is measured (correct/false abstention, over-answer, coverage rates).
+
+```bash
+python evaluation/run_full_evaluation.py
+```
+
+Results now include macro + micro metrics, grouped metrics (`full_evaluation_by_{question_type,reasoning_type,capability}.csv`), confidence statistics, and abstention metrics.
 
 ## Expected Paper Contribution
 

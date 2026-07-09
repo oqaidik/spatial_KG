@@ -16,6 +16,7 @@ from llm.evidence_formatter import (
 )
 from llm.prompt_templates import (
     cypher_llm_prompt,
+    hybrid_abstention_prompt,
     hybrid_graphrag_prompt,
     llm_only_prompt,
     vector_rag_prompt,
@@ -103,8 +104,31 @@ def answer_with_hybrid_llm(question: str, top_k: int = 3) -> dict:
     provider = get_llm_provider()
     retrieval = answer_with_hybrid_graphrag(question, top_k=top_k)
     evidence_text, citations = format_hybrid_evidence(retrieval)
+
+    # Calibrated abstention (Phase 3B): when retrieval abstained, the LLM
+    # must not attempt an answer — it explains the insufficiency instead.
+    if retrieval.get("answer_type") == "insufficient_evidence":
+        confidence = retrieval.get("retrieval_confidence", {})
+        answer = provider.generate(
+            hybrid_abstention_prompt(
+                question, evidence_text, confidence.get("score", 0.0)
+            )
+        )
+        result = _package(
+            question, "hybrid_graphrag_llm", answer,
+            retrieval_context=retrieval, citations=citations,
+            provider=provider,
+            limitations=[
+                "Retrieval abstained (confidence below threshold); the LLM "
+                "was instructed not to answer.",
+                "Weak vector chunks are cited only as what was retrieved.",
+            ],
+        )
+        result["abstained"] = True
+        return result
+
     answer = provider.generate(hybrid_graphrag_prompt(question, evidence_text))
-    return _package(
+    result = _package(
         question, "hybrid_graphrag_llm", answer,
         retrieval_context=retrieval, citations=citations, provider=provider,
         limitations=[
@@ -112,3 +136,5 @@ def answer_with_hybrid_llm(question: str, top_k: int = 3) -> dict:
             "Mock provider by default; real-LLM results pending (Phase 3).",
         ],
     )
+    result["abstained"] = False
+    return result

@@ -17,6 +17,12 @@ TODO (Phase 2D+):
 - GNN-based reranking of candidate evidence subgraphs (Phase 4)
 """
 
+from config.settings import (
+    ENABLE_HYBRID_ABSTENTION,
+    HYBRID_CONFIDENCE_THRESHOLD,
+    HYBRID_PARTIAL_THRESHOLD,
+    VECTOR_SCORE_THRESHOLD,
+)
 from retrieval.cypher_retrieval import _node_evidence, _run, close_driver  # noqa: F401
 from retrieval.vector_rag import retrieve_relevant_chunks
 
@@ -83,8 +89,14 @@ def anchor_entities(question: str, chunks: list[dict]) -> dict:
         {name for kw, name in ROOM_KEYWORDS.items() if kw in q}
     )
     topics = [t for t in TOPIC_KEYWORDS if t in q]
-    chunk_ids = [c["chunk_id"] for c in chunks]
-    mentioned = _run(Q_CHUNK_MENTIONS, chunk_ids=chunk_ids)
+    # Only semantically relevant chunks may anchor entities via MENTIONS —
+    # otherwise weakly-related chunks drag unrelated graph evidence into
+    # every question (Phase 3B abstention fix).
+    chunk_ids = [
+        c["chunk_id"] for c in chunks
+        if float(c["score"]) >= VECTOR_SCORE_THRESHOLD
+    ]
+    mentioned = _run(Q_CHUNK_MENTIONS, chunk_ids=chunk_ids) if chunk_ids else []
     requirement_ids = sorted({row["requirement"]["id"] for row in mentioned})
     return {
         "rooms": room_names,
@@ -268,6 +280,63 @@ def _compose_answer(question: str, anchors: dict, expansion: dict,
 
 
 # ---------------------------------------------------------------------------
+# Retrieval confidence scoring (Phase 3B) — simple deterministic components
+# ---------------------------------------------------------------------------
+
+_CONFIDENCE_WEIGHTS = {
+    "vector_score": 0.3,
+    "graph_evidence_score": 0.3,
+    "reasoning_path_score": 0.2,
+    "question_entity_match_score": 0.2,
+}
+
+
+def score_retrieval_confidence(chunks: list[dict], anchors: dict,
+                               expansion: dict) -> dict:
+    """Deterministic confidence estimate for a hybrid retrieval trace.
+
+    Components (each in [0, 1]):
+    - vector_score: best chunk similarity relative to VECTOR_SCORE_THRESHOLD
+    - graph_evidence_score: 1 if any graph evidence was retrieved
+    - reasoning_path_score: 1 if any reasoning path was found
+    - question_entity_match_score: 1 if the question anchored to concrete
+      entities (rooms/requirements), 0.5 if only topic keywords matched
+    """
+    max_chunk_score = max((float(c["score"]) for c in chunks), default=0.0)
+    vector_score = min(max_chunk_score / VECTOR_SCORE_THRESHOLD, 1.0)
+    graph_score = 1.0 if expansion["graph_evidence"] else 0.0
+    path_score = 1.0 if expansion["reasoning_paths"] else 0.0
+    if anchors["rooms"] or anchors["requirements"]:
+        entity_score = 1.0
+    elif anchors["topics"]:
+        entity_score = 0.5
+    else:
+        entity_score = 0.0
+
+    components = {
+        "vector_score": round(vector_score, 4),
+        "graph_evidence_score": graph_score,
+        "reasoning_path_score": path_score,
+        "question_entity_match_score": entity_score,
+    }
+    score = round(
+        sum(_CONFIDENCE_WEIGHTS[k] * v for k, v in components.items()), 4
+    )
+
+    # Decision: strong overall evidence answers; a strongly relevant text
+    # chunk alone (regulation-context questions) yields a partial answer;
+    # weak everything abstains.
+    if score >= HYBRID_CONFIDENCE_THRESHOLD:
+        decision = "answer"
+    elif score >= HYBRID_PARTIAL_THRESHOLD or max_chunk_score >= VECTOR_SCORE_THRESHOLD:
+        decision = "partial_answer"
+    else:
+        decision = "insufficient_evidence"
+
+    return {"score": score, "components": components, "decision": decision}
+
+
+# ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
 
@@ -280,15 +349,57 @@ def hybrid_retrieve(question: str, top_k: int = 3) -> dict:
 
 
 def answer_with_hybrid_graphrag(question: str, top_k: int = 3) -> dict:
-    """Full hybrid GraphRAG retrieval with deterministic evidence fusion."""
+    """Full hybrid GraphRAG retrieval with deterministic evidence fusion and
+    calibrated abstention (Phase 3B).
+
+    When confidence is below the abstention threshold (and abstention is
+    enabled), the result is marked `insufficient_evidence`; retrieved chunks
+    are kept for analysis but graph evidence/paths are not asserted.
+    """
     trace = hybrid_retrieve(question, top_k=top_k)
     chunks, anchors, expansion = (
         trace["chunks"], trace["anchors"], trace["expansion"]
     )
+    confidence = score_retrieval_confidence(chunks, anchors, expansion)
+
+    if (
+        ENABLE_HYBRID_ABSTENTION
+        and confidence["decision"] == "insufficient_evidence"
+    ):
+        return {
+            "question": question,
+            "answer_type": "insufficient_evidence",
+            "answer": (
+                "The current graph and retrieved document chunks do not "
+                "provide enough evidence to answer this question reliably."
+            ),
+            "retrieval_confidence": confidence,
+            "anchored_entities": anchors,
+            "vector_context": [
+                {
+                    "chunk_id": c["chunk_id"],
+                    "score": round(float(c["score"]), 4),
+                    "section": c["section"],
+                    "text": c["text"],
+                }
+                for c in chunks
+            ],
+            "graph_evidence": [],
+            "reasoning_paths": [],
+            "cypher_used": expansion["cypher_used"],
+            "limitations": [
+                "The system abstained: retrieval confidence "
+                f"{confidence['score']} is below the abstention threshold.",
+                "Retrieved chunks are kept for analysis only and are not "
+                "asserted as supporting evidence.",
+            ],
+        }
+
     return {
         "question": question,
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": _compose_answer(question, anchors, expansion, chunks),
+        "retrieval_confidence": confidence,
         "anchored_entities": anchors,
         "vector_context": [
             {

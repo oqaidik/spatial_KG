@@ -7,12 +7,19 @@
         "question": "Why is the sample layout invalid?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.5.3 (CHUNK_10); 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08).",
+        "retrieval_confidence": {
+          "score": 0.8597,
+          "components": {
+            "vector_score": 0.8656,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
-          "requirements": [
-            "REQ1",
-            "REQ2"
-          ],
+          "requirements": [],
           "topics": [
             "invalid"
           ]
@@ -65,15 +72,6 @@
               "code": "SAMPLE-CODE 4.2.1",
               "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
             }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ2",
-            "properties": {
-              "applies_to": "kitchen",
-              "name": "KitchenAdjacentLiving",
-              "description": "The kitchen should be adjacent to the living room."
-            }
           }
         ],
         "reasoning_paths": [
@@ -89,7 +87,7 @@
           }
         ],
         "cypher_used": [
-          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (v:Violation)-[:VIOLATES|CONTAINS*0..1]-(q)\nRETURN q AS requirement, room, clause, collect(DISTINCT v) AS violations"
+          "MATCH (room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nRETURN q AS requirement, room, clause, [] AS violations"
         ],
         "limitations": [
           "This phase performs retrieval and deterministic evidence fusion only.",
@@ -104,6 +102,16 @@
         "question": "Explain the compliance problem with the bedroom in this layout.",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.1 (CHUNK_01); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
@@ -254,12 +262,20 @@
         "question": "What makes this floor plan non-compliant with the building requirements?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [
-            "REQ1",
-            "REQ2",
-            "REQ3"
+            "REQ1"
           ],
           "topics": []
         },
@@ -311,24 +327,6 @@
               "code": "SAMPLE-CODE 4.2.1",
               "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
             }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ2",
-            "properties": {
-              "applies_to": "kitchen",
-              "name": "KitchenAdjacentLiving",
-              "description": "The kitchen should be adjacent to the living room."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
-            }
           }
         ],
         "reasoning_paths": [
@@ -359,6 +357,16 @@
         "question": "Which room violates the minimum area requirement?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [
@@ -447,6 +455,16 @@
         "question": "Is the bedroom area above or below the minimum bedroom area threshold?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.3.2 (CHUNK_05); 4.4.1 (CHUNK_06).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
@@ -587,6 +605,16 @@
         "question": "Does the living room satisfy the 9 square metre minimum area rule for habitable rooms?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07); 4.3.1 (CHUNK_04).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Living Room"
@@ -777,14 +805,23 @@
         "question": "Is the kitchen adjacent to the living room?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Kitchen and Living Room are adjacent. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Kitchen",
             "Living Room"
           ],
           "requirements": [
-            "REQ2",
-            "REQ3"
+            "REQ2"
           ],
           "topics": [
             "adjacent"
@@ -818,15 +855,6 @@
               "applies_to": "kitchen",
               "name": "KitchenAdjacentLiving",
               "description": "The kitchen should be adjacent to the living room."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
             }
           },
           {
@@ -974,6 +1002,16 @@
         "question": "Is the bedroom adjacent to the bathroom?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bathroom and Bedroom are adjacent. Retrieved regulation context: 4.2.3 (CHUNK_03); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bathroom",
@@ -1140,14 +1178,23 @@
         "question": "Is the entrance adjacent to the kitchen?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Entrance and Kitchen are NOT adjacent. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.3.2 (CHUNK_05); 4.4.1 (CHUNK_06).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Entrance",
             "Kitchen"
           ],
           "requirements": [
-            "REQ2",
-            "REQ3"
+            "REQ2"
           ],
           "topics": [
             "adjacent"
@@ -1181,15 +1228,6 @@
               "applies_to": "kitchen",
               "name": "KitchenAdjacentLiving",
               "description": "The kitchen should be adjacent to the living room."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
             }
           },
           {
@@ -1271,6 +1309,16 @@
         "question": "Is the entrance adjacent to the living room?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Entrance and Living Room are adjacent. Retrieved regulation context: 4.3.2 (CHUNK_05); 4.4.1 (CHUNK_06); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Entrance",
@@ -1458,6 +1506,16 @@
         "question": "Which requirement is violated by the bedroom?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.1 (CHUNK_01); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
@@ -1598,6 +1656,16 @@
         "question": "What does the MinBedroomArea requirement demand?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
@@ -1728,6 +1796,16 @@
         "question": "Which formalized requirement applies to the kitchen in this project?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.2.2 (CHUNK_02); 4.3.2 (CHUNK_05); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Kitchen"
@@ -1821,12 +1899,19 @@
         "question": "What graph evidence supports the violation?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 0.8698,
+          "components": {
+            "vector_score": 0.8993,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
-          "requirements": [
-            "REQ2",
-            "REQ3"
-          ],
+          "requirements": [],
           "topics": [
             "violation",
             "evidence"
@@ -1853,24 +1938,6 @@
           }
         ],
         "graph_evidence": [
-          {
-            "node_label": "Requirement",
-            "id": "REQ2",
-            "properties": {
-              "applies_to": "kitchen",
-              "name": "KitchenAdjacentLiving",
-              "description": "The kitchen should be adjacent to the living room."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
-            }
-          },
           {
             "node_label": "Requirement",
             "id": "REQ1",
@@ -1913,7 +1980,6 @@
           }
         ],
         "cypher_used": [
-          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (v:Violation)-[:VIOLATES|CONTAINS*0..1]-(q)\nRETURN q AS requirement, room, clause, collect(DISTINCT v) AS violations",
           "MATCH (room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nRETURN q AS requirement, room, clause, [] AS violations"
         ],
         "limitations": [
@@ -1929,13 +1995,22 @@
         "question": "Which regulation clause supports the MinBedroomArea requirement?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06); 4.5.1 (CHUNK_08).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
           ],
           "requirements": [
-            "REQ1",
-            "REQ3"
+            "REQ1"
           ],
           "topics": []
         },
@@ -1986,15 +2061,6 @@
             "properties": {
               "code": "SAMPLE-CODE 4.2.1",
               "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
             }
           },
           {
@@ -2069,11 +2135,19 @@
         "question": "Trace the full evidence chain from the violating room to the regulation text.",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 0.8765,
+          "components": {
+            "vector_score": 0.9216,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
-          "requirements": [
-            "REQ3"
-          ],
+          "requirements": [],
           "topics": [
             "evidence"
           ]
@@ -2099,15 +2173,6 @@
           }
         ],
         "graph_evidence": [
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
-            }
-          },
           {
             "node_label": "Requirement",
             "id": "REQ1",
@@ -2150,7 +2215,6 @@
           }
         ],
         "cypher_used": [
-          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (v:Violation)-[:VIOLATES|CONTAINS*0..1]-(q)\nRETURN q AS requirement, room, clause, collect(DISTINCT v) AS violations",
           "MATCH (room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nRETURN q AS requirement, room, clause, [] AS violations"
         ],
         "limitations": [
@@ -2166,6 +2230,16 @@
         "question": "Which rooms are adjacent to the living room?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.3.2 (CHUNK_05); 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Living Room"
@@ -2366,6 +2440,16 @@
         "question": "Which rooms are directly connected to the living room by a passable opening?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.3.2 (CHUNK_05); 4.4.1 (CHUNK_06); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Living Room"
@@ -2534,6 +2618,16 @@
         "question": "Which rooms are adjacent to the bedroom?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.1 (CHUNK_01); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
@@ -2686,6 +2780,16 @@
         "question": "What is the minimum clear opening width required for internal doors?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.4.2 (CHUNK_07); 4.3.1 (CHUNK_04); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 0.3,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 0.0,
+            "reasoning_path_score": 0.0,
+            "question_entity_match_score": 0.0
+          },
+          "decision": "partial_answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [],
@@ -2727,6 +2831,16 @@
         "question": "What does the daylight requirement say about windows in habitable rooms?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.3.1 (CHUNK_04); 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [
@@ -2814,6 +2928,16 @@
         "question": "How much enclosed storage space must a dwelling provide?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.5.1 (CHUNK_08); 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [
@@ -2899,14 +3023,23 @@
         "question": "Does the layout satisfy the kitchen adjacency clause requiring the kitchen to adjoin the living or dining area?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Kitchen and Living Room are adjacent. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Kitchen",
             "Living Room"
           ],
           "requirements": [
-            "REQ2",
-            "REQ3"
+            "REQ2"
           ],
           "topics": [
             "adjacency"
@@ -2940,15 +3073,6 @@
               "applies_to": "kitchen",
               "name": "KitchenAdjacentLiving",
               "description": "The kitchen should be adjacent to the living room."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
             }
           },
           {
@@ -3096,6 +3220,16 @@
         "question": "Does the entrance comply with the rule that it must connect to a circulation space rather than opening into a bedroom or bathroom?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.3.2 (CHUNK_05); 4.5.2 (CHUNK_09); 4.4.2 (CHUNK_07).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bathroom",
@@ -3274,6 +3408,16 @@
         "question": "Is the bathroom reachable without passing through the bedroom, as the privacy separation rule requires?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.3 (CHUNK_03); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bathroom",
@@ -3438,14 +3582,21 @@
       "question_id": "Q026",
       "result": {
         "question": "Does the garage comply with the parking requirements?",
-        "answer_type": "hybrid_graphrag_retrieval",
-        "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05); 4.2.1 (CHUNK_01).",
+        "answer_type": "insufficient_evidence",
+        "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+        "retrieval_confidence": {
+          "score": 0.2578,
+          "components": {
+            "vector_score": 0.8594,
+            "graph_evidence_score": 0.0,
+            "reasoning_path_score": 0.0,
+            "question_entity_match_score": 0.0
+          },
+          "decision": "insufficient_evidence"
+        },
         "anchored_entities": {
           "rooms": [],
-          "requirements": [
-            "REQ1",
-            "REQ3"
-          ],
+          "requirements": [],
           "topics": []
         },
         "vector_context": [
@@ -3468,64 +3619,12 @@
             "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
           }
         ],
-        "graph_evidence": [
-          {
-            "node_label": "Requirement",
-            "id": "REQ1",
-            "properties": {
-              "unit": "m2",
-              "applies_to": "bedroom",
-              "name": "MinBedroomArea",
-              "description": "Bedrooms must have a floor area of at least 9.0 m2.",
-              "threshold": 9.0
-            }
-          },
-          {
-            "node_label": "Room",
-            "id": "R4",
-            "properties": {
-              "area_m2": 7.5,
-              "name": "Bedroom",
-              "type": "bedroom"
-            }
-          },
-          {
-            "node_label": "RegulationClause",
-            "id": "CL1",
-            "properties": {
-              "code": "SAMPLE-CODE 4.2.1",
-              "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
-            }
-          }
-        ],
-        "reasoning_paths": [
-          {
-            "path_type": "room_violation_requirement_clause",
-            "path": [
-              "Room:R4",
-              "VIOLATES",
-              "Requirement:REQ1",
-              "SUPPORTED_BY",
-              "RegulationClause:CL1"
-            ]
-          }
-        ],
-        "cypher_used": [
-          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (v:Violation)-[:VIOLATES|CONTAINS*0..1]-(q)\nRETURN q AS requirement, room, clause, collect(DISTINCT v) AS violations"
-        ],
+        "graph_evidence": [],
+        "reasoning_paths": [],
+        "cypher_used": [],
         "limitations": [
-          "This phase performs retrieval and deterministic evidence fusion only.",
-          "No LLM answer generation is used yet.",
-          "The answer template is deterministic."
+          "The system abstained: retrieval confidence 0.2578 is below the abstention threshold.",
+          "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
         ]
       }
     },
@@ -3535,13 +3634,22 @@
         "question": "What is the glazed window area of the bedroom?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.3.1 (CHUNK_04); 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
           ],
           "requirements": [
-            "REQ1",
-            "REQ3"
+            "REQ1"
           ],
           "topics": []
         },
@@ -3592,15 +3700,6 @@
             "properties": {
               "code": "SAMPLE-CODE 4.2.1",
               "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ3",
-            "properties": {
-              "applies_to": "bathroom",
-              "name": "BathroomAccessible",
-              "description": "Every bathroom must be reachable without passing through a bedroom."
             }
           },
           {
@@ -3675,6 +3774,16 @@
         "question": "Are the rooms on the second floor compliant?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.5.3 (CHUNK_10); 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [
@@ -3780,13 +3889,22 @@
         "question": "What is the floor area of the bedroom?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [
             "Bedroom"
           ],
           "requirements": [
-            "REQ1",
-            "REQ2"
+            "REQ1"
           ],
           "topics": []
         },
@@ -3837,15 +3955,6 @@
             "properties": {
               "code": "SAMPLE-CODE 4.2.1",
               "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
-            }
-          },
-          {
-            "node_label": "Requirement",
-            "id": "REQ2",
-            "properties": {
-              "applies_to": "kitchen",
-              "name": "KitchenAdjacentLiving",
-              "description": "The kitchen should be adjacent to the living room."
             }
           },
           {
@@ -3920,6 +4029,16 @@
         "question": "How many rooms does the ground floor contain?",
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": "Retrieved regulation context: 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
         "anchored_entities": {
           "rooms": [],
           "requirements": [

@@ -1,17 +1,22 @@
-"""Unified quantitative evaluation over all 7 methods (Phase 3A).
+"""Unified quantitative evaluation over all 7 methods (Phase 3A/3B).
 
 Usage (Neo4j running, sample graph + chunks loaded; mock LLM by default):
     python evaluation/run_full_evaluation.py
 
 Outputs:
-    evaluation/results/raw/<method>.json          raw method outputs
+    evaluation/results/raw/<method>.json
     evaluation/results/full_evaluation_results.json
     evaluation/results/full_evaluation_summary.md
     evaluation/results/full_evaluation_table.csv
+    evaluation/results/full_evaluation_by_question_type.csv
+    evaluation/results/full_evaluation_by_reasoning_type.csv
+    evaluation/results/full_evaluation_by_capability.csv
 
-TODO (Phase 3B): real-provider runs (LLM_PROVIDER=anthropic), answer
-accuracy via LLM-as-judge validated against human labels, significance
-testing across multiple runs.
+Phase 3B: macro AND micro retrieval metrics, retrieval-confidence
+statistics, abstention metrics, and per-category grouped reporting.
+
+TODO (Phase 3C): real-provider runs (LLM_PROVIDER=anthropic), claim-level
+faithfulness via LLM-as-judge validated against human labels.
 """
 
 import csv
@@ -23,9 +28,13 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from evaluation.abstention_metrics import (  # noqa: E402
+    compute_abstention_metrics,
+    is_abstention,
+    is_unanswerable,
+)
 from evaluation.answer_metrics import compute_answer_metrics  # noqa: E402
 from evaluation.method_registry import (  # noqa: E402
-    LLM_METHODS,
     METHODS,
     RETRIEVAL_METHODS,
     answer_of,
@@ -36,7 +45,8 @@ BENCHMARK_PATH = ROOT / "evaluation" / "benchmark_questions.json"
 RESULTS_DIR = ROOT / "evaluation" / "results"
 RAW_DIR = RESULTS_DIR / "raw"
 
-RETRIEVAL_METRIC_KEYS = [
+# Macro = per-question metric averaged over applicable questions.
+MACRO_METRIC_KEYS = [
     "evidence_precision", "evidence_recall", "evidence_f1",
     "room_hit_rate", "requirement_hit_rate", "clause_hit_rate",
     "document_chunk_hit_rate", "reasoning_path_hit_rate",
@@ -46,6 +56,12 @@ ANSWER_METRIC_KEYS = [
     "admits_insufficient_evidence_when_needed", "keyword_overlap",
     "unsupported_citation_count",
 ]
+CAPABILITY_KEYS = [
+    "requires_text_context", "requires_graph_context",
+    "requires_reasoning_path", "requires_spatial_validation",
+]
+GROUP_METRICS = ["evidence_precision", "evidence_recall", "evidence_f1",
+                 "reasoning_path_hit_rate", "keyword_overlap"]
 
 
 def _avg(values):
@@ -53,100 +69,241 @@ def _avg(values):
     return round(mean(vals), 4) if vals else None
 
 
+def _micro(counts: list[dict]) -> dict:
+    """Micro-averaged P/R/F1: pool item counts over all questions first."""
+    tp = sum(c["true_positives"] for c in counts)
+    retrieved = sum(c["retrieved"] for c in counts)
+    gold = sum(c["gold"] for c in counts)
+    precision = tp / retrieved if retrieved else None
+    recall = tp / gold if gold else None
+    if precision is not None and recall is not None and (precision + recall) > 0:
+        f1 = 2 * precision * recall / (precision + recall)
+    elif precision is not None and recall is not None:
+        f1 = 0.0
+    else:
+        f1 = None
+    rnd = lambda x: round(x, 4) if x is not None else None  # noqa: E731
+    return {
+        "micro_precision": rnd(precision),
+        "micro_recall": rnd(recall),
+        "micro_f1": rnd(f1),
+    }
+
+
+def _confidence_of(result: dict):
+    confidence = result.get("retrieval_confidence")
+    if confidence is None and isinstance(result.get("retrieval_context"), dict):
+        confidence = result["retrieval_context"].get("retrieval_confidence")
+    return confidence
+
+
 def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
     per_question = []
     raw_outputs = []
+    abstention_records = []
+    confidence_scores = []
+    decisions = {"answer": 0, "partial_answer": 0, "insufficient_evidence": 0}
+
     for q in questions:
         try:
             result = run_fn(q["question"])
-        except Exception as exc:  # keep the sweep running; record the failure
+        except Exception as exc:
             result = {"error": f"{type(exc).__name__}: {exc}"}
         raw_outputs.append({"question_id": q["question_id"], "result": result})
 
-        record = {"question_id": q["question_id"], "question_type": q["question_type"]}
+        answer = answer_of(result)
+        record = {
+            "question_id": q["question_id"],
+            "question_type": q["question_type"],
+            "reasoning_type": q.get("reasoning_type"),
+            "expected_capabilities": q.get("expected_capabilities", {}),
+        }
         if method in RETRIEVAL_METHODS and "error" not in result:
             record["retrieval"] = compute_retrieval_metrics(q["gold_evidence"], result)
         record["answer"] = compute_answer_metrics(
-            answer_of(result), result.get("citations") or {}, q
+            answer, result.get("citations") or {}, q
         )
+        abstained = is_abstention(result, answer)
+        record["abstained"] = abstained
+        abstention_records.append(
+            {"unanswerable": is_unanswerable(q), "abstained": abstained}
+        )
+        confidence = _confidence_of(result)
+        if confidence:
+            record["retrieval_confidence"] = confidence
+            confidence_scores.append(confidence["score"])
+            decisions[confidence["decision"]] = decisions.get(confidence["decision"], 0) + 1
         per_question.append(record)
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     with open(RAW_DIR / f"{method}.json", "w", encoding="utf-8") as f:
         json.dump({"method": method, "outputs": raw_outputs}, f, indent=2)
 
-    aggregates = {}
-    for key in RETRIEVAL_METRIC_KEYS:
-        aggregates[key] = _avg(
-            r.get("retrieval", {}).get(key) for r in per_question
+    # Macro aggregates (per-question average over applicable questions)
+    aggregates = {
+        f"macro_{k.replace('evidence_', '')}" if k.startswith("evidence_") else k: _avg(
+            r.get("retrieval", {}).get(k) for r in per_question
         )
+        for k in MACRO_METRIC_KEYS
+    }
+    # Micro aggregates (pooled counts)
+    counts = [
+        r["retrieval"]["counts"] for r in per_question if "retrieval" in r
+    ]
+    aggregates.update(
+        _micro(counts) if counts
+        else {"micro_precision": None, "micro_recall": None, "micro_f1": None}
+    )
     for key in ANSWER_METRIC_KEYS:
         aggregates[key] = _avg(r["answer"].get(key) for r in per_question)
 
-    return {"per_question": per_question, "aggregates": aggregates}
+    return {
+        "per_question": per_question,
+        "aggregates": aggregates,
+        "abstention": compute_abstention_metrics(abstention_records),
+        "confidence": {
+            "mean_score": _avg(confidence_scores),
+            "n_scored": len(confidence_scores),
+            "decisions": decisions,
+        },
+    }
 
 
-def write_csv(evaluations: dict, path: Path) -> None:
-    keys = RETRIEVAL_METRIC_KEYS + ANSWER_METRIC_KEYS
+# ---------------------------------------------------------------------------
+# Grouped reporting
+# ---------------------------------------------------------------------------
+
+def _grouped_rows(evaluations: dict, group_fn) -> list[dict]:
+    rows = []
+    for method, data in evaluations.items():
+        groups = {}
+        for record in data["per_question"]:
+            for group in group_fn(record):
+                groups.setdefault(group, []).append(record)
+        for group, records in sorted(groups.items()):
+            row = {"method": method, "group": group, "n_questions": len(records)}
+            for metric in GROUP_METRICS:
+                values = [
+                    r.get("retrieval", {}).get(metric)
+                    if metric != "keyword_overlap"
+                    else r["answer"].get(metric)
+                    for r in records
+                ]
+                row[metric] = _avg(values)
+            row["abstention_rate"] = _avg(
+                1.0 if r["abstained"] else 0.0 for r in records
+            )
+            rows.append(row)
+    return rows
+
+
+def _write_group_csv(rows: list[dict], path: Path) -> None:
+    if not rows:
+        return
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def write_main_csv(evaluations: dict, path: Path) -> None:
+    sample = next(iter(evaluations.values()))
+    keys = list(sample["aggregates"].keys())
+    abst_keys = ["abstention_rate", "correct_abstention_rate",
+                 "false_abstention_rate", "over_answer_rate",
+                 "answer_coverage_rate"]
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["method"] + keys)
+        writer.writerow(["method"] + keys + abst_keys + ["mean_confidence"])
         for method, data in evaluations.items():
             writer.writerow(
-                [method] + [data["aggregates"].get(k, "") for k in keys]
+                [method]
+                + [data["aggregates"].get(k, "") for k in keys]
+                + [data["abstention"].get(k, "") for k in abst_keys]
+                + [data["confidence"]["mean_score"]]
             )
 
 
 def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
-    core = [
-        "evidence_precision", "evidence_recall", "evidence_f1",
-        "reasoning_path_hit_rate", "citation_validity",
-        "admits_insufficient_evidence_when_needed", "keyword_overlap",
-    ]
+    fmt = lambda v: "-" if v is None else f"{v}"  # noqa: E731
+    core = ["macro_precision", "macro_recall", "macro_f1",
+            "micro_precision", "micro_recall", "micro_f1",
+            "reasoning_path_hit_rate", "citation_validity"]
+    abst = ["abstention_rate", "correct_abstention_rate",
+            "false_abstention_rate", "over_answer_rate", "answer_coverage_rate"]
+
     lines = [
-        "# Full Evaluation Summary (Phase 3A)",
+        "# Full Evaluation Summary (Phase 3B)",
         "",
-        f"Benchmark: **{n_questions} questions** across 10 categories "
-        "(violation explanation, area checks, adjacency, requirement lookup, "
-        "evidence tracing, graph neighborhoods, regulation context, hybrid "
-        "text-vs-graph comparisons, insufficient-evidence probes, factual "
-        "graph queries).",
+        f"Benchmark: **{n_questions} questions** across 10 categories, including "
+        "3 deliberately unanswerable (insufficient-evidence) probes.",
         "",
         "LLM provider: mock (deterministic) unless LLM_PROVIDER is set.",
         "",
-        "## Method comparison (averages over applicable questions)",
+        "## Macro vs. micro metrics",
+        "",
+        "- **Macro**: metric computed per question, then averaged over questions "
+        "where it applies (questions without gold/retrieved items are excluded).",
+        "- **Micro**: evidence items pooled over ALL questions first, then "
+        "precision/recall/F1 computed once globally.",
+        "- Macro-F1 is the average of per-question F1 values, NOT the F1 of the "
+        "average precision and recall — the two can legitimately differ, and "
+        "both are reported to avoid ambiguity.",
+        "",
+        "## Method comparison",
         "",
         "| Method | " + " | ".join(core) + " |",
         "|---|" + "---|" * len(core),
     ]
     for method, data in evaluations.items():
-        row = [
-            "-" if data["aggregates"].get(k) is None else f"{data['aggregates'][k]}"
-            for k in core
-        ]
-        lines.append(f"| {method} | " + " | ".join(row) + " |")
+        lines.append(
+            f"| {method} | "
+            + " | ".join(fmt(data["aggregates"].get(k)) for k in core) + " |"
+        )
+
+    lines += [
+        "",
+        "## Abstention and confidence (RQ4)",
+        "",
+        "| Method | " + " | ".join(abst) + " | mean_confidence | decisions |",
+        "|---|" + "---|" * (len(abst) + 2),
+    ]
+    for method, data in evaluations.items():
+        decisions = data["confidence"]["decisions"]
+        decisions_str = (
+            f"a:{decisions.get('answer', 0)} p:{decisions.get('partial_answer', 0)} "
+            f"i:{decisions.get('insufficient_evidence', 0)}"
+            if data["confidence"]["n_scored"] else "-"
+        )
+        lines.append(
+            f"| {method} | "
+            + " | ".join(fmt(data["abstention"].get(k)) for k in abst)
+            + f" | {fmt(data['confidence']['mean_score'])} | {decisions_str} |"
+        )
 
     lines += [
         "",
         "## Expected hallucination risk notes",
         "",
-        "- `llm_only` has no grounding: any design-specific claim is unverifiable;",
-        "  it defines the hallucination-risk ceiling for RQ4.",
-        "- `vector_*` conditions retrieve rules but not instance facts; fluent",
-        "  answers over rules invite guessing about the actual layout.",
-        "- `cypher_*` and `hybrid_*` conditions ground claims in verified graph",
-        "  facts; hybrid additionally cites regulation text, giving the lowest",
-        "  expected risk with full rule coverage.",
+        "- `llm_only` has no grounding; it defines the risk ceiling for RQ4.",
+        "- `vector_*` conditions retrieve rules but not instance facts.",
+        "- `hybrid_*` conditions now include calibrated abstention: low-confidence "
+        "retrieval yields an explicit `insufficient_evidence` result instead of "
+        "asserting weak evidence — the direct mechanism for hallucination control.",
         "",
         "## Limitations of this automatic evaluation",
         "",
-        "- Keyword overlap measures lexical, not semantic, similarity.",
-        "- Citation validity checks id bookkeeping, not whether the cited item",
-        "  actually supports the claim (claim-level faithfulness is Phase 3B).",
-        "- The default mock provider produces templated answers; all",
-        "  paper-facing numbers must come from real providers.",
-        "- Single sample layout; results must be replicated on multiple",
-        "  IFC-derived graphs (Phase 3B/4).",
+        "- Keyword overlap is lexical, not semantic.",
+        "- Citation validity checks id bookkeeping, not claim support "
+        "(claim-level faithfulness is Phase 3C).",
+        "- Confidence scoring is deterministic and hand-weighted; thresholds "
+        "(config/settings.py) are calibrated on this single layout only.",
+        "- Mock-provider answers are templates; paper-facing numbers require "
+        "real providers.",
+        "",
+        "Grouped results: `full_evaluation_by_question_type.csv`, "
+        "`full_evaluation_by_reasoning_type.csv`, "
+        "`full_evaluation_by_capability.csv`.",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -169,24 +326,33 @@ def main() -> None:
         close_vector()
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    results_path = RESULTS_DIR / "full_evaluation_results.json"
-    with open(results_path, "w", encoding="utf-8") as f:
-        json.dump(
-            {"n_questions": len(questions), "methods": evaluations}, f, indent=2
-        )
-    write_csv(evaluations, RESULTS_DIR / "full_evaluation_table.csv")
-    write_summary_md(
-        evaluations, len(questions), RESULTS_DIR / "full_evaluation_summary.md"
+    with open(RESULTS_DIR / "full_evaluation_results.json", "w", encoding="utf-8") as f:
+        json.dump({"n_questions": len(questions), "methods": evaluations}, f, indent=2)
+
+    write_main_csv(evaluations, RESULTS_DIR / "full_evaluation_table.csv")
+    write_summary_md(evaluations, len(questions),
+                     RESULTS_DIR / "full_evaluation_summary.md")
+
+    _write_group_csv(
+        _grouped_rows(evaluations, lambda r: [r["question_type"]]),
+        RESULTS_DIR / "full_evaluation_by_question_type.csv",
+    )
+    _write_group_csv(
+        _grouped_rows(evaluations, lambda r: [r.get("reasoning_type") or "unknown"]),
+        RESULTS_DIR / "full_evaluation_by_reasoning_type.csv",
+    )
+    _write_group_csv(
+        _grouped_rows(
+            evaluations,
+            lambda r: [
+                key for key in CAPABILITY_KEYS
+                if r.get("expected_capabilities", {}).get(key)
+            ] or ["no_capability_required"],
+        ),
+        RESULTS_DIR / "full_evaluation_by_capability.csv",
     )
 
-    print("Wrote:")
-    for name in (
-        "full_evaluation_results.json",
-        "full_evaluation_table.csv",
-        "full_evaluation_summary.md",
-    ):
-        print(f"  evaluation/results/{name}")
-    print(f"  evaluation/results/raw/<method>.json ({len(evaluations)} methods)")
+    print("Wrote results to evaluation/results/ (json, md, 4 csv files, raw/).")
 
 
 if __name__ == "__main__":

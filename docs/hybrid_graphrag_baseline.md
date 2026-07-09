@@ -25,6 +25,10 @@ Pipeline: **(A) vector retrieval → (B) entity anchoring → (C) graph expansio
 
 This is the **proposed method's retrieval layer**. The paper's method section will present the four-step pipeline; the experiments will compare it (with and without LLM generation on top) against the vector-only and Cypher-only conditions. Keeping Phase 2C deterministic means the retrieval contribution is measurable independently of any LLM.
 
+## Confidence scoring and calibrated abstention (Phase 3B)
+
+Each retrieval trace is scored with a deterministic confidence combining four components: best vector-chunk similarity, presence of graph evidence, presence of reasoning paths, and question-entity anchoring. Below the abstention threshold the pipeline returns `answer_type: "insufficient_evidence"` with an honest refusal — retrieved chunks stay in the output for analysis but are explicitly not asserted as evidence, and the downstream LLM is instructed not to answer. This directly addresses the naive-RAG failure mode of always producing top-k results regardless of relevance, and is the mechanism behind the RQ4 hallucination-control claims. Thresholds are configured in `config/settings.py`.
+
 ## Current limitations (before LLM integration)
 
 - Entity anchoring is keyword-based; paraphrases outside the keyword list are missed.

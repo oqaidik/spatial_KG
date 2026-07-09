@@ -99,6 +99,13 @@ def compute_retrieval_metrics(gold_evidence: dict, result: dict) -> dict:
 
     gold = gold_evidence
     return {
+        # Raw counts for micro-averaged aggregation (Phase 3B): micro metrics
+        # pool item counts over all questions before computing P/R/F1.
+        "counts": {
+            "true_positives": true_positives,
+            "retrieved": len(retrieved_flat),
+            "gold": len(gold_flat),
+        },
         "evidence_precision": precision,
         "evidence_recall": recall,
         "evidence_f1": f1,

@@ -1,37 +1,50 @@
-# Full Evaluation Summary (Phase 3A)
+# Full Evaluation Summary (Phase 3B)
 
-Benchmark: **30 questions** across 10 categories (violation explanation, area checks, adjacency, requirement lookup, evidence tracing, graph neighborhoods, regulation context, hybrid text-vs-graph comparisons, insufficient-evidence probes, factual graph queries).
+Benchmark: **30 questions** across 10 categories, including 3 deliberately unanswerable (insufficient-evidence) probes.
 
 LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 
-## Method comparison (averages over applicable questions)
+## Macro vs. micro metrics
 
-| Method | evidence_precision | evidence_recall | evidence_f1 | reasoning_path_hit_rate | citation_validity | admits_insufficient_evidence_when_needed | keyword_overlap |
+- **Macro**: metric computed per question, then averaged over questions where it applies (questions without gold/retrieved items are excluded).
+- **Micro**: evidence items pooled over ALL questions first, then precision/recall/F1 computed once globally.
+- Macro-F1 is the average of per-question F1 values, NOT the F1 of the average precision and recall — the two can legitimately differ, and both are reported to avoid ambiguity.
+
+## Method comparison
+
+| Method | macro_precision | macro_recall | macro_f1 | micro_precision | micro_recall | micro_f1 | reasoning_path_hit_rate | citation_validity |
+|---|---|---|---|---|---|---|---|---|
+| cypher_only_retrieval | 0.7121 | 0.2247 | 0.6108 | 0.7407 | 0.2439 | 0.367 | 0.0 | - |
+| vector_only_retrieval | 0.2 | 0.287 | 0.2344 | 0.2 | 0.2195 | 0.2093 | 0.0 | - |
+| hybrid_graphrag_retrieval | 0.333 | 0.9611 | 0.5184 | 0.3348 | 0.939 | 0.4936 | 0.7778 | - |
+| llm_only | - | - | - | - | - | - | - | - |
+| vector_rag_llm | 0.2 | 0.287 | 0.2344 | 0.2 | 0.2195 | 0.2093 | 0.0 | 1.0 |
+| cypher_llm | 0.7121 | 0.2247 | 0.6108 | 0.7407 | 0.2439 | 0.367 | 0.0 | 1.0 |
+| hybrid_graphrag_llm | 0.333 | 0.9611 | 0.5184 | 0.3348 | 0.939 | 0.4936 | 0.7778 | 1.0 |
+
+## Abstention and confidence (RQ4)
+
+| Method | abstention_rate | correct_abstention_rate | false_abstention_rate | over_answer_rate | answer_coverage_rate | mean_confidence | decisions |
 |---|---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.7121 | 0.2247 | 0.6108 | 0.0 | - | 1.0 | 0.157 |
-| vector_only_retrieval | 0.2 | 0.287 | 0.2344 | 0.0 | - | 0.0 | 0.0253 |
-| hybrid_graphrag_retrieval | 0.3121 | 0.9611 | 0.497 | 0.7778 | - | 0.0 | 0.2976 |
-| llm_only | - | - | - | - | - | 1.0 | 0.0536 |
-| vector_rag_llm | 0.2 | 0.287 | 0.2344 | 0.0 | 1.0 | 0.0 | 0.0098 |
-| cypher_llm | 0.7121 | 0.2247 | 0.6108 | 0.0 | 1.0 | 1.0 | 0.0389 |
-| hybrid_graphrag_llm | 0.3121 | 0.9611 | 0.497 | 0.7778 | 1.0 | 0.0 | 0.0556 |
+| cypher_only_retrieval | 0.6333 | 1.0 | 0.5926 | 0.0 | 0.4074 | - | - |
+| vector_only_retrieval | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | - | - |
+| hybrid_graphrag_retrieval | 0.0333 | 0.3333 | 0.0 | 0.6667 | 1.0 | 0.9388 | a:28 p:1 i:1 |
+| llm_only | 1.0 | 1.0 | 1.0 | 0.0 | 0.0 | - | - |
+| vector_rag_llm | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | - | - |
+| cypher_llm | 0.6333 | 1.0 | 0.5926 | 0.0 | 0.4074 | - | - |
+| hybrid_graphrag_llm | 0.0333 | 0.3333 | 0.0 | 0.6667 | 1.0 | 0.9388 | a:28 p:1 i:1 |
 
 ## Expected hallucination risk notes
 
-- `llm_only` has no grounding: any design-specific claim is unverifiable;
-  it defines the hallucination-risk ceiling for RQ4.
-- `vector_*` conditions retrieve rules but not instance facts; fluent
-  answers over rules invite guessing about the actual layout.
-- `cypher_*` and `hybrid_*` conditions ground claims in verified graph
-  facts; hybrid additionally cites regulation text, giving the lowest
-  expected risk with full rule coverage.
+- `llm_only` has no grounding; it defines the risk ceiling for RQ4.
+- `vector_*` conditions retrieve rules but not instance facts.
+- `hybrid_*` conditions now include calibrated abstention: low-confidence retrieval yields an explicit `insufficient_evidence` result instead of asserting weak evidence — the direct mechanism for hallucination control.
 
 ## Limitations of this automatic evaluation
 
-- Keyword overlap measures lexical, not semantic, similarity.
-- Citation validity checks id bookkeeping, not whether the cited item
-  actually supports the claim (claim-level faithfulness is Phase 3B).
-- The default mock provider produces templated answers; all
-  paper-facing numbers must come from real providers.
-- Single sample layout; results must be replicated on multiple
-  IFC-derived graphs (Phase 3B/4).
+- Keyword overlap is lexical, not semantic.
+- Citation validity checks id bookkeeping, not claim support (claim-level faithfulness is Phase 3C).
+- Confidence scoring is deterministic and hand-weighted; thresholds (config/settings.py) are calibrated on this single layout only.
+- Mock-provider answers are templates; paper-facing numbers require real providers.
+
+Grouped results: `full_evaluation_by_question_type.csv`, `full_evaluation_by_reasoning_type.csv`, `full_evaluation_by_capability.csv`.

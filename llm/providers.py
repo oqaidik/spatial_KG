@@ -39,6 +39,18 @@ class MockLLMProvider(LLMProvider):
     _CITATION_RE = re.compile(r"\[(?:Vector|Graph) Evidence ([VG]\d+)\]|\[Reasoning Path (P\d+)\]")
 
     def generate(self, prompt: str) -> str:
+        if "The retrieval system abstained" in prompt:
+            vector_ids = re.findall(r"\[Vector Evidence (V\d+)\]", prompt)
+            cited = (
+                " Only weakly related regulation text was retrieved ("
+                + " ".join(f"[{c}]" for c in vector_ids) + ")."
+                if vector_ids else ""
+            )
+            return (
+                "The available graph and document evidence is insufficient to "
+                "answer this question reliably; I cannot verify the requested "
+                f"facts.{cited} (Mock provider: abstention template.)"
+            )
         if "Evidence: none" in prompt:
             return (
                 "Answering without retrieval: I cannot verify the actual layout. "
