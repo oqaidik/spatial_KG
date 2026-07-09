@@ -112,7 +112,7 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
 
     for q in questions:
         try:
-            result = run_fn(q["question"])
+            result = run_fn(q["question"], q.get("layout_id"))
         except Exception as exc:
             result = {"error": f"{type(exc).__name__}: {exc}"}
         raw_outputs.append({"question_id": q["question_id"], "result": result})
@@ -120,6 +120,7 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
         answer = answer_of(result)
         record = {
             "question_id": q["question_id"],
+            "layout_id": q.get("layout_id"),
             "question_type": q["question_type"],
             "reasoning_type": q.get("reasoning_type"),
             "expected_capabilities": q.get("expected_capabilities", {}),

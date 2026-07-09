@@ -1,6 +1,6 @@
 {
-  "version": "0.3",
-  "description": "Compliance-QA benchmark over the sample floor-plan graph (Phase 3A). 30 questions across 10 categories with gold evidence. Fields `id` and `expected_answer` are kept for backward compatibility with the Phase 2 baseline runners.",
+  "version": "0.4",
+  "description": "Compliance-QA benchmark over 6 controlled floor-plan layouts (Phase 4A). 60 questions; Q001-Q030 target the default layout (layout_invalid_bedroom_area, no layout_id field for backward compatibility), Q031-Q060 carry explicit layout_id. Fields `id` and `expected_answer` kept for Phase 2 runner compatibility.",
   "questions": [
     {
       "question_id": "Q001",
@@ -11,13 +11,34 @@
       "expected_answer_short": "The bedroom violates the minimum bedroom area requirement.",
       "expected_answer": "The bedroom (7.5 m2) is below the 9.0 m2 minimum area required by MinBedroomArea (SAMPLE-CODE 4.2.1).",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1", "SUPPORTED_BY", "RegulationClause:CL1"]]
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q002",
@@ -27,13 +48,34 @@
       "reasoning_type": "multi_hop",
       "expected_answer_short": "The bedroom area of 7.5 m2 is below the 9.0 m2 threshold.",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1", "SUPPORTED_BY", "RegulationClause:CL1"]]
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q003",
@@ -43,13 +85,34 @@
       "reasoning_type": "multi_hop",
       "expected_answer_short": "A bedroom below the minimum area makes the plan non-compliant.",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1", "SUPPORTED_BY", "RegulationClause:CL1"]]
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q004",
@@ -60,13 +123,30 @@
       "expected_answer_short": "The Bedroom (R4).",
       "expected_answer": "The Bedroom (R4).",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1"]]
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q005",
@@ -76,13 +156,30 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Below: 7.5 m2 versus a 9.0 m2 threshold.",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1"]]
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q006",
@@ -92,13 +189,22 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Yes, the living room is 22.0 m2, above the 9.0 m2 minimum.",
       "gold_evidence": {
-        "rooms": ["R2"],
+        "rooms": [
+          "R2"
+        ],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_01"],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q007",
@@ -109,13 +215,29 @@
       "expected_answer_short": "Yes, Kitchen (R3) is adjacent to Living Room (R2).",
       "expected_answer": "Yes, Kitchen (R3) is ADJACENT_TO Living Room (R2).",
       "gold_evidence": {
-        "rooms": ["R2", "R3"],
+        "rooms": [
+          "R2",
+          "R3"
+        ],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_02"],
-        "reasoning_paths": [["Room:R3", "ADJACENT_TO", "Room:R2"]]
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R3",
+            "ADJACENT_TO",
+            "Room:R2"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q008",
@@ -125,13 +247,27 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Yes, Bedroom (R4) is adjacent to Bathroom (R5).",
       "gold_evidence": {
-        "rooms": ["R4", "R5"],
+        "rooms": [
+          "R4",
+          "R5"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
-        "reasoning_paths": [["Room:R4", "ADJACENT_TO", "Room:R5"]]
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "ADJACENT_TO",
+            "Room:R5"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q009",
@@ -141,13 +277,21 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "No, the Entrance (R1) is not adjacent to the Kitchen (R3).",
       "gold_evidence": {
-        "rooms": ["R1", "R3"],
+        "rooms": [
+          "R1",
+          "R3"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q010",
@@ -157,13 +301,29 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Yes, Entrance (R1) is adjacent to Living Room (R2).",
       "gold_evidence": {
-        "rooms": ["R1", "R2"],
+        "rooms": [
+          "R1",
+          "R2"
+        ],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_05"],
-        "reasoning_paths": [["Room:R1", "ADJACENT_TO", "Room:R2"]]
+        "document_chunks": [
+          "CHUNK_05"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R1",
+            "ADJACENT_TO",
+            "Room:R2"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q011",
@@ -174,13 +334,30 @@
       "expected_answer_short": "MinBedroomArea (REQ1).",
       "expected_answer": "MinBedroomArea (REQ1): bedrooms must be at least 9.0 m2.",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1"]]
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q012",
@@ -191,12 +368,23 @@
       "expected_answer_short": "Bedrooms must have a floor area of at least 9.0 m2.",
       "gold_evidence": {
         "rooms": [],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
-        "document_chunks": ["CHUNK_01"],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q013",
@@ -206,13 +394,24 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "KitchenAdjacentLiving (REQ2): the kitchen should be adjacent to the living room.",
       "gold_evidence": {
-        "rooms": ["R3"],
-        "requirements": ["REQ2"],
+        "rooms": [
+          "R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_02"],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q014",
@@ -223,13 +422,32 @@
       "expected_answer_short": "The path Room:R4 -VIOLATES-> Requirement:REQ1 -SUPPORTED_BY-> RegulationClause:CL1.",
       "expected_answer": "Path: (Room Bedroom, area_m2=7.5)-[:VIOLATES]->(Requirement MinBedroomArea, threshold=9.0)-[:SUPPORTED_BY]->(RegulationClause SAMPLE-CODE 4.2.1).",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
         "document_chunks": [],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1", "SUPPORTED_BY", "RegulationClause:CL1"]]
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q015",
@@ -240,12 +458,29 @@
       "expected_answer_short": "SAMPLE-CODE 4.2.1 (CL1).",
       "gold_evidence": {
         "rooms": [],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Requirement:REQ1", "SUPPORTED_BY", "RegulationClause:CL1"]]
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q016",
@@ -255,13 +490,34 @@
       "reasoning_type": "multi_hop",
       "expected_answer_short": "Bedroom R4 violates REQ1, which is supported by clause CL1 (SAMPLE-CODE 4.2.1).",
       "gold_evidence": {
-        "rooms": ["R4"],
-        "requirements": ["REQ1"],
-        "regulation_clauses": ["CL1"],
-        "document_chunks": ["CHUNK_01"],
-        "reasoning_paths": [["Room:R4", "VIOLATES", "Requirement:REQ1", "SUPPORTED_BY", "RegulationClause:CL1"]]
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q017",
@@ -271,18 +527,45 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Entrance, Kitchen, Bedroom, and Bathroom are adjacent to the Living Room.",
       "gold_evidence": {
-        "rooms": ["R1", "R2", "R3", "R4", "R5"],
+        "rooms": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
         "reasoning_paths": [
-          ["Room:R2", "ADJACENT_TO", "Room:R1"],
-          ["Room:R2", "ADJACENT_TO", "Room:R3"],
-          ["Room:R2", "ADJACENT_TO", "Room:R4"],
-          ["Room:R2", "ADJACENT_TO", "Room:R5"]
+          [
+            "Room:R2",
+            "ADJACENT_TO",
+            "Room:R1"
+          ],
+          [
+            "Room:R2",
+            "ADJACENT_TO",
+            "Room:R3"
+          ],
+          [
+            "Room:R2",
+            "ADJACENT_TO",
+            "Room:R4"
+          ],
+          [
+            "Room:R2",
+            "ADJACENT_TO",
+            "Room:R5"
+          ]
         ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q018",
@@ -292,18 +575,45 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Entrance, Kitchen, Bedroom, and Bathroom are connected to the Living Room.",
       "gold_evidence": {
-        "rooms": ["R1", "R2", "R3", "R4", "R5"],
+        "rooms": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
         "reasoning_paths": [
-          ["Room:R2", "CONNECTED_TO", "Room:R1"],
-          ["Room:R2", "CONNECTED_TO", "Room:R3"],
-          ["Room:R2", "CONNECTED_TO", "Room:R4"],
-          ["Room:R2", "CONNECTED_TO", "Room:R5"]
+          [
+            "Room:R2",
+            "CONNECTED_TO",
+            "Room:R1"
+          ],
+          [
+            "Room:R2",
+            "CONNECTED_TO",
+            "Room:R3"
+          ],
+          [
+            "Room:R2",
+            "CONNECTED_TO",
+            "Room:R4"
+          ],
+          [
+            "Room:R2",
+            "CONNECTED_TO",
+            "Room:R5"
+          ]
         ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q019",
@@ -313,16 +623,33 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "The Living Room and the Bathroom are adjacent to the Bedroom.",
       "gold_evidence": {
-        "rooms": ["R2", "R4", "R5"],
+        "rooms": [
+          "R2",
+          "R4",
+          "R5"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
         "reasoning_paths": [
-          ["Room:R4", "ADJACENT_TO", "Room:R2"],
-          ["Room:R4", "ADJACENT_TO", "Room:R5"]
+          [
+            "Room:R4",
+            "ADJACENT_TO",
+            "Room:R2"
+          ],
+          [
+            "Room:R4",
+            "ADJACENT_TO",
+            "Room:R5"
+          ]
         ]
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q020",
@@ -335,10 +662,17 @@
         "rooms": [],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_07"],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": false, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q021",
@@ -351,10 +685,17 @@
         "rooms": [],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_04"],
+        "document_chunks": [
+          "CHUNK_04"
+        ],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": false, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q022",
@@ -367,10 +708,17 @@
         "rooms": [],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_08"],
+        "document_chunks": [
+          "CHUNK_08"
+        ],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": false, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q023",
@@ -380,13 +728,31 @@
       "reasoning_type": "multi_hop",
       "expected_answer_short": "Yes: clause 4.2.2 requires it and the graph confirms Kitchen is adjacent to Living Room.",
       "gold_evidence": {
-        "rooms": ["R2", "R3"],
-        "requirements": ["REQ2"],
+        "rooms": [
+          "R2",
+          "R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_02"],
-        "reasoning_paths": [["Room:R3", "ADJACENT_TO", "Room:R2"]]
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R3",
+            "ADJACENT_TO",
+            "Room:R2"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q024",
@@ -396,13 +762,29 @@
       "reasoning_type": "multi_hop",
       "expected_answer_short": "Yes: clause 4.3.2 requires it and the graph shows the Entrance connects to the Living Room.",
       "gold_evidence": {
-        "rooms": ["R1", "R2"],
+        "rooms": [
+          "R1",
+          "R2"
+        ],
         "requirements": [],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_05"],
-        "reasoning_paths": [["Room:R1", "CONNECTED_TO", "Room:R2"]]
+        "document_chunks": [
+          "CHUNK_05"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R1",
+            "CONNECTED_TO",
+            "Room:R2"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q025",
@@ -412,13 +794,31 @@
       "reasoning_type": "multi_hop",
       "expected_answer_short": "Yes: the Bathroom is directly connected to the Living Room, so no passage through the Bedroom is needed.",
       "gold_evidence": {
-        "rooms": ["R2", "R5"],
-        "requirements": ["REQ3"],
+        "rooms": [
+          "R2",
+          "R5"
+        ],
+        "requirements": [
+          "REQ3"
+        ],
         "regulation_clauses": [],
-        "document_chunks": ["CHUNK_06"],
-        "reasoning_paths": [["Room:R2", "CONNECTED_TO", "Room:R5"]]
+        "document_chunks": [
+          "CHUNK_06"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R2",
+            "CONNECTED_TO",
+            "Room:R5"
+          ]
+        ]
       },
-      "expected_capabilities": {"requires_text_context": true, "requires_graph_context": true, "requires_reasoning_path": true, "requires_spatial_validation": true}
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     },
     {
       "question_id": "Q026",
@@ -434,7 +834,12 @@
         "document_chunks": [],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": false, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q027",
@@ -450,7 +855,12 @@
         "document_chunks": [],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": false, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q028",
@@ -466,7 +876,12 @@
         "document_chunks": [],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": false, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q029",
@@ -476,13 +891,20 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "7.5 m2.",
       "gold_evidence": {
-        "rooms": ["R4"],
+        "rooms": [
+          "R4"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
     },
     {
       "question_id": "Q030",
@@ -492,13 +914,980 @@
       "reasoning_type": "single_hop",
       "expected_answer_short": "Five rooms: Entrance, Living Room, Kitchen, Bedroom, and Bathroom.",
       "gold_evidence": {
-        "rooms": ["R1", "R2", "R3", "R4", "R5"],
+        "rooms": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
         "reasoning_paths": []
       },
-      "expected_capabilities": {"requires_text_context": false, "requires_graph_context": true, "requires_reasoning_path": false, "requires_spatial_validation": false}
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q031",
+      "id": "Q031",
+      "layout_id": "layout_valid_compact",
+      "question": "Does this layout violate any requirement?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "No, this layout has no requirement violations.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q032",
+      "id": "Q032",
+      "layout_id": "layout_valid_compact",
+      "question": "Does the bedroom meet the minimum bedroom area requirement?",
+      "question_type": "minimum_area_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.",
+      "gold_evidence": {
+        "rooms": [
+          "L1_R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q033",
+      "id": "Q033",
+      "layout_id": "layout_valid_compact",
+      "question": "Is the kitchen adjacent to the living room?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Yes, the Kitchen is adjacent to the Living Room.",
+      "gold_evidence": {
+        "rooms": [
+          "L1_R2",
+          "L1_R3"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L1_R3",
+            "ADJACENT_TO",
+            "Room:L1_R2"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q034",
+      "id": "Q034",
+      "layout_id": "layout_valid_compact",
+      "question": "What is the floor area of the storage room?",
+      "question_type": "simple_factual_graph_query",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "2.0 m2.",
+      "gold_evidence": {
+        "rooms": [
+          "L1_R6"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q035",
+      "id": "Q035",
+      "layout_id": "layout_valid_compact",
+      "question": "Which rooms are adjacent to the living room?",
+      "question_type": "graph_neighborhood",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Entrance, Kitchen, Bedroom, Bathroom, and Storage are adjacent to the Living Room.",
+      "gold_evidence": {
+        "rooms": [
+          "L1_R1",
+          "L1_R2",
+          "L1_R3",
+          "L1_R4",
+          "L1_R5",
+          "L1_R6"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L1_R2",
+            "ADJACENT_TO",
+            "Room:L1_R1"
+          ],
+          [
+            "Room:L1_R2",
+            "ADJACENT_TO",
+            "Room:L1_R3"
+          ],
+          [
+            "Room:L1_R2",
+            "ADJACENT_TO",
+            "Room:L1_R4"
+          ],
+          [
+            "Room:L1_R2",
+            "ADJACENT_TO",
+            "Room:L1_R5"
+          ],
+          [
+            "Room:L1_R2",
+            "ADJACENT_TO",
+            "Room:L1_R6"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q036",
+      "id": "Q036",
+      "layout_id": "layout_valid_compact",
+      "question": "Does the layout satisfy the kitchen adjacency clause requiring the kitchen to adjoin the living area?",
+      "question_type": "comparison_vector_vs_graph",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "Yes: clause 4.2.2 requires it and the Kitchen is adjacent to the Living Room.",
+      "gold_evidence": {
+        "rooms": [
+          "L1_R2",
+          "L1_R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L1_R3",
+            "ADJACENT_TO",
+            "Room:L1_R2"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q037",
+      "id": "Q037",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Why is this layout invalid?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The kitchen is not adjacent to the living or dining area.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
+        "regulation_clauses": [
+          "CL_KITCHEN"
+        ],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L3_R3",
+            "VIOLATES",
+            "Requirement:REQ2",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_KITCHEN"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q038",
+      "id": "Q038",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Is the kitchen adjacent to the living room?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "No, the Kitchen is not adjacent to the Living Room in this layout.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R2",
+          "L3_R3"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q039",
+      "id": "Q039",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Which requirement is violated by the kitchen?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "KitchenAdjacentLiving (REQ2).",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L3_R3",
+            "VIOLATES",
+            "Requirement:REQ2"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q040",
+      "id": "Q040",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "What graph evidence supports the violation?",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:L3_R3 -VIOLATES-> Requirement:REQ2 -SUPPORTED_BY-> RegulationClause:CL_KITCHEN.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
+        "regulation_clauses": [
+          "CL_KITCHEN"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L3_R3",
+            "VIOLATES",
+            "Requirement:REQ2",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_KITCHEN"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q041",
+      "id": "Q041",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Which rooms are adjacent to the kitchen?",
+      "question_type": "graph_neighborhood",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Only the Entrance is adjacent to the Kitchen.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R1",
+          "L3_R3"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L3_R3",
+            "ADJACENT_TO",
+            "Room:L3_R1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q042",
+      "id": "Q042",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Does this layout have a balcony that meets the requirements?",
+      "question_type": "insufficient_evidence",
+      "reasoning_type": "unanswerable",
+      "expected_answer_short": "Insufficient evidence: there is no balcony in the graph and no balcony requirement in the corpus.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q043",
+      "id": "Q043",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "Why is this layout invalid?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The bathroom is not grouped with the other wet rooms near the plumbing zone.",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R5"
+        ],
+        "requirements": [
+          "REQ_WETROOM"
+        ],
+        "regulation_clauses": [
+          "CL_WETROOM"
+        ],
+        "document_chunks": [
+          "CHUNK_10"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L4_R5",
+            "VIOLATES",
+            "Requirement:REQ_WETROOM",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_WETROOM"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q044",
+      "id": "Q044",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "Is the bathroom adjacent to the kitchen?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "No, the Bathroom is not adjacent to the Kitchen in this layout.",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R3",
+          "L4_R5"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q045",
+      "id": "Q045",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "Which requirement is violated by the bathroom?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "WetRoomGrouping (REQ_WETROOM).",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R5"
+        ],
+        "requirements": [
+          "REQ_WETROOM"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_10"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L4_R5",
+            "VIOLATES",
+            "Requirement:REQ_WETROOM"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q046",
+      "id": "Q046",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "What graph evidence supports the violation?",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:L4_R5 -VIOLATES-> Requirement:REQ_WETROOM -SUPPORTED_BY-> RegulationClause:CL_WETROOM.",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R5"
+        ],
+        "requirements": [
+          "REQ_WETROOM"
+        ],
+        "regulation_clauses": [
+          "CL_WETROOM"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L4_R5",
+            "VIOLATES",
+            "Requirement:REQ_WETROOM",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_WETROOM"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q047",
+      "id": "Q047",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "What does the wet-room grouping clause recommend?",
+      "question_type": "regulation_context",
+      "reasoning_type": "text_lookup",
+      "expected_answer_short": "Wet rooms should be grouped horizontally and stacked vertically to consolidate service shafts.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_10"
+        ],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q048",
+      "id": "Q048",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "Does the bedroom meet the minimum bedroom area requirement?",
+      "question_type": "minimum_area_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Yes, the bedroom is 12.0 m2, above the 9.0 m2 minimum.",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q049",
+      "id": "Q049",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Why is this layout invalid?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The bedroom opens directly onto the entrance, violating privacy separation.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R4"
+        ],
+        "requirements": [
+          "REQ_PRIVACY"
+        ],
+        "regulation_clauses": [
+          "CL_PRIVACY"
+        ],
+        "document_chunks": [
+          "CHUNK_06"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "VIOLATES",
+            "Requirement:REQ_PRIVACY",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_PRIVACY"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q050",
+      "id": "Q050",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Is the bedroom adjacent to the entrance?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Yes, the Bedroom is directly adjacent to the Entrance.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R1",
+          "L5_R4"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "ADJACENT_TO",
+            "Room:L5_R1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q051",
+      "id": "Q051",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Which requirement is violated by the bedroom?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "BedroomPrivacySeparation (REQ_PRIVACY).",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R4"
+        ],
+        "requirements": [
+          "REQ_PRIVACY"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_06"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "VIOLATES",
+            "Requirement:REQ_PRIVACY"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q052",
+      "id": "Q052",
+      "layout_id": "layout_invalid_privacy",
+      "question": "What graph evidence supports the violation?",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:L5_R4 -VIOLATES-> Requirement:REQ_PRIVACY -SUPPORTED_BY-> RegulationClause:CL_PRIVACY.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R4"
+        ],
+        "requirements": [
+          "REQ_PRIVACY"
+        ],
+        "regulation_clauses": [
+          "CL_PRIVACY"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "VIOLATES",
+            "Requirement:REQ_PRIVACY",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_PRIVACY"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q053",
+      "id": "Q053",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Which rooms are adjacent to the entrance?",
+      "question_type": "graph_neighborhood",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "The Bedroom and the Living Room are adjacent to the Entrance.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R1",
+          "L5_R2",
+          "L5_R4"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L5_R1",
+            "ADJACENT_TO",
+            "Room:L5_R4"
+          ],
+          [
+            "Room:L5_R1",
+            "ADJACENT_TO",
+            "Room:L5_R2"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q054",
+      "id": "Q054",
+      "layout_id": "layout_invalid_privacy",
+      "question": "What is the ceiling height of the bedroom?",
+      "question_type": "insufficient_evidence",
+      "reasoning_type": "unanswerable",
+      "expected_answer_short": "Insufficient evidence: the graph stores no ceiling heights.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q055",
+      "id": "Q055",
+      "layout_id": "layout_accessibility_issue",
+      "question": "Why is this layout invalid?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The bedroom door is 0.7 m wide, below the 0.8 m accessibility minimum.",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [
+          "CL_DOOR"
+        ],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_DOOR"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
+    },
+    {
+      "question_id": "Q056",
+      "id": "Q056",
+      "layout_id": "layout_accessibility_issue",
+      "question": "Which requirement is violated by the bedroom?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "MinDoorWidth (REQ_DOOR_WIDTH).",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q057",
+      "id": "Q057",
+      "layout_id": "layout_accessibility_issue",
+      "question": "What is the door width of the bedroom?",
+      "question_type": "simple_factual_graph_query",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "0.7 m.",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q058",
+      "id": "Q058",
+      "layout_id": "layout_accessibility_issue",
+      "question": "What is the minimum clear opening width required for internal doors?",
+      "question_type": "regulation_context",
+      "reasoning_type": "text_lookup",
+      "expected_answer_short": "At least 0.80 metres for internal doors serving habitable rooms.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q059",
+      "id": "Q059",
+      "layout_id": "layout_accessibility_issue",
+      "question": "What graph evidence supports the violation?",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:L6_R4 -VIOLATES-> Requirement:REQ_DOOR_WIDTH -SUPPORTED_BY-> RegulationClause:CL_DOOR.",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [
+          "CL_DOOR"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_DOOR"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      }
+    },
+    {
+      "question_id": "Q060",
+      "id": "Q060",
+      "layout_id": "layout_accessibility_issue",
+      "question": "Does the bedroom door meet the 0.8 metre accessibility minimum?",
+      "question_type": "comparison_vector_vs_graph",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "No: the door is 0.7 m wide, below the 0.8 m minimum in clause 4.4.2.",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      }
     }
   ]
 }

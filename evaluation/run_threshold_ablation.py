@@ -54,7 +54,9 @@ def evaluate_config(questions: list[dict]) -> dict:
     counts = []
     abstention_records = []
     for q in questions:
-        result = answer_with_hybrid_graphrag(q["question"], top_k=3)
+        result = answer_with_hybrid_graphrag(
+            q["question"], top_k=3, layout_id=q.get("layout_id")
+        )
         metrics = compute_retrieval_metrics(q["gold_evidence"], result)
         per_question_f1.append(metrics["evidence_f1"])
         counts.append(metrics["counts"])

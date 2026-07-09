@@ -82,7 +82,7 @@ def main() -> None:
             outputs = []
             for q in questions:
                 try:
-                    result = run_fn(q["question"])
+                    result = run_fn(q["question"], q.get("layout_id"))
                 except Exception as exc:
                     result = {"error": f"{type(exc).__name__}: {exc}"}
                 outputs.append({"question_id": q["question_id"], "result": result})

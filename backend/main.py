@@ -32,11 +32,13 @@ app = FastAPI(
 
 class AskRequest(BaseModel):
     question: str
+    layout_id: str | None = None
 
 
 class VectorAskRequest(BaseModel):
     question: str
     top_k: int = 3
+    layout_id: str | None = None
 
 
 @app.get("/health")
@@ -84,9 +86,19 @@ def graph_adjacencies() -> dict:
     return _graph_call(cypher_retrieval.get_room_adjacencies)
 
 
+@app.get("/layouts")
+def layouts() -> dict:
+    from kg_builder.layout_dataset import list_layouts
+
+    return {"layouts": list_layouts()}
+
+
 @app.post("/graph/ask")
 def graph_ask(request: AskRequest) -> dict:
-    return _graph_call(cypher_retrieval.answer_sample_question, request.question)
+    return _graph_call(
+        cypher_retrieval.answer_sample_question, request.question,
+        request.layout_id,
+    )
 
 
 @app.post("/vector/ask")
@@ -122,7 +134,8 @@ def hybrid_ask(request: VectorAskRequest) -> dict:
     from retrieval import hybrid_graphrag  # lazy: loads the embedding model
 
     return _graph_call(
-        hybrid_graphrag.answer_with_hybrid_graphrag, request.question, request.top_k
+        hybrid_graphrag.answer_with_hybrid_graphrag, request.question,
+        request.top_k, request.layout_id,
     )
 
 
@@ -160,14 +173,17 @@ def llm_vector_ask(request: VectorAskRequest) -> dict:
 def llm_cypher_ask(request: AskRequest) -> dict:
     from llm.answer_generation import answer_with_cypher_llm
 
-    return _graph_call(answer_with_cypher_llm, request.question)
+    return _graph_call(answer_with_cypher_llm, request.question, request.layout_id)
 
 
 @app.post("/llm/hybrid/ask")
 def llm_hybrid_ask(request: VectorAskRequest) -> dict:
     from llm.answer_generation import answer_with_hybrid_llm
 
-    return _graph_call(answer_with_hybrid_llm, request.question, request.top_k)
+    return _graph_call(
+        answer_with_hybrid_llm, request.question, request.top_k,
+        request.layout_id,
+    )
 
 
 @app.get("/llm/status")

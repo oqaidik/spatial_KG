@@ -75,12 +75,12 @@ def answer_with_vector_llm(question: str, top_k: int = 3) -> dict:
     )
 
 
-def answer_with_cypher_llm(question: str) -> dict:
-    """Condition 3: Cypher-only retrieval + LLM."""
+def answer_with_cypher_llm(question: str, layout_id: str | None = None) -> dict:
+    """Condition 3: Cypher-only retrieval + LLM (layout-aware since 4A)."""
     from retrieval.cypher_retrieval import answer_sample_question
 
     provider = get_llm_provider()
-    retrieval = answer_sample_question(question)
+    retrieval = answer_sample_question(question, layout_id=layout_id)
     evidence_text, citations = format_graph_evidence(
         retrieval.get("evidence", [])
     )
@@ -97,12 +97,14 @@ def answer_with_cypher_llm(question: str) -> dict:
     )
 
 
-def answer_with_hybrid_llm(question: str, top_k: int = 3) -> dict:
+def answer_with_hybrid_llm(question: str, top_k: int = 3,
+                           layout_id: str | None = None) -> dict:
     """Condition 4: hybrid GraphRAG + LLM — the proposed method."""
     from retrieval.hybrid_graphrag import answer_with_hybrid_graphrag
 
     provider = get_llm_provider()
-    retrieval = answer_with_hybrid_graphrag(question, top_k=top_k)
+    retrieval = answer_with_hybrid_graphrag(question, top_k=top_k,
+                                            layout_id=layout_id)
     evidence_text, citations = format_hybrid_evidence(retrieval)
 
     # Calibrated abstention (Phase 3B): when retrieval abstained, the LLM

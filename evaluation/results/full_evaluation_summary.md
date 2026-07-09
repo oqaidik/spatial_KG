@@ -1,6 +1,6 @@
 # Full Evaluation Summary (Phase 3B)
 
-Benchmark: **30 questions** across 10 categories, including 3 deliberately unanswerable (insufficient-evidence) probes.
+Benchmark: **60 questions** across 10 categories, including 3 deliberately unanswerable (insufficient-evidence) probes.
 
 LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 
@@ -14,37 +14,37 @@ LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 
 | Method | macro_precision | macro_recall | macro_f1 | micro_precision | micro_recall | micro_f1 | reasoning_path_hit_rate | citation_validity |
 |---|---|---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.7121 | 0.2247 | 0.6108 | 0.7407 | 0.2439 | 0.367 | 0.0 | - |
-| vector_only_retrieval | 0.2 | 0.287 | 0.2344 | 0.2 | 0.2195 | 0.2093 | 0.0 | - |
-| hybrid_graphrag_retrieval | 0.333 | 0.9611 | 0.5184 | 0.3348 | 0.939 | 0.4936 | 0.7778 | - |
+| cypher_only_retrieval | 0.9138 | 0.4275 | 0.8448 | 0.9079 | 0.434 | 0.5872 | 0.0 | - |
+| vector_only_retrieval | 0.1556 | 0.2269 | 0.1833 | 0.1556 | 0.1761 | 0.1652 | 0.0 | - |
+| hybrid_graphrag_retrieval | 0.3188 | 0.9543 | 0.4986 | 0.3137 | 0.9371 | 0.47 | 0.7568 | - |
 | llm_only | - | - | - | - | - | - | - | - |
-| vector_rag_llm | 0.2 | 0.287 | 0.2344 | 0.2 | 0.2195 | 0.2093 | 0.0 | 1.0 |
-| cypher_llm | 0.7121 | 0.2247 | 0.6108 | 0.7407 | 0.2439 | 0.367 | 0.0 | 1.0 |
-| hybrid_graphrag_llm | 0.333 | 0.9611 | 0.5184 | 0.3348 | 0.939 | 0.4936 | 0.7778 | 1.0 |
+| vector_rag_llm | 0.1556 | 0.2269 | 0.1833 | 0.1556 | 0.1761 | 0.1652 | 0.0 | 1.0 |
+| cypher_llm | 0.9138 | 0.4275 | 0.8448 | 0.9079 | 0.434 | 0.5872 | 0.0 | 1.0 |
+| hybrid_graphrag_llm | 0.3188 | 0.9543 | 0.4986 | 0.3137 | 0.9371 | 0.47 | 0.7568 | 1.0 |
 
 ## Claim-level faithfulness (Phase 3C, heuristic)
 
 | Method | cited_claim_rate | unknown_citation_rate | high_risk_claim_rate | abstention_claim_rate |
 |---|---|---|---|---|
-| cypher_only_retrieval | 0.0 | 0.0 | 0.0 | 0.3167 |
+| cypher_only_retrieval | 0.0 | 0.0 | 0.0 | 0.2333 |
 | vector_only_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
 | hybrid_graphrag_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
 | llm_only | 0.0 | 0.0 | 0.0 | 0.6667 |
 | vector_rag_llm | 0.5 | 0.0 | 0.0 | 0.0 |
-| cypher_llm | 0.1833 | 0.0 | 0.0 | 0.4222 |
-| hybrid_graphrag_llm | 0.7278 | 0.0 | 0.0 | 0.0111 |
+| cypher_llm | 0.2417 | 0.0 | 0.0 | 0.3445 |
+| hybrid_graphrag_llm | 0.7194 | 0.0 | 0.0 | 0.0167 |
 
 ## Abstention and confidence (RQ4)
 
 | Method | abstention_rate | correct_abstention_rate | false_abstention_rate | over_answer_rate | answer_coverage_rate | mean_confidence | decisions |
 |---|---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.6333 | 1.0 | 0.5926 | 0.0 | 0.4074 | - | - |
+| cypher_only_retrieval | 0.4667 | 1.0 | 0.4182 | 0.0 | 0.5818 | - | - |
 | vector_only_retrieval | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | - | - |
-| hybrid_graphrag_retrieval | 0.0333 | 0.3333 | 0.0 | 0.6667 | 1.0 | 0.9388 | a:28 p:1 i:1 |
+| hybrid_graphrag_retrieval | 0.05 | 0.4 | 0.0182 | 0.6 | 0.9818 | 0.9127 | a:55 p:2 i:3 |
 | llm_only | 1.0 | 1.0 | 1.0 | 0.0 | 0.0 | - | - |
 | vector_rag_llm | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | - | - |
-| cypher_llm | 0.6333 | 1.0 | 0.5926 | 0.0 | 0.4074 | - | - |
-| hybrid_graphrag_llm | 0.0333 | 0.3333 | 0.0 | 0.6667 | 1.0 | 0.9388 | a:28 p:1 i:1 |
+| cypher_llm | 0.5167 | 1.0 | 0.4727 | 0.0 | 0.5273 | - | - |
+| hybrid_graphrag_llm | 0.05 | 0.4 | 0.0182 | 0.6 | 0.9818 | 0.9127 | a:55 p:2 i:3 |
 
 ## Expected hallucination risk notes
 

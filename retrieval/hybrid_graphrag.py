@@ -20,6 +20,7 @@ TODO (Phase 2D+):
 # Settings are read at call time (settings.X, not from-imports) so the
 # threshold ablation runner can vary them without reloading modules.
 from config import settings
+from kg_builder.layout_dataset import DEFAULT_LAYOUT_ID
 from retrieval.cypher_retrieval import _node_evidence, _run, close_driver  # noqa: F401
 from retrieval.vector_rag import retrieve_relevant_chunks
 
@@ -35,6 +36,7 @@ ROOM_KEYWORDS = {
     "living": "Living Room",
     "bathroom": "Bathroom",
     "entrance": "Entrance",
+    "storage": "Storage",
 }
 
 # question keyword -> topic anchor (used to flag intent in the trace)
@@ -51,14 +53,13 @@ RETURN DISTINCT r AS requirement
 
 Q_EXPAND_REQUIREMENT = """
 MATCH (q:Requirement) WHERE q.id IN $req_ids
-OPTIONAL MATCH (room:Room)-[:VIOLATES]->(q)
+OPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)
-OPTIONAL MATCH (v:Violation)-[:VIOLATES|CONTAINS*0..1]-(q)
-RETURN q AS requirement, room, clause, collect(DISTINCT v) AS violations
+RETURN q AS requirement, room, clause, [] AS violations
 """
 
 Q_ALL_VIOLATIONS = """
-MATCH (room:Room)-[:VIOLATES]->(q:Requirement)
+MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)
 RETURN q AS requirement, room, clause, [] AS violations
 """
@@ -66,9 +67,10 @@ RETURN q AS requirement, room, clause, [] AS violations
 VIOLATION_TOPICS = {"violation", "violates", "invalid", "evidence"}
 
 Q_EXPAND_ROOM = """
-MATCH (room:Room) WHERE room.name IN $room_names
-OPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)
-OPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)
+MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)
+WHERE room.name IN $room_names
+OPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)
+OPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)
 OPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)
 RETURN room,
@@ -106,8 +108,10 @@ def anchor_entities(question: str, chunks: list[dict]) -> dict:
 # Step C — graph expansion
 # ---------------------------------------------------------------------------
 
-def expand_graph(anchors: dict) -> dict:
-    """Expand anchored entities into evidence nodes and reasoning paths."""
+def expand_graph(anchors: dict, layout_id: str | None = None) -> dict:
+    """Expand anchored entities into evidence nodes and reasoning paths,
+    scoped to one layout (default layout when layout_id is None)."""
+    layout_id = layout_id or DEFAULT_LAYOUT_ID
     evidence: dict[str, dict] = {}  # keyed by label:id to dedupe
     paths: list[dict] = []
     cypher_used: list[str] = []
@@ -123,14 +127,17 @@ def expand_graph(anchors: dict) -> dict:
     requirement_rows = []
     if anchors["requirements"]:
         cypher_used.append(Q_EXPAND_REQUIREMENT.strip())
-        requirement_rows = _run(Q_EXPAND_REQUIREMENT, req_ids=anchors["requirements"])
+        requirement_rows = _run(
+            Q_EXPAND_REQUIREMENT, req_ids=anchors["requirements"],
+            layout_id=layout_id,
+        )
     # Topic fallback: violation-focused questions expand all VIOLATES facts
     # even when no retrieved chunk MENTIONS the violated requirement.
     if VIOLATION_TOPICS & set(anchors["topics"]) and not any(
         row["room"] for row in requirement_rows
     ):
         cypher_used.append(Q_ALL_VIOLATIONS.strip())
-        requirement_rows += _run(Q_ALL_VIOLATIONS)
+        requirement_rows += _run(Q_ALL_VIOLATIONS, layout_id=layout_id)
     if requirement_rows:
         for row in requirement_rows:
             req_key = add("Requirement", row["requirement"])
@@ -146,7 +153,8 @@ def expand_graph(anchors: dict) -> dict:
 
     if anchors["rooms"]:
         cypher_used.append(Q_EXPAND_ROOM.strip())
-        for row in _run(Q_EXPAND_ROOM, room_names=anchors["rooms"]):
+        for row in _run(Q_EXPAND_ROOM, room_names=anchors["rooms"],
+                        layout_id=layout_id):
             room_key = add("Room", row["room"])
             for adj in row["adjacent_rooms"]:
                 adj_key = add("Room", adj)
@@ -340,15 +348,17 @@ def score_retrieval_confidence(chunks: list[dict], anchors: dict,
 # Public API
 # ---------------------------------------------------------------------------
 
-def hybrid_retrieve(question: str, top_k: int = 3) -> dict:
+def hybrid_retrieve(question: str, top_k: int = 3,
+                    layout_id: str | None = None) -> dict:
     """Run steps A-C and return the raw fused retrieval trace."""
-    chunks = retrieve_relevant_chunks(question, top_k=top_k)      # Step A
-    anchors = anchor_entities(question, chunks)                    # Step B
-    expansion = expand_graph(anchors)                              # Step C
+    chunks = retrieve_relevant_chunks(question, top_k=top_k)          # Step A
+    anchors = anchor_entities(question, chunks)                        # Step B
+    expansion = expand_graph(anchors, layout_id=layout_id)             # Step C
     return {"chunks": chunks, "anchors": anchors, "expansion": expansion}
 
 
-def answer_with_hybrid_graphrag(question: str, top_k: int = 3) -> dict:
+def answer_with_hybrid_graphrag(question: str, top_k: int = 3,
+                                layout_id: str | None = None) -> dict:
     """Full hybrid GraphRAG retrieval with deterministic evidence fusion and
     calibrated abstention (Phase 3B).
 
@@ -356,7 +366,7 @@ def answer_with_hybrid_graphrag(question: str, top_k: int = 3) -> dict:
     enabled), the result is marked `insufficient_evidence`; retrieved chunks
     are kept for analysis but graph evidence/paths are not asserted.
     """
-    trace = hybrid_retrieve(question, top_k=top_k)
+    trace = hybrid_retrieve(question, top_k=top_k, layout_id=layout_id)
     chunks, anchors, expansion = (
         trace["chunks"], trace["anchors"], trace["expansion"]
     )
@@ -368,6 +378,7 @@ def answer_with_hybrid_graphrag(question: str, top_k: int = 3) -> dict:
     ):
         return {
             "question": question,
+            "layout_id": layout_id or DEFAULT_LAYOUT_ID,
             "answer_type": "insufficient_evidence",
             "answer": (
                 "The current graph and retrieved document chunks do not "
@@ -397,6 +408,7 @@ def answer_with_hybrid_graphrag(question: str, top_k: int = 3) -> dict:
 
     return {
         "question": question,
+        "layout_id": layout_id or DEFAULT_LAYOUT_ID,
         "answer_type": "hybrid_graphrag_retrieval",
         "answer": _compose_answer(question, anchors, expansion, chunks),
         "retrieval_confidence": confidence,

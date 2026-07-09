@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-07-09T23:36:46.274280+00:00",
-  "git_commit": "832f8417db923825235ef3c6953c58e960ae60e1",
+  "timestamp_utc": "2026-07-09T23:51:33.531167+00:00",
+  "git_commit": "9ee1018f36ae0005db9267e684bac64a84de9f45",
   "llm_provider": "mock",
   "llm_model": null,
   "benchmark_file": "C:\\Users\\ADMIN\\Desktop\\graph-aec-projects\\spatial_KG\\evaluation\\benchmark_questions.json",
-  "n_benchmark_questions": 30,
+  "n_benchmark_questions": 60,
   "config": {
     "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
     "HYBRID_PARTIAL_THRESHOLD": 0.35,

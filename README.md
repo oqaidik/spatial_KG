@@ -58,6 +58,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 3A**: 30-question benchmark with gold evidence + quantitative evaluation framework (retrieval and answer metrics over all 7 conditions)
 - [x] **Phase 3B**: Evaluation audit (macro + micro metrics), retrieval confidence scoring, calibrated abstention in hybrid GraphRAG, and abstention metrics
 - [x] **Phase 3C**: Configurable real provider + run metadata, claim-level faithfulness metrics, threshold ablation, optional real-provider runner
+- [x] **Phase 4A**: Multi-layout dataset (6 controlled layouts, 5 violation types + valid control), layout-aware retrieval/LLM/API, 60-question benchmark
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -222,6 +223,18 @@ python evaluation/run_real_provider_evaluation.py --limit 5
 ```
 
 Real-provider results are saved under `evaluation/results/real_provider/` with their `run_metadata.json`.
+
+## Phase 4A: Multi-layout dataset expansion
+
+The dataset now contains **6 controlled layouts** ([kg_builder/layout_dataset.py](kg_builder/layout_dataset.py)): a valid compact apartment plus five invalid variants, each with exactly one controlled violation (bedroom area, kitchen adjacency, wet-room grouping, bedroom privacy, door width). `Requirement`/`RegulationClause` nodes are shared; rooms are layout-scoped via `LayoutCandidate` nodes. Retrieval, LLM generation, and the API accept an optional `layout_id` (default: the legacy sample layout — all Phase 2/3 behavior preserved). The benchmark is now **60 questions** across all layouts. See [docs/multi_layout_dataset.md](docs/multi_layout_dataset.md).
+
+```bash
+python -m kg_builder.load_to_neo4j --clear --all-layouts
+python evaluation/run_full_evaluation.py
+uvicorn backend.main:app --reload
+```
+
+New endpoint: `GET /layouts` lists layout ids and summaries; `/graph/ask`, `/hybrid/ask`, `/llm/cypher/ask`, and `/llm/hybrid/ask` accept an optional `"layout_id"` in the request body.
 
 ## Expected Paper Contribution
 
