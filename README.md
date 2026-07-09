@@ -53,6 +53,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] Initial 5-question compliance benchmark
 - [x] **Phase 2A**: Cypher-only graph retrieval baseline (answers all 5 benchmark questions from graph evidence, no LLM)
 - [x] **Phase 2B**: DocumentChunk ingestion + Neo4j vector index + vector-only RAG baseline
+- [x] **Phase 2C**: Hybrid GraphRAG retrieval (vector + entity anchoring + Cypher expansion + evidence fusion, no LLM)
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -118,6 +119,26 @@ Additional API endpoints:
 |---|---|---|
 | `/vector/ask` | POST | `{"question": "...", "top_k": 3}` → retrieved clause chunks with scores |
 | `/vector/chunks` | GET | All ingested DocumentChunks with their MENTIONS links |
+
+## Phase 2C: Hybrid GraphRAG retrieval baseline
+
+The project's main method (retrieval layer): **vector search → entity anchoring → Cypher subgraph expansion → structured evidence fusion**. Regulation chunks ground *which rules matter*; the spatial KG verifies *what the design actually is*. Deterministic and honest — no LLM yet. See [docs/hybrid_graphrag_baseline.md](docs/hybrid_graphrag_baseline.md).
+
+```bash
+python evaluation/run_cypher_baseline.py
+python evaluation/run_vector_baseline.py
+python evaluation/run_hybrid_baseline.py
+python evaluation/compare_baselines.py      # → evaluation/results/baseline_comparison.{json,md}
+uvicorn backend.main:app --reload
+```
+
+Additional API endpoints:
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/hybrid/ask` | POST | `{"question": "...", "top_k": 3}` → fused vector context + graph evidence + reasoning paths |
+| `/hybrid/status` | GET | Pipeline description and feature flags |
+| `/evaluation/baseline-comparison` | GET | Comparison table across the three baselines |
 
 ## Expected Paper Contribution
 

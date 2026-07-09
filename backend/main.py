@@ -7,8 +7,8 @@ Phase 2A/2B: Cypher-only graph retrieval and vector-only RAG endpoints.
 Requires a running Neo4j with the sample graph loaded (kg_builder/load_to_neo4j.py)
 and, for /vector/*, ingested chunks (kg_builder/document_ingestion.py).
 
-TODO (Phase 2C+):
-- /hybrid/ask backed by hybrid GraphRAG with LLM answer generation
+TODO (Phase 2D+):
+- LLM answer generation on top of /hybrid/ask fused evidence
 - GNN-based evidence reranking (Phase 4)
 """
 
@@ -41,7 +41,7 @@ class VectorAskRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "phase": "2B (Cypher + vector retrieval baselines)"}
+    return {"status": "ok", "phase": "2C (Cypher, vector, and hybrid GraphRAG retrieval)"}
 
 
 @app.get("/schema-summary")
@@ -115,3 +115,45 @@ def vector_chunks() -> dict:
         return {"chunks": _run(query), "cypher_used": query.strip()}
 
     return _graph_call(_list_chunks)
+
+
+@app.post("/hybrid/ask")
+def hybrid_ask(request: VectorAskRequest) -> dict:
+    from retrieval import hybrid_graphrag  # lazy: loads the embedding model
+
+    return _graph_call(
+        hybrid_graphrag.answer_with_hybrid_graphrag, request.question, request.top_k
+    )
+
+
+@app.get("/hybrid/status")
+def hybrid_status() -> dict:
+    return {
+        "method": "hybrid_graphrag",
+        "pipeline": [
+            "A. vector retrieval over DocumentChunk embeddings",
+            "B. entity anchoring (MENTIONS edges + question keywords)",
+            "C. Cypher graph expansion (violations, adjacency, connectivity, clauses)",
+            "D. deterministic evidence fusion",
+        ],
+        "llm_generation": False,
+        "gnn_reranking": False,
+        "notes": "Phase 2C: retrieval and evidence fusion only; LLM generation is Phase 2D.",
+    }
+
+
+@app.get("/evaluation/baseline-comparison")
+def baseline_comparison() -> dict:
+    import json
+
+    path = (
+        Path(__file__).resolve().parent.parent
+        / "evaluation" / "results" / "baseline_comparison.json"
+    )
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Run evaluation/compare_baselines.py first to generate the comparison.",
+        )
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)

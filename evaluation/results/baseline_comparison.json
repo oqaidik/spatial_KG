@@ -1,0 +1,80 @@
+{
+  "criteria": {
+    "vector_only": {
+      "uses_text_context": "yes",
+      "uses_graph_facts": "no",
+      "supports_spatial_validation": "no",
+      "supports_evidence_paths": "no",
+      "expected_hallucination_risk": "high (retrieved rules without instance facts invite guessing)",
+      "main_limitation": "Retrieves regulation text only; cannot verify the actual layout."
+    },
+    "cypher_only": {
+      "uses_text_context": "limited (only requirements already formalized as nodes)",
+      "uses_graph_facts": "yes",
+      "supports_spatial_validation": "yes",
+      "supports_evidence_paths": "yes",
+      "expected_hallucination_risk": "none by construction (deterministic traversal)",
+      "main_limitation": "Keyword-routed templates; no natural-language regulation grounding."
+    },
+    "hybrid_graphrag": {
+      "uses_text_context": "yes",
+      "uses_graph_facts": "yes",
+      "supports_spatial_validation": "yes",
+      "supports_evidence_paths": "yes",
+      "expected_hallucination_risk": "low (answers templated over verified graph facts + cited text)",
+      "main_limitation": "Deterministic templates until LLM generation is added (Phase 2D)."
+    }
+  },
+  "questions_answered": {
+    "cypher_only": 5,
+    "vector_only": 5,
+    "hybrid_graphrag": 5
+  },
+  "per_question_answers": [
+    {
+      "benchmark_id": "Q1",
+      "question": "Why is the sample layout invalid?",
+      "answers": {
+        "cypher_only": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.5.3 (services); 4.2.1 (space_dimensions); 4.5.1 (storage). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.5.3 (CHUNK_10); 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08)."
+      }
+    },
+    {
+      "benchmark_id": "Q2",
+      "question": "Which room violates the minimum area requirement?",
+      "answers": {
+        "cypher_only": "Rooms violating requirements: Bedroom",
+        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.1 (space_dimensions); 4.4.2 (accessibility); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07); 4.3.2 (CHUNK_05)."
+      }
+    },
+    {
+      "benchmark_id": "Q3",
+      "question": "Is the kitchen adjacent to the living room?",
+      "answers": {
+        "cypher_only": "Yes, kitchen is adjacent to living.",
+        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.2 (adjacency); 4.4.1 (privacy); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "hybrid_graphrag": "The graph confirms that Kitchen and Living Room are adjacent. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05)."
+      }
+    },
+    {
+      "benchmark_id": "Q4",
+      "question": "Which requirement is violated by the bedroom?",
+      "answers": {
+        "cypher_only": "The bedroom violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.4.1 (privacy); 4.2.1 (space_dimensions); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.1 (CHUNK_01); 4.3.2 (CHUNK_05)."
+      }
+    },
+    {
+      "benchmark_id": "Q5",
+      "question": "What graph evidence supports the violation?",
+      "answers": {
+        "cypher_only": "Bedroom (7.5 m2) violates MinBedroomArea (threshold 9.0 m2).",
+        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.2 (adjacency); 4.4.1 (privacy); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05)."
+      }
+    }
+  ]
+}
