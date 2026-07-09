@@ -23,6 +23,8 @@ env/
 data/raw/*
 data/processed/*
 !data/**/.gitkeep
+# Tracked sample corpora
+!data/raw/regulation_clauses/
 
 # Neo4j local volumes
 neo4j_data/

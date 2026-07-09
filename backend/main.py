@@ -3,12 +3,12 @@
 Run:
     uvicorn backend.main:app --reload
 
-Phase 2A: Cypher-only graph retrieval endpoints (requires a running Neo4j
-with the sample graph loaded — see kg_builder/load_to_neo4j.py).
+Phase 2A/2B: Cypher-only graph retrieval and vector-only RAG endpoints.
+Requires a running Neo4j with the sample graph loaded (kg_builder/load_to_neo4j.py)
+and, for /vector/*, ingested chunks (kg_builder/document_ingestion.py).
 
-TODO (Phase 2B+):
-- DocumentChunk ingestion + vector index endpoints
-- /graph/ask backed by hybrid GraphRAG with LLM answer generation
+TODO (Phase 2C+):
+- /hybrid/ask backed by hybrid GraphRAG with LLM answer generation
 - GNN-based evidence reranking (Phase 4)
 """
 
@@ -34,9 +34,14 @@ class AskRequest(BaseModel):
     question: str
 
 
+class VectorAskRequest(BaseModel):
+    question: str
+    top_k: int = 3
+
+
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "phase": "2A (Cypher-only retrieval baseline)"}
+    return {"status": "ok", "phase": "2B (Cypher + vector retrieval baselines)"}
 
 
 @app.get("/schema-summary")
@@ -82,3 +87,31 @@ def graph_adjacencies() -> dict:
 @app.post("/graph/ask")
 def graph_ask(request: AskRequest) -> dict:
     return _graph_call(cypher_retrieval.answer_sample_question, request.question)
+
+
+@app.post("/vector/ask")
+def vector_ask(request: VectorAskRequest) -> dict:
+    from retrieval import vector_rag  # lazy: loads the embedding model on first call
+
+    return _graph_call(
+        vector_rag.answer_with_vector_context, request.question, request.top_k
+    )
+
+
+@app.get("/vector/chunks")
+def vector_chunks() -> dict:
+    query = """
+    MATCH (c:DocumentChunk)
+    OPTIONAL MATCH (c)-[:MENTIONS]->(r:Requirement)
+    RETURN c.id AS chunk_id, c.section AS section, c.title AS title,
+           c.category AS category, c.text AS text,
+           collect(r.id) AS mentions_requirements
+    ORDER BY chunk_id
+    """
+
+    def _list_chunks():
+        from retrieval.cypher_retrieval import _run
+
+        return {"chunks": _run(query), "cypher_used": query.strip()}
+
+    return _graph_call(_list_chunks)

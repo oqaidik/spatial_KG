@@ -16,6 +16,8 @@ dependencies = [
     "pydantic",
     "networkx",
     "pandas",
+    "sentence-transformers",
+    "numpy",
 ]
 
 [build-system]

@@ -52,6 +52,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] Minimal FastAPI backend with placeholder endpoints
 - [x] Initial 5-question compliance benchmark
 - [x] **Phase 2A**: Cypher-only graph retrieval baseline (answers all 5 benchmark questions from graph evidence, no LLM)
+- [x] **Phase 2B**: DocumentChunk ingestion + Neo4j vector index + vector-only RAG baseline
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -99,6 +100,24 @@ API endpoints:
 | `/graph/violations` | GET | All requirement violations with evidence |
 | `/graph/adjacencies` | GET | Room adjacency pairs |
 | `/graph/ask` | POST | `{"question": "..."}` → structured answer + evidence + Cypher used |
+
+## Phase 2B: Vector-only retrieval baseline
+
+The second research baseline: regulation clauses ([data/raw/regulation_clauses/](data/raw/regulation_clauses/)) are chunked, embedded locally with `all-MiniLM-L6-v2` (384-dim), stored as `DocumentChunk` nodes with a Neo4j vector index, and retrieved by cosine similarity — text retrieval only, no layout verification, no LLM. See [docs/vector_rag_baseline.md](docs/vector_rag_baseline.md).
+
+```bash
+pip install -r requirements.txt
+python -m kg_builder.document_ingestion       # ingest chunks + embeddings + vector index
+python evaluation/run_vector_baseline.py      # → evaluation/results/vector_baseline_results.json
+uvicorn backend.main:app --reload
+```
+
+Additional API endpoints:
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/vector/ask` | POST | `{"question": "...", "top_k": 3}` → retrieved clause chunks with scores |
+| `/vector/chunks` | GET | All ingested DocumentChunks with their MENTIONS links |
 
 ## Expected Paper Contribution
 
