@@ -41,7 +41,7 @@ class VectorAskRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "phase": "2C (Cypher, vector, and hybrid GraphRAG retrieval)"}
+    return {"status": "ok", "phase": "2D (retrieval baselines + evidence-grounded LLM generation)"}
 
 
 @app.get("/schema-summary")
@@ -139,6 +139,49 @@ def hybrid_status() -> dict:
         "llm_generation": False,
         "gnn_reranking": False,
         "notes": "Phase 2C: retrieval and evidence fusion only; LLM generation is Phase 2D.",
+    }
+
+
+@app.post("/llm/ask")
+def llm_ask(request: AskRequest) -> dict:
+    from llm.answer_generation import answer_llm_only
+
+    return _graph_call(answer_llm_only, request.question)
+
+
+@app.post("/llm/vector/ask")
+def llm_vector_ask(request: VectorAskRequest) -> dict:
+    from llm.answer_generation import answer_with_vector_llm
+
+    return _graph_call(answer_with_vector_llm, request.question, request.top_k)
+
+
+@app.post("/llm/cypher/ask")
+def llm_cypher_ask(request: AskRequest) -> dict:
+    from llm.answer_generation import answer_with_cypher_llm
+
+    return _graph_call(answer_with_cypher_llm, request.question)
+
+
+@app.post("/llm/hybrid/ask")
+def llm_hybrid_ask(request: VectorAskRequest) -> dict:
+    from llm.answer_generation import answer_with_hybrid_llm
+
+    return _graph_call(answer_with_hybrid_llm, request.question, request.top_k)
+
+
+@app.get("/llm/status")
+def llm_status() -> dict:
+    import os
+
+    return {
+        "provider": os.getenv("LLM_PROVIDER", "mock"),
+        "supported_providers": ["mock", "anthropic"],
+        "conditions": [
+            "llm_only", "vector_rag_llm", "cypher_llm", "hybrid_graphrag_llm",
+        ],
+        "grounding": "Every factual claim must cite [V*], [G*], or [P*] evidence ids.",
+        "notes": "Mock provider is deterministic and needs no API key (Phase 2D).",
     }
 
 

@@ -1,79 +1,149 @@
 {
   "criteria": {
-    "vector_only": {
-      "uses_text_context": "yes",
-      "uses_graph_facts": "no",
-      "supports_spatial_validation": "no",
-      "supports_evidence_paths": "no",
-      "expected_hallucination_risk": "high (retrieved rules without instance facts invite guessing)",
+    "llm_only": {
+      "uses_llm": "yes",
+      "uses_vector_context": "no",
+      "uses_graph_context": "no",
+      "uses_reasoning_paths": "no",
+      "requires_citations": "no (nothing to cite)",
+      "automatic_faithfulness_check": "yes",
+      "expected_hallucination_risk": "very high (no grounding at all)",
+      "main_limitation": "Cannot know the actual layout; specific claims are guesses."
+    },
+    "vector_only_retrieval": {
+      "uses_llm": "no",
+      "uses_vector_context": "yes",
+      "uses_graph_context": "no",
+      "uses_reasoning_paths": "no",
+      "requires_citations": "no",
+      "automatic_faithfulness_check": "no",
+      "expected_hallucination_risk": "high if answers were generated (rules without instance facts)",
       "main_limitation": "Retrieves regulation text only; cannot verify the actual layout."
     },
-    "cypher_only": {
-      "uses_text_context": "limited (only requirements already formalized as nodes)",
-      "uses_graph_facts": "yes",
-      "supports_spatial_validation": "yes",
-      "supports_evidence_paths": "yes",
+    "cypher_only_retrieval": {
+      "uses_llm": "no",
+      "uses_vector_context": "limited (formalized requirements only)",
+      "uses_graph_context": "yes",
+      "uses_reasoning_paths": "yes",
+      "requires_citations": "no",
+      "automatic_faithfulness_check": "no",
       "expected_hallucination_risk": "none by construction (deterministic traversal)",
       "main_limitation": "Keyword-routed templates; no natural-language regulation grounding."
     },
-    "hybrid_graphrag": {
-      "uses_text_context": "yes",
-      "uses_graph_facts": "yes",
-      "supports_spatial_validation": "yes",
-      "supports_evidence_paths": "yes",
-      "expected_hallucination_risk": "low (answers templated over verified graph facts + cited text)",
-      "main_limitation": "Deterministic templates until LLM generation is added (Phase 2D)."
+    "hybrid_graphrag_retrieval": {
+      "uses_llm": "no",
+      "uses_vector_context": "yes",
+      "uses_graph_context": "yes",
+      "uses_reasoning_paths": "yes",
+      "requires_citations": "no",
+      "automatic_faithfulness_check": "no",
+      "expected_hallucination_risk": "low (deterministic fusion of verified facts + cited text)",
+      "main_limitation": "Deterministic templates; no fluent generation."
+    },
+    "vector_rag_llm": {
+      "uses_llm": "yes",
+      "uses_vector_context": "yes",
+      "uses_graph_context": "no",
+      "uses_reasoning_paths": "no",
+      "requires_citations": "yes ([V*])",
+      "automatic_faithfulness_check": "yes",
+      "expected_hallucination_risk": "high (fluent answers over rules without instance facts)",
+      "main_limitation": "Can explain rules fluently but cannot verify the layout."
+    },
+    "cypher_llm": {
+      "uses_llm": "yes",
+      "uses_vector_context": "no",
+      "uses_graph_context": "yes",
+      "uses_reasoning_paths": "no",
+      "requires_citations": "yes ([G*])",
+      "automatic_faithfulness_check": "yes",
+      "expected_hallucination_risk": "low (claims traceable to graph facts)",
+      "main_limitation": "No regulation-text grounding; retrieval is keyword-routed."
+    },
+    "hybrid_graphrag_llm": {
+      "uses_llm": "yes",
+      "uses_vector_context": "yes",
+      "uses_graph_context": "yes",
+      "uses_reasoning_paths": "yes",
+      "requires_citations": "yes ([V*], [G*], [P*])",
+      "automatic_faithfulness_check": "yes",
+      "expected_hallucination_risk": "low (every claim must cite fused evidence)",
+      "main_limitation": "Mock provider by default; real-LLM results pending (Phase 3)."
     }
   },
   "questions_answered": {
-    "cypher_only": 5,
-    "vector_only": 5,
-    "hybrid_graphrag": 5
+    "llm_only": 5,
+    "vector_only_retrieval": 5,
+    "cypher_only_retrieval": 5,
+    "hybrid_graphrag_retrieval": 5,
+    "vector_rag_llm": 5,
+    "cypher_llm": 5,
+    "hybrid_graphrag_llm": 5
   },
   "per_question_answers": [
     {
       "benchmark_id": "Q1",
       "question": "Why is the sample layout invalid?",
       "answers": {
-        "cypher_only": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
-        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.5.3 (services); 4.2.1 (space_dimensions); 4.5.1 (storage). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
-        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.5.3 (CHUNK_10); 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08)."
+        "llm_only": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "vector_only_retrieval": "Vector retrieval found 3 relevant regulation clause(s) about: 4.5.3 (services); 4.2.1 (space_dimensions); 4.5.1 (storage). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "cypher_only_retrieval": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+        "hybrid_graphrag_retrieval": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.5.3 (CHUNK_10); 4.2.1 (CHUNK_01); 4.5.1 (CHUNK_08).",
+        "vector_rag_llm": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "cypher_llm": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "hybrid_graphrag_llm": "Based on the graph evidence [G1] [G2] [G3] [G4], the cited entities and their properties determine the answer. The reasoning path [P1] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)"
       }
     },
     {
       "benchmark_id": "Q2",
       "question": "Which room violates the minimum area requirement?",
       "answers": {
-        "cypher_only": "Rooms violating requirements: Bedroom",
-        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.1 (space_dimensions); 4.4.2 (accessibility); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
-        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07); 4.3.2 (CHUNK_05)."
+        "llm_only": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "vector_only_retrieval": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.1 (space_dimensions); 4.4.2 (accessibility); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "cypher_only_retrieval": "Rooms violating requirements: Bedroom",
+        "hybrid_graphrag_retrieval": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.2 (CHUNK_07); 4.3.2 (CHUNK_05).",
+        "vector_rag_llm": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "cypher_llm": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "hybrid_graphrag_llm": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. The reasoning path [P1] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)"
       }
     },
     {
       "benchmark_id": "Q3",
       "question": "Is the kitchen adjacent to the living room?",
       "answers": {
-        "cypher_only": "Yes, kitchen is adjacent to living.",
-        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.2 (adjacency); 4.4.1 (privacy); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
-        "hybrid_graphrag": "The graph confirms that Kitchen and Living Room are adjacent. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05)."
+        "llm_only": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "vector_only_retrieval": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.2 (adjacency); 4.4.1 (privacy); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "cypher_only_retrieval": "Yes, kitchen is adjacent to living.",
+        "hybrid_graphrag_retrieval": "The graph confirms that Kitchen and Living Room are adjacent. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "vector_rag_llm": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "cypher_llm": "Based on the graph evidence [G1] [G2], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "hybrid_graphrag_llm": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5] [G6] [G7], the cited entities and their properties determine the answer. The reasoning path [P1] [P2] [P3] [P4] [P5] [P6] [P7] [P8] [P9] [P10] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)"
       }
     },
     {
       "benchmark_id": "Q4",
       "question": "Which requirement is violated by the bedroom?",
       "answers": {
-        "cypher_only": "The bedroom violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
-        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.4.1 (privacy); 4.2.1 (space_dimensions); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
-        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.1 (CHUNK_01); 4.3.2 (CHUNK_05)."
+        "llm_only": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "vector_only_retrieval": "Vector retrieval found 3 relevant regulation clause(s) about: 4.4.1 (privacy); 4.2.1 (space_dimensions); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "cypher_only_retrieval": "The bedroom violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+        "hybrid_graphrag_retrieval": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.2.1 (CHUNK_01); 4.3.2 (CHUNK_05).",
+        "vector_rag_llm": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "cypher_llm": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "hybrid_graphrag_llm": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5] [G6], the cited entities and their properties determine the answer. The reasoning path [P1] [P2] [P3] [P4] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)"
       }
     },
     {
       "benchmark_id": "Q5",
       "question": "What graph evidence supports the violation?",
       "answers": {
-        "cypher_only": "Bedroom (7.5 m2) violates MinBedroomArea (threshold 9.0 m2).",
-        "vector_only": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.2 (adjacency); 4.4.1 (privacy); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
-        "hybrid_graphrag": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05)."
+        "llm_only": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "vector_only_retrieval": "Vector retrieval found 3 relevant regulation clause(s) about: 4.2.2 (adjacency); 4.4.1 (privacy); 4.3.2 (circulation). Note: this baseline retrieves text only and does not check the actual layout against these clauses.",
+        "cypher_only_retrieval": "Bedroom (7.5 m2) violates MinBedroomArea (threshold 9.0 m2).",
+        "hybrid_graphrag_retrieval": "The graph confirms that Bedroom (area 7.5 m2) violates MinBedroomArea (threshold 9.0 m2). Supported by SAMPLE-CODE 4.2.1. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "vector_rag_llm": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "cypher_llm": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "hybrid_graphrag_llm": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5], the cited entities and their properties determine the answer. The reasoning path [P1] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)"
       }
     }
   ]

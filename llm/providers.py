@@ -1,0 +1,126 @@
+"""LLM provider abstraction (Phase 2D).
+
+Default provider is a deterministic mock so the project runs with no API
+key — useful for testing and CI, not scientifically final. Real providers
+are selected via the LLM_PROVIDER environment variable and are optional:
+their SDKs are imported lazily and are NOT project dependencies yet.
+
+    LLM_PROVIDER=mock        (default)
+    LLM_PROVIDER=anthropic   (requires `pip install anthropic` + ANTHROPIC_API_KEY)
+
+TODO (Phase 3): OpenAI and Gemini / Vertex AI providers for cross-model
+robustness experiments.
+"""
+
+import os
+import re
+
+
+class LLMProvider:
+    """Minimal provider interface: prompt in, answer text out."""
+
+    name = "base"
+
+    def generate(self, prompt: str) -> str:
+        raise NotImplementedError
+
+
+class MockLLMProvider(LLMProvider):
+    """Deterministic mock: composes an answer from the evidence block in the
+    prompt, citing the citation ids it finds there.
+
+    This makes the full pipeline runnable and testable offline. It is a
+    scaffold for the experiments, not a scientific result.
+    """
+
+    name = "mock"
+
+    # Matches evidence headers like "[Graph Evidence G1]" and captures the id.
+    _CITATION_RE = re.compile(r"\[(?:Vector|Graph) Evidence ([VG]\d+)\]|\[Reasoning Path (P\d+)\]")
+
+    def generate(self, prompt: str) -> str:
+        if "Evidence: none" in prompt:
+            return (
+                "Answering without retrieval: I cannot verify the actual layout. "
+                "In general, building codes impose minimum areas and adjacency "
+                "rules, but without evidence I cannot state which element (if any) "
+                "is non-compliant. (LLM-only baseline, no citations available.)"
+            )
+
+        vector_ids, graph_ids, path_ids = [], [], []
+        for m in self._CITATION_RE.finditer(prompt):
+            cid = m.group(1) or m.group(2)
+            if cid.startswith("V"):
+                vector_ids.append(cid)
+            elif cid.startswith("G"):
+                graph_ids.append(cid)
+            else:
+                path_ids.append(cid)
+
+        if not (vector_ids or graph_ids or path_ids):
+            return "The provided evidence is insufficient to answer this question."
+
+        parts = []
+        if graph_ids:
+            parts.append(
+                "Based on the graph evidence "
+                + " ".join(f"[{c}]" for c in graph_ids)
+                + ", the cited entities and their properties determine the answer."
+            )
+        if path_ids:
+            parts.append(
+                "The reasoning path "
+                + " ".join(f"[{c}]" for c in path_ids)
+                + " connects the affected element to the violated requirement and its clause."
+            )
+        if vector_ids:
+            parts.append(
+                "The retrieved regulation text "
+                + " ".join(f"[{c}]" for c in vector_ids)
+                + " provides the rule context."
+            )
+        parts.append("(Mock provider: deterministic template over the supplied evidence.)")
+        return " ".join(parts)
+
+
+class AnthropicLLMProvider(LLMProvider):
+    """Claude provider (optional). Requires `pip install anthropic` and
+    ANTHROPIC_API_KEY in the environment."""
+
+    name = "anthropic"
+
+    def __init__(self, model: str = "claude-opus-4-8"):
+        try:
+            import anthropic
+        except ImportError as exc:
+            raise ImportError(
+                "LLM_PROVIDER=anthropic requires the `anthropic` package: "
+                "pip install anthropic (and set ANTHROPIC_API_KEY). "
+                "Use LLM_PROVIDER=mock to run without it."
+            ) from exc
+        self._client = anthropic.Anthropic()
+        self._model = model
+
+    def generate(self, prompt: str) -> str:
+        response = self._client.messages.create(
+            model=self._model,
+            max_tokens=1024,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        return next(b.text for b in response.content if b.type == "text")
+
+
+# TODO: OpenAILLMProvider (Phase 3)
+# TODO: GeminiLLMProvider / Vertex AI (Phase 3)
+
+
+def get_llm_provider() -> LLMProvider:
+    """Provider factory driven by the LLM_PROVIDER env var (default: mock)."""
+    provider = os.getenv("LLM_PROVIDER", "mock").lower()
+    if provider == "mock":
+        return MockLLMProvider()
+    if provider == "anthropic":
+        return AnthropicLLMProvider()
+    raise ValueError(
+        f"Unknown LLM_PROVIDER '{provider}'. Supported: mock, anthropic."
+    )

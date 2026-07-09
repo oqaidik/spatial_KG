@@ -54,6 +54,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 2A**: Cypher-only graph retrieval baseline (answers all 5 benchmark questions from graph evidence, no LLM)
 - [x] **Phase 2B**: DocumentChunk ingestion + Neo4j vector index + vector-only RAG baseline
 - [x] **Phase 2C**: Hybrid GraphRAG retrieval (vector + entity anchoring + Cypher expansion + evidence fusion, no LLM)
+- [x] **Phase 2D**: Evidence-grounded LLM answer generation with citations + automatic faithfulness checks (mock provider by default)
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -139,6 +140,29 @@ Additional API endpoints:
 | `/hybrid/ask` | POST | `{"question": "...", "top_k": 3}` → fused vector context + graph evidence + reasoning paths |
 | `/hybrid/status` | GET | Pipeline description and feature flags |
 | `/evaluation/baseline-comparison` | GET | Comparison table across the three baselines |
+
+## Phase 2D: Evidence-grounded LLM answer generation
+
+Generation is layered on top of retrieval: evidence is formatted into citable blocks (`[V*]` vector chunks, `[G*]` graph nodes, `[P*]` reasoning paths), strict prompts require every claim to cite an id, and `evaluation/faithfulness_checks.py` verifies citations automatically. Runs offline with a deterministic **mock provider** (`LLM_PROVIDER=mock`, default); set `LLM_PROVIDER=anthropic` + `ANTHROPIC_API_KEY` for real generation. See [docs/llm_answer_generation.md](docs/llm_answer_generation.md).
+
+```bash
+python evaluation/run_llm_only_baseline.py
+python evaluation/run_vector_llm_baseline.py
+python evaluation/run_cypher_llm_baseline.py
+python evaluation/run_hybrid_llm_baseline.py
+python evaluation/compare_baselines.py      # now compares all 7 conditions
+uvicorn backend.main:app --reload
+```
+
+Additional API endpoints:
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/llm/ask` | POST | LLM-only answer (no retrieval, honest about it) |
+| `/llm/vector/ask` | POST | Vector RAG + LLM with `[V*]` citations |
+| `/llm/cypher/ask` | POST | Cypher retrieval + LLM with `[G*]` citations |
+| `/llm/hybrid/ask` | POST | Hybrid GraphRAG + LLM with `[V*]`/`[G*]`/`[P*]` citations |
+| `/llm/status` | GET | Active provider and supported conditions |
 
 ## Expected Paper Contribution
 

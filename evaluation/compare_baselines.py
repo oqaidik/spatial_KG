@@ -18,48 +18,86 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "evaluation" / "results"
 
+# Retrieval-only conditions (Phase 2A-2C) and LLM conditions (Phase 2D).
 BASELINE_FILES = {
-    "cypher_only": "cypher_baseline_results.json",
-    "vector_only": "vector_baseline_results.json",
-    "hybrid_graphrag": "hybrid_graphrag_results.json",
+    "llm_only": "llm_only_results.json",
+    "vector_only_retrieval": "vector_baseline_results.json",
+    "cypher_only_retrieval": "cypher_baseline_results.json",
+    "hybrid_graphrag_retrieval": "hybrid_graphrag_results.json",
+    "vector_rag_llm": "vector_llm_results.json",
+    "cypher_llm": "cypher_llm_results.json",
+    "hybrid_graphrag_llm": "hybrid_llm_results.json",
 }
 
-# Manually defined qualitative criteria (Phase 2C).
+
+def _criteria(uses_llm, vector, graph, paths, citations, faithfulness,
+              risk, limitation):
+    return {
+        "uses_llm": uses_llm,
+        "uses_vector_context": vector,
+        "uses_graph_context": graph,
+        "uses_reasoning_paths": paths,
+        "requires_citations": citations,
+        "automatic_faithfulness_check": faithfulness,
+        "expected_hallucination_risk": risk,
+        "main_limitation": limitation,
+    }
+
+
+# Manually defined qualitative criteria (computed metrics arrive in Phase 3).
 CRITERIA = {
-    "vector_only": {
-        "uses_text_context": "yes",
-        "uses_graph_facts": "no",
-        "supports_spatial_validation": "no",
-        "supports_evidence_paths": "no",
-        "expected_hallucination_risk": "high (retrieved rules without instance facts invite guessing)",
-        "main_limitation": "Retrieves regulation text only; cannot verify the actual layout.",
-    },
-    "cypher_only": {
-        "uses_text_context": "limited (only requirements already formalized as nodes)",
-        "uses_graph_facts": "yes",
-        "supports_spatial_validation": "yes",
-        "supports_evidence_paths": "yes",
-        "expected_hallucination_risk": "none by construction (deterministic traversal)",
-        "main_limitation": "Keyword-routed templates; no natural-language regulation grounding.",
-    },
-    "hybrid_graphrag": {
-        "uses_text_context": "yes",
-        "uses_graph_facts": "yes",
-        "supports_spatial_validation": "yes",
-        "supports_evidence_paths": "yes",
-        "expected_hallucination_risk": "low (answers templated over verified graph facts + cited text)",
-        "main_limitation": "Deterministic templates until LLM generation is added (Phase 2D).",
-    },
+    "llm_only": _criteria(
+        "yes", "no", "no", "no", "no (nothing to cite)", "yes",
+        "very high (no grounding at all)",
+        "Cannot know the actual layout; specific claims are guesses.",
+    ),
+    "vector_only_retrieval": _criteria(
+        "no", "yes", "no", "no", "no", "no",
+        "high if answers were generated (rules without instance facts)",
+        "Retrieves regulation text only; cannot verify the actual layout.",
+    ),
+    "cypher_only_retrieval": _criteria(
+        "no", "limited (formalized requirements only)", "yes", "yes", "no", "no",
+        "none by construction (deterministic traversal)",
+        "Keyword-routed templates; no natural-language regulation grounding.",
+    ),
+    "hybrid_graphrag_retrieval": _criteria(
+        "no", "yes", "yes", "yes", "no", "no",
+        "low (deterministic fusion of verified facts + cited text)",
+        "Deterministic templates; no fluent generation.",
+    ),
+    "vector_rag_llm": _criteria(
+        "yes", "yes", "no", "no", "yes ([V*])", "yes",
+        "high (fluent answers over rules without instance facts)",
+        "Can explain rules fluently but cannot verify the layout.",
+    ),
+    "cypher_llm": _criteria(
+        "yes", "no", "yes", "no", "yes ([G*])", "yes",
+        "low (claims traceable to graph facts)",
+        "No regulation-text grounding; retrieval is keyword-routed.",
+    ),
+    "hybrid_graphrag_llm": _criteria(
+        "yes", "yes", "yes", "yes", "yes ([V*], [G*], [P*])", "yes",
+        "low (every claim must cite fused evidence)",
+        "Mock provider by default; real-LLM results pending (Phase 3).",
+    ),
 }
 
 CRITERIA_ORDER = [
-    "uses_text_context",
-    "uses_graph_facts",
-    "supports_spatial_validation",
-    "supports_evidence_paths",
+    "uses_llm",
+    "uses_vector_context",
+    "uses_graph_context",
+    "uses_reasoning_paths",
+    "requires_citations",
+    "automatic_faithfulness_check",
     "expected_hallucination_risk",
     "main_limitation",
 ]
+
+
+def _answer_of(result: dict) -> str:
+    # Retrieval baselines store "answer"; LLM baselines store "generated_answer".
+    return result.get("generated_answer") or result.get("answer") or ""
 
 
 def load_results() -> dict:
@@ -90,14 +128,14 @@ def main() -> None:
                 "question": item["question"],
                 "answers": {
                     baseline: next(
-                        r["answer"]
+                        _answer_of(r)
                         for r in data["results"]
                         if r["benchmark_id"] == item["benchmark_id"]
                     )
                     for baseline, data in results.items()
                 },
             }
-            for item in results["cypher_only"]["results"]
+            for item in results["cypher_only_retrieval"]["results"]
         ],
     }
 
@@ -107,7 +145,7 @@ def main() -> None:
 
     baselines = list(BASELINE_FILES)
     lines = [
-        "# Baseline Comparison (Phase 2C — qualitative)",
+        "# Baseline Comparison (Phase 2D — qualitative)",
         "",
         "| Criterion | " + " | ".join(baselines) + " |",
         "|---|" + "---|" * len(baselines),
