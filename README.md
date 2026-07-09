@@ -51,6 +51,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] Neo4j loader (`kg_builder/load_to_neo4j.py`)
 - [x] Minimal FastAPI backend with placeholder endpoints
 - [x] Initial 5-question compliance benchmark
+- [x] **Phase 2A**: Cypher-only graph retrieval baseline (answers all 5 benchmark questions from graph evidence, no LLM)
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -75,6 +76,29 @@ uvicorn backend.main:app --reload
 ```
 
 Neo4j Browser: http://localhost:7474 (default: `neo4j` / `password12345`).
+
+## Phase 2A: Cypher-only graph retrieval baseline
+
+The first working retrieval condition: benchmark questions are answered **purely from Neo4j graph evidence** (deterministic Cypher, no LLM). See [docs/cypher_retrieval_baseline.md](docs/cypher_retrieval_baseline.md).
+
+```bash
+docker compose up -d
+cp .env.example .env
+python -m kg_builder.load_to_neo4j
+python evaluation/run_cypher_baseline.py    # → evaluation/results/cypher_baseline_results.json
+uvicorn backend.main:app --reload
+```
+
+API endpoints:
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/health` | GET | Service status |
+| `/schema-summary` | GET | Node labels and relationship types |
+| `/graph/layout-summary` | GET | Buildings, floors, rooms with areas |
+| `/graph/violations` | GET | All requirement violations with evidence |
+| `/graph/adjacencies` | GET | Room adjacency pairs |
+| `/graph/ask` | POST | `{"question": "..."}` → structured answer + evidence + Cypher used |
 
 ## Expected Paper Contribution
 

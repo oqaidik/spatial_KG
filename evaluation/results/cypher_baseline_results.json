@@ -1,0 +1,187 @@
+{
+  "baseline": "cypher_only",
+  "results": [
+    {
+      "answer_type": "violation_explanation",
+      "answer": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+      "evidence": [
+        {
+          "node_label": "Room",
+          "id": "R4",
+          "properties": {
+            "area_m2": 7.5,
+            "name": "Bedroom",
+            "type": "bedroom"
+          }
+        },
+        {
+          "node_label": "Requirement",
+          "id": "REQ1",
+          "properties": {
+            "unit": "m2",
+            "applies_to": "bedroom",
+            "name": "MinBedroomArea",
+            "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+            "threshold": 9.0
+          }
+        },
+        {
+          "node_label": "RegulationClause",
+          "id": "CL1",
+          "properties": {
+            "code": "SAMPLE-CODE 4.2.1",
+            "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+          }
+        }
+      ],
+      "cypher_used": "MATCH (r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+      "question": "Why is the sample layout invalid?",
+      "benchmark_id": "Q1",
+      "expected_answer": "The bedroom (7.5 m2) is below the 9.0 m2 minimum area required by MinBedroomArea (SAMPLE-CODE 4.2.1)."
+    },
+    {
+      "answer_type": "invalid_rooms",
+      "answer": "Rooms violating requirements: Bedroom",
+      "evidence": [
+        {
+          "node_label": "Room",
+          "id": "R4",
+          "properties": {
+            "area_m2": 7.5,
+            "name": "Bedroom",
+            "type": "bedroom"
+          }
+        },
+        {
+          "node_label": "Requirement",
+          "id": "REQ1",
+          "properties": {
+            "unit": "m2",
+            "applies_to": "bedroom",
+            "name": "MinBedroomArea",
+            "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+            "threshold": 9.0
+          }
+        },
+        {
+          "node_label": "RegulationClause",
+          "id": "CL1",
+          "properties": {
+            "code": "SAMPLE-CODE 4.2.1",
+            "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+          }
+        }
+      ],
+      "cypher_used": "MATCH (r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+      "question": "Which room violates the minimum area requirement?",
+      "benchmark_id": "Q2",
+      "expected_answer": "The Bedroom (R4)."
+    },
+    {
+      "answer_type": "adjacency_check",
+      "answer": "Yes, kitchen is adjacent to living.",
+      "adjacent": true,
+      "evidence": [
+        {
+          "node_label": "Room",
+          "id": "R3",
+          "properties": {
+            "area_m2": 10.5,
+            "name": "Kitchen",
+            "type": "kitchen"
+          }
+        },
+        {
+          "node_label": "Room",
+          "id": "R2",
+          "properties": {
+            "area_m2": 22.0,
+            "name": "Living Room",
+            "type": "living"
+          }
+        }
+      ],
+      "cypher_used": "MATCH (a:Room)-[:ADJACENT_TO]-(b:Room)\nWHERE toLower(a.name) CONTAINS toLower($room_a)\n  AND toLower(b.name) CONTAINS toLower($room_b)\nRETURN a AS room_a, b AS room_b",
+      "question": "Is the kitchen adjacent to the living room?",
+      "benchmark_id": "Q3",
+      "expected_answer": "Yes, Kitchen (R3) is ADJACENT_TO Living Room (R2)."
+    },
+    {
+      "answer_type": "violated_requirement",
+      "answer": "The bedroom violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+      "evidence": [
+        {
+          "node_label": "Room",
+          "id": "R4",
+          "properties": {
+            "area_m2": 7.5,
+            "name": "Bedroom",
+            "type": "bedroom"
+          }
+        },
+        {
+          "node_label": "Requirement",
+          "id": "REQ1",
+          "properties": {
+            "unit": "m2",
+            "applies_to": "bedroom",
+            "name": "MinBedroomArea",
+            "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+            "threshold": 9.0
+          }
+        },
+        {
+          "node_label": "RegulationClause",
+          "id": "CL1",
+          "properties": {
+            "code": "SAMPLE-CODE 4.2.1",
+            "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+          }
+        }
+      ],
+      "cypher_used": "MATCH (r:Room)-[:VIOLATES]->(q:Requirement)\nWHERE r.id = $room_id OR toLower(r.name) CONTAINS toLower($room_id)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+      "question": "Which requirement is violated by the bedroom?",
+      "benchmark_id": "Q4",
+      "expected_answer": "MinBedroomArea (REQ1): bedrooms must be at least 9.0 m2."
+    },
+    {
+      "answer_type": "violation_evidence",
+      "answer": "Bedroom (7.5 m2) violates MinBedroomArea (threshold 9.0 m2).",
+      "evidence_path": "(Room Bedroom, area_m2=7.5)-[:VIOLATES]->(Requirement MinBedroomArea, threshold=9.0)-[:SUPPORTED_BY]->(RegulationClause SAMPLE-CODE 4.2.1)",
+      "evidence": [
+        {
+          "node_label": "Room",
+          "id": "R4",
+          "properties": {
+            "area_m2": 7.5,
+            "name": "Bedroom",
+            "type": "bedroom"
+          }
+        },
+        {
+          "node_label": "Requirement",
+          "id": "REQ1",
+          "properties": {
+            "unit": "m2",
+            "applies_to": "bedroom",
+            "name": "MinBedroomArea",
+            "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+            "threshold": 9.0
+          }
+        },
+        {
+          "node_label": "RegulationClause",
+          "id": "CL1",
+          "properties": {
+            "code": "SAMPLE-CODE 4.2.1",
+            "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+          }
+        }
+      ],
+      "cypher_used": "MATCH (r:Room)-[:VIOLATES]->(q:Requirement)\nWHERE r.id = $room_id OR toLower(r.name) CONTAINS toLower($room_id)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+      "question": "What graph evidence supports the violation?",
+      "benchmark_id": "Q5",
+      "expected_answer": "Path: (Room Bedroom, area_m2=7.5)-[:VIOLATES]->(Requirement MinBedroomArea, threshold=9.0)-[:SUPPORTED_BY]->(RegulationClause SAMPLE-CODE 4.2.1)."
+    }
+  ]
+}
