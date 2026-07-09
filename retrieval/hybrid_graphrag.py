@@ -17,12 +17,9 @@ TODO (Phase 2D+):
 - GNN-based reranking of candidate evidence subgraphs (Phase 4)
 """
 
-from config.settings import (
-    ENABLE_HYBRID_ABSTENTION,
-    HYBRID_CONFIDENCE_THRESHOLD,
-    HYBRID_PARTIAL_THRESHOLD,
-    VECTOR_SCORE_THRESHOLD,
-)
+# Settings are read at call time (settings.X, not from-imports) so the
+# threshold ablation runner can vary them without reloading modules.
+from config import settings
 from retrieval.cypher_retrieval import _node_evidence, _run, close_driver  # noqa: F401
 from retrieval.vector_rag import retrieve_relevant_chunks
 
@@ -94,7 +91,7 @@ def anchor_entities(question: str, chunks: list[dict]) -> dict:
     # every question (Phase 3B abstention fix).
     chunk_ids = [
         c["chunk_id"] for c in chunks
-        if float(c["score"]) >= VECTOR_SCORE_THRESHOLD
+        if float(c["score"]) >= settings.VECTOR_SCORE_THRESHOLD
     ]
     mentioned = _run(Q_CHUNK_MENTIONS, chunk_ids=chunk_ids) if chunk_ids else []
     requirement_ids = sorted({row["requirement"]["id"] for row in mentioned})
@@ -303,7 +300,7 @@ def score_retrieval_confidence(chunks: list[dict], anchors: dict,
       entities (rooms/requirements), 0.5 if only topic keywords matched
     """
     max_chunk_score = max((float(c["score"]) for c in chunks), default=0.0)
-    vector_score = min(max_chunk_score / VECTOR_SCORE_THRESHOLD, 1.0)
+    vector_score = min(max_chunk_score / settings.VECTOR_SCORE_THRESHOLD, 1.0)
     graph_score = 1.0 if expansion["graph_evidence"] else 0.0
     path_score = 1.0 if expansion["reasoning_paths"] else 0.0
     if anchors["rooms"] or anchors["requirements"]:
@@ -326,9 +323,12 @@ def score_retrieval_confidence(chunks: list[dict], anchors: dict,
     # Decision: strong overall evidence answers; a strongly relevant text
     # chunk alone (regulation-context questions) yields a partial answer;
     # weak everything abstains.
-    if score >= HYBRID_CONFIDENCE_THRESHOLD:
+    if score >= settings.HYBRID_CONFIDENCE_THRESHOLD:
         decision = "answer"
-    elif score >= HYBRID_PARTIAL_THRESHOLD or max_chunk_score >= VECTOR_SCORE_THRESHOLD:
+    elif (
+        score >= settings.HYBRID_PARTIAL_THRESHOLD
+        or max_chunk_score >= settings.VECTOR_SCORE_THRESHOLD
+    ):
         decision = "partial_answer"
     else:
         decision = "insufficient_evidence"
@@ -363,7 +363,7 @@ def answer_with_hybrid_graphrag(question: str, top_k: int = 3) -> dict:
     confidence = score_retrieval_confidence(chunks, anchors, expansion)
 
     if (
-        ENABLE_HYBRID_ABSTENTION
+        settings.ENABLE_HYBRID_ABSTENTION
         and confidence["decision"] == "insufficient_evidence"
     ):
         return {

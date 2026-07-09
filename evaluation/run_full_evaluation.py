@@ -34,12 +34,14 @@ from evaluation.abstention_metrics import (  # noqa: E402
     is_unanswerable,
 )
 from evaluation.answer_metrics import compute_answer_metrics  # noqa: E402
+from evaluation.claim_faithfulness import score_claims  # noqa: E402
 from evaluation.method_registry import (  # noqa: E402
     METHODS,
     RETRIEVAL_METHODS,
     answer_of,
 )
 from evaluation.retrieval_metrics import compute_retrieval_metrics  # noqa: E402
+from evaluation.run_metadata import save_run_metadata  # noqa: E402
 
 BENCHMARK_PATH = ROOT / "evaluation" / "benchmark_questions.json"
 RESULTS_DIR = ROOT / "evaluation" / "results"
@@ -55,6 +57,10 @@ ANSWER_METRIC_KEYS = [
     "citation_validity", "has_required_citations", "evidence_coverage",
     "admits_insufficient_evidence_when_needed", "keyword_overlap",
     "unsupported_citation_count",
+]
+CLAIM_METRIC_KEYS = [
+    "cited_claim_rate", "unknown_citation_rate",
+    "high_risk_claim_rate", "abstention_claim_rate",
 ]
 CAPABILITY_KEYS = [
     "requires_text_context", "requires_graph_context",
@@ -123,6 +129,10 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
         record["answer"] = compute_answer_metrics(
             answer, result.get("citations") or {}, q
         )
+        claim_scores = score_claims(answer, result.get("citations") or {})
+        record["claims"] = {
+            k: v for k, v in claim_scores.items() if k != "claims"
+        }
         abstained = is_abstention(result, answer)
         record["abstained"] = abstained
         abstention_records.append(
@@ -156,6 +166,8 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
     )
     for key in ANSWER_METRIC_KEYS:
         aggregates[key] = _avg(r["answer"].get(key) for r in per_question)
+    for key in CLAIM_METRIC_KEYS:
+        aggregates[key] = _avg(r["claims"].get(key) for r in per_question)
 
     return {
         "per_question": per_question,
@@ -231,6 +243,8 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
             "reasoning_path_hit_rate", "citation_validity"]
     abst = ["abstention_rate", "correct_abstention_rate",
             "false_abstention_rate", "over_answer_rate", "answer_coverage_rate"]
+    claim = ["cited_claim_rate", "unknown_citation_rate",
+             "high_risk_claim_rate", "abstention_claim_rate"]
 
     lines = [
         "# Full Evaluation Summary (Phase 3B)",
@@ -259,6 +273,19 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
         lines.append(
             f"| {method} | "
             + " | ".join(fmt(data["aggregates"].get(k)) for k in core) + " |"
+        )
+
+    lines += [
+        "",
+        "## Claim-level faithfulness (Phase 3C, heuristic)",
+        "",
+        "| Method | " + " | ".join(claim) + " |",
+        "|---|" + "---|" * len(claim),
+    ]
+    for method, data in evaluations.items():
+        lines.append(
+            f"| {method} | "
+            + " | ".join(fmt(data["aggregates"].get(k)) for k in claim) + " |"
         )
 
     lines += [
@@ -326,8 +353,18 @@ def main() -> None:
         close_vector()
 
     RESULTS_DIR.mkdir(exist_ok=True)
+    metadata = save_run_metadata(
+        RESULTS_DIR / "run_metadata.json", BENCHMARK_PATH, len(questions)
+    )
     with open(RESULTS_DIR / "full_evaluation_results.json", "w", encoding="utf-8") as f:
-        json.dump({"n_questions": len(questions), "methods": evaluations}, f, indent=2)
+        json.dump(
+            {
+                "n_questions": len(questions),
+                "run_metadata": metadata,
+                "methods": evaluations,
+            },
+            f, indent=2,
+        )
 
     write_main_csv(evaluations, RESULTS_DIR / "full_evaluation_table.csv")
     write_summary_md(evaluations, len(questions),

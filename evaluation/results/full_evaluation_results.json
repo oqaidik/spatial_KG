@@ -1,5 +1,21 @@
 {
   "n_questions": 30,
+  "run_metadata": {
+    "timestamp_utc": "2026-07-09T23:36:46.274280+00:00",
+    "git_commit": "832f8417db923825235ef3c6953c58e960ae60e1",
+    "llm_provider": "mock",
+    "llm_model": null,
+    "benchmark_file": "C:\\Users\\ADMIN\\Desktop\\graph-aec-projects\\spatial_KG\\evaluation\\benchmark_questions.json",
+    "n_benchmark_questions": 30,
+    "config": {
+      "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
+      "HYBRID_PARTIAL_THRESHOLD": 0.35,
+      "VECTOR_SCORE_THRESHOLD": 0.7,
+      "ENABLE_HYBRID_ABSTENTION": true
+    },
+    "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
   "methods": {
     "cypher_only_retrieval": {
       "per_question": [
@@ -51,6 +67,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -95,6 +118,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -138,6 +168,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -189,6 +226,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -233,6 +277,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -276,6 +327,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -324,6 +382,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -370,6 +435,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -418,6 +490,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -464,6 +543,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -515,6 +601,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -559,6 +652,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -602,6 +702,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -653,6 +760,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -696,6 +810,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -747,6 +868,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -794,6 +922,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -837,6 +972,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -885,6 +1027,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -928,6 +1077,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -973,6 +1129,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -1016,6 +1179,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -1061,6 +1231,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -1104,6 +1281,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -1149,6 +1333,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -1192,6 +1383,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -1237,6 +1435,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -1280,6 +1485,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
           },
           "abstained": true
         },
@@ -1325,6 +1537,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         },
         {
@@ -1369,6 +1588,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
           "abstained": true
         }
       ],
@@ -1389,7 +1615,11 @@
         "evidence_coverage": null,
         "admits_insufficient_evidence_when_needed": 1.0,
         "keyword_overlap": 0.157,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.3167
       },
       "abstention": {
         "abstention_rate": 0.6333,
@@ -1458,6 +1688,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -1505,6 +1742,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -1554,6 +1798,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -1601,6 +1852,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -1650,6 +1908,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -1697,6 +1962,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -1746,6 +2018,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -1793,6 +2072,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -1842,6 +2128,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -1889,6 +2182,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -1938,6 +2238,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -1985,6 +2292,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2034,6 +2348,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2081,6 +2402,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2130,6 +2458,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2177,6 +2512,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2226,6 +2568,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2273,6 +2622,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2322,6 +2678,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2369,6 +2732,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2418,6 +2788,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2465,6 +2842,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2514,6 +2898,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2561,6 +2952,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2610,6 +3008,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2657,6 +3062,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2706,6 +3118,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2753,6 +3172,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -2802,6 +3228,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -2850,6 +3283,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         }
       ],
@@ -2870,7 +3310,11 @@
         "evidence_coverage": null,
         "admits_insufficient_evidence_when_needed": 0.0,
         "keyword_overlap": 0.0253,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0
       },
       "abstention": {
         "abstention_rate": 0.0,
@@ -2952,6 +3396,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -3044,6 +3495,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3116,6 +3574,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3187,6 +3652,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -3277,6 +3749,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -3394,6 +3873,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3511,6 +3997,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3616,6 +4109,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3700,6 +4200,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -3818,6 +4325,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3908,6 +4422,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -3997,6 +4518,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4071,6 +4599,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4142,6 +4677,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -4232,6 +4774,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4303,6 +4852,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -4421,6 +4977,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4528,6 +5091,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4619,6 +5189,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4676,6 +5253,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -4749,6 +5333,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -4820,6 +5411,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -4938,6 +5536,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -5053,6 +5658,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -5158,6 +5770,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -5215,6 +5834,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": true,
           "retrieval_confidence": {
@@ -5305,6 +5931,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -5378,6 +6011,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -5468,6 +6108,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -5541,6 +6188,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -5571,7 +6225,11 @@
         "evidence_coverage": null,
         "admits_insufficient_evidence_when_needed": 0.0,
         "keyword_overlap": 0.3013,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0
       },
       "abstention": {
         "abstention_rate": 0.0333,
@@ -5614,6 +6272,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5635,6 +6300,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5658,6 +6330,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5679,6 +6358,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5702,6 +6388,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5723,6 +6416,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5746,6 +6446,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5767,6 +6474,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5790,6 +6504,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5811,6 +6532,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5834,6 +6562,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5855,6 +6590,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5878,6 +6620,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5899,6 +6648,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5922,6 +6678,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5943,6 +6706,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -5966,6 +6736,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -5987,6 +6764,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -6010,6 +6794,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -6031,6 +6822,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -6054,6 +6852,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -6075,6 +6880,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -6098,6 +6910,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -6119,6 +6938,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -6142,6 +6968,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -6163,6 +6996,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -6186,6 +7026,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -6207,6 +7054,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -6230,6 +7084,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -6252,6 +7113,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         }
       ],
@@ -6272,7 +7140,11 @@
         "evidence_coverage": null,
         "admits_insufficient_evidence_when_needed": 1.0,
         "keyword_overlap": 0.0536,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.6667
       },
       "abstention": {
         "abstention_rate": 1.0,
@@ -6345,6 +7217,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -6396,6 +7275,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -6449,6 +7335,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -6500,6 +7393,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -6553,6 +7453,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -6604,6 +7511,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -6657,6 +7571,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -6708,6 +7629,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -6761,6 +7689,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -6812,6 +7747,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -6865,6 +7807,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -6916,6 +7865,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -6969,6 +7925,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7020,6 +7983,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7073,6 +8043,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7124,6 +8101,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7177,6 +8161,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7228,6 +8219,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7281,6 +8279,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7332,6 +8337,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7385,6 +8397,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7436,6 +8455,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7489,6 +8515,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7540,6 +8573,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7593,6 +8633,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7644,6 +8691,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7697,6 +8751,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7748,6 +8809,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -7801,6 +8869,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7853,6 +8928,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         }
       ],
@@ -7873,7 +8955,11 @@
         "evidence_coverage": 1.0,
         "admits_insufficient_evidence_when_needed": 0.0,
         "keyword_overlap": 0.0098,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.5,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0
       },
       "abstention": {
         "abstention_rate": 0.0,
@@ -7948,6 +9034,13 @@
               "G3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -7992,6 +9085,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -8035,6 +9135,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8090,6 +9197,13 @@
               "G3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8134,6 +9248,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -8177,6 +9298,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8228,6 +9356,13 @@
               "G2"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8277,6 +9412,13 @@
               "G1",
               "G2"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -8328,6 +9470,13 @@
               "G2"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8377,6 +9526,13 @@
               "G1",
               "G2"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false
         },
@@ -8432,6 +9588,13 @@
               "G3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8476,6 +9639,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -8519,6 +9689,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8574,6 +9751,13 @@
               "G3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8617,6 +9801,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8672,6 +9863,13 @@
               "G3"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8722,6 +9920,13 @@
               "G2"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8765,6 +9970,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8816,6 +10028,13 @@
               "G2"
             ]
           },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false
         },
         {
@@ -8859,6 +10078,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8904,6 +10130,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -8947,6 +10180,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -8992,6 +10232,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -9035,6 +10282,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -9080,6 +10334,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -9123,6 +10384,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -9168,6 +10436,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -9211,6 +10486,13 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
           },
           "abstained": true
         },
@@ -9256,6 +10538,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         },
         {
@@ -9300,6 +10589,13 @@
             "unknown_citation_count": 0,
             "cited_ids": []
           },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
           "abstained": true
         }
       ],
@@ -9320,7 +10616,11 @@
         "evidence_coverage": 1.0,
         "admits_insufficient_evidence_when_needed": 1.0,
         "keyword_overlap": 0.0389,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.1833,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.4222
       },
       "abstention": {
         "abstention_rate": 0.6333,
@@ -9410,6 +10710,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -9517,6 +10824,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -9597,6 +10911,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -9676,6 +10997,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -9780,6 +11108,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -9917,6 +11252,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10054,6 +11396,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10176,6 +11525,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10272,6 +11628,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -10410,6 +11773,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10514,6 +11884,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10616,6 +11993,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10699,6 +12083,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10778,6 +12169,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -10881,6 +12279,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -10960,6 +12365,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -11099,6 +12511,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -11224,6 +12643,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -11330,6 +12756,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -11391,6 +12824,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -11472,6 +12912,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -11551,6 +12998,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -11689,6 +13143,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -11823,6 +13284,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -11945,6 +13413,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -12006,6 +13481,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
           },
           "abstained": true,
           "retrieval_confidence": {
@@ -12109,6 +13591,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -12192,6 +13681,13 @@
               "V2",
               "V3"
             ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
           },
           "abstained": false,
           "retrieval_confidence": {
@@ -12295,6 +13791,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -12377,6 +13880,13 @@
               "V3"
             ]
           },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
           "abstained": false,
           "retrieval_confidence": {
             "score": 1.0,
@@ -12407,7 +13917,11 @@
         "evidence_coverage": 1.0,
         "admits_insufficient_evidence_when_needed": 0.3333,
         "keyword_overlap": 0.0556,
-        "unsupported_citation_count": 0.0
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.7278,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0111
       },
       "abstention": {
         "abstention_rate": 0.0333,

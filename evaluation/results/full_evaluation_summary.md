@@ -22,6 +22,18 @@ LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 | cypher_llm | 0.7121 | 0.2247 | 0.6108 | 0.7407 | 0.2439 | 0.367 | 0.0 | 1.0 |
 | hybrid_graphrag_llm | 0.333 | 0.9611 | 0.5184 | 0.3348 | 0.939 | 0.4936 | 0.7778 | 1.0 |
 
+## Claim-level faithfulness (Phase 3C, heuristic)
+
+| Method | cited_claim_rate | unknown_citation_rate | high_risk_claim_rate | abstention_claim_rate |
+|---|---|---|---|---|
+| cypher_only_retrieval | 0.0 | 0.0 | 0.0 | 0.3167 |
+| vector_only_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
+| hybrid_graphrag_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
+| llm_only | 0.0 | 0.0 | 0.0 | 0.6667 |
+| vector_rag_llm | 0.5 | 0.0 | 0.0 | 0.0 |
+| cypher_llm | 0.1833 | 0.0 | 0.0 | 0.4222 |
+| hybrid_graphrag_llm | 0.7278 | 0.0 | 0.0 | 0.0111 |
+
 ## Abstention and confidence (RQ4)
 
 | Method | abstention_rate | correct_abstention_rate | false_abstention_rate | over_answer_rate | answer_coverage_rate | mean_confidence | decisions |

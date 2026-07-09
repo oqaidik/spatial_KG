@@ -57,6 +57,7 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 2D**: Evidence-grounded LLM answer generation with citations + automatic faithfulness checks (mock provider by default)
 - [x] **Phase 3A**: 30-question benchmark with gold evidence + quantitative evaluation framework (retrieval and answer metrics over all 7 conditions)
 - [x] **Phase 3B**: Evaluation audit (macro + micro metrics), retrieval confidence scoring, calibrated abstention in hybrid GraphRAG, and abstention metrics
+- [x] **Phase 3C**: Configurable real provider + run metadata, claim-level faithfulness metrics, threshold ablation, optional real-provider runner
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -185,6 +186,42 @@ python evaluation/run_full_evaluation.py
 ```
 
 Results now include macro + micro metrics, grouped metrics (`full_evaluation_by_{question_type,reasoning_type,capability}.csv`), confidence statistics, and abstention metrics.
+
+## Phase 3C: Real-provider evaluation and ablation
+
+Answers are now scored at **claim level** (sentence-split claims with per-claim citation checks and a heuristic unsupported-claim risk), every run saves **metadata** (provider, model, git commit, thresholds, benchmark version) for reproducibility, and the LLM provider/model are fully configurable via `LLM_PROVIDER` / `LLM_MODEL` (mock stays the default; keys are never committed). See [docs/real_provider_experiments.md](docs/real_provider_experiments.md).
+
+Offline ablation (no LLM needed — sweeps the abstention thresholds):
+
+```bash
+python evaluation/run_threshold_ablation.py
+```
+
+Mock full evaluation:
+
+```bash
+python evaluation/run_full_evaluation.py
+```
+
+Real provider smoke test (cmd):
+
+```bash
+set LLM_PROVIDER=anthropic
+set LLM_MODEL=your_model_name_here
+set ANTHROPIC_API_KEY=your_api_key_here
+python evaluation/run_real_provider_evaluation.py --limit 5
+```
+
+PowerShell:
+
+```powershell
+$env:LLM_PROVIDER="anthropic"
+$env:LLM_MODEL="your_model_name_here"
+$env:ANTHROPIC_API_KEY="your_api_key_here"
+python evaluation/run_real_provider_evaluation.py --limit 5
+```
+
+Real-provider results are saved under `evaluation/results/real_provider/` with their `run_metadata.json`.
 
 ## Expected Paper Contribution
 

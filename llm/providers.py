@@ -7,8 +7,10 @@ their SDKs are imported lazily and are NOT project dependencies yet.
 
     LLM_PROVIDER=mock        (default)
     LLM_PROVIDER=anthropic   (requires `pip install anthropic` + ANTHROPIC_API_KEY)
+    LLM_MODEL=<model-id>     (optional override; provider-specific default used
+                              when unset — never hardcoded inside method logic)
 
-TODO (Phase 3): OpenAI and Gemini / Vertex AI providers for cross-model
+TODO (Phase 3C+): OpenAI and Gemini / Vertex AI providers for cross-model
 robustness experiments.
 """
 
@@ -95,13 +97,18 @@ class MockLLMProvider(LLMProvider):
         return " ".join(parts)
 
 
+# Safe default model for the Anthropic provider; override with LLM_MODEL.
+DEFAULT_ANTHROPIC_MODEL = "claude-opus-4-8"
+
+
 class AnthropicLLMProvider(LLMProvider):
     """Claude provider (optional). Requires `pip install anthropic` and
-    ANTHROPIC_API_KEY in the environment."""
+    ANTHROPIC_API_KEY in the environment. Model comes from LLM_MODEL (or the
+    explicit `model` argument), falling back to DEFAULT_ANTHROPIC_MODEL."""
 
     name = "anthropic"
 
-    def __init__(self, model: str = "claude-opus-4-8"):
+    def __init__(self, model: str | None = None):
         try:
             import anthropic
         except ImportError as exc:
@@ -110,20 +117,25 @@ class AnthropicLLMProvider(LLMProvider):
                 "pip install anthropic (and set ANTHROPIC_API_KEY). "
                 "Use LLM_PROVIDER=mock to run without it."
             ) from exc
+        if not os.getenv("ANTHROPIC_API_KEY"):
+            raise EnvironmentError(
+                "LLM_PROVIDER=anthropic but ANTHROPIC_API_KEY is not set. "
+                "Export the key (never commit it), or use LLM_PROVIDER=mock."
+            )
         self._client = anthropic.Anthropic()
-        self._model = model
+        self.model = model or os.getenv("LLM_MODEL") or DEFAULT_ANTHROPIC_MODEL
 
     def generate(self, prompt: str) -> str:
         response = self._client.messages.create(
-            model=self._model,
+            model=self.model,
             max_tokens=1024,
             messages=[{"role": "user", "content": prompt}],
         )
         return next(b.text for b in response.content if b.type == "text")
 
 
-# TODO: OpenAILLMProvider (Phase 3)
-# TODO: GeminiLLMProvider / Vertex AI (Phase 3)
+# TODO: OpenAILLMProvider (Phase 3C+)
+# TODO: GeminiLLMProvider / Vertex AI (Phase 3C+)
 
 
 def get_llm_provider() -> LLMProvider:
