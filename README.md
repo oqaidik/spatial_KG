@@ -10,7 +10,7 @@ Build a research framework that represents BIM / floor-plan data as a **Neo4j sp
 
 - LLMs and vector-only RAG struggle with **spatial and relational reasoning** (adjacency, connectivity, containment) and with **rule-based compliance checks** that require exact facts, not fuzzy similarity.
 - Building codes and design requirements are naturally **relational constraints** over building entities — a knowledge graph is the natural substrate.
-- Grounding LLM answers in explicit graph paths enables **auditable, low-hallucination explanations**, which matter for regulated AEC (Architecture, Engineering, Construction) workflows.
+- Grounding LLM answers in explicit graph paths is intended to enable **auditable, evidence-linked explanations** for regulated AEC (Architecture, Engineering, Construction) workflows. This is the project's motivating hypothesis, not yet a demonstrated result — current ablations (see Phase 4B-1) show the hybrid pipeline's evidence quality on its own synthetic benchmark still needs work, and no hallucination-rate claim is supported until real-provider evaluation and human validation are complete.
 
 ## Target Architecture
 
@@ -59,6 +59,9 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 3B**: Evaluation audit (macro + micro metrics), retrieval confidence scoring, calibrated abstention in hybrid GraphRAG, and abstention metrics
 - [x] **Phase 3C**: Configurable real provider + run metadata, claim-level faithfulness metrics, threshold ablation, optional real-provider runner
 - [x] **Phase 4A**: Multi-layout dataset (6 controlled layouts, 5 violation types + valid control), layout-aware retrieval/LLM/API, 60-question benchmark
+- [x] **Phase 4B (tooling only, no real-provider results yet)**: real-provider evaluation *scaffold* — dry-run, resume, richer run metadata, paper-oriented result-table generation, and qualitative case-study extraction. No real-provider run has been executed against the paper-facing test split; the mock-provider numbers this scaffold currently produces are a pipeline check, not an evaluation result.
+- [x] **Phase 4B-0**: Scientific audit fixes — corrected macro-F1 empty-evidence policy, directional reasoning-path matching, modality-specific metrics, dev/test/stress benchmark splits, benchmark validator, hybrid-fusion contribution ablation, resume-cache safety checks, and a pytest test suite. See [docs/evaluation_framework.md](docs/evaluation_framework.md).
+- [x] **Phase 4B-1**: Held-out split repair (test split was contaminated by dev templates; rebuilt with genuine paraphrases), fixed a mislabeled benchmark question, explicit `--split` selection on every evaluation runner, provider-failure isolation (a failed API call now marks the run incomplete instead of being aggregated as a normal result), and a claim-language pass removing overclaiming wording ("paper-ready" → "paper-oriented", "low-hallucination" → "auditable evidence", "semantic faithfulness" → "heuristic claim-risk checks"). See [docs/evaluation_framework.md](docs/evaluation_framework.md) and [docs/real_provider_experiments.md](docs/real_provider_experiments.md).
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
 ## Run Locally
@@ -204,13 +207,13 @@ Mock full evaluation:
 python evaluation/run_full_evaluation.py
 ```
 
-Real provider smoke test (cmd):
+Real provider smoke test (cmd) — `--split` is required unless `--dry-run` is used:
 
 ```bash
 set LLM_PROVIDER=anthropic
 set LLM_MODEL=your_model_name_here
 set ANTHROPIC_API_KEY=your_api_key_here
-python evaluation/run_real_provider_evaluation.py --limit 5
+python evaluation/run_real_provider_evaluation.py --split dev --limit 5
 ```
 
 PowerShell:
@@ -219,7 +222,7 @@ PowerShell:
 $env:LLM_PROVIDER="anthropic"
 $env:LLM_MODEL="your_model_name_here"
 $env:ANTHROPIC_API_KEY="your_api_key_here"
-python evaluation/run_real_provider_evaluation.py --limit 5
+python evaluation/run_real_provider_evaluation.py --split dev --limit 5
 ```
 
 Real-provider results are saved under `evaluation/results/real_provider/` with their `run_metadata.json`.
@@ -235,6 +238,76 @@ uvicorn backend.main:app --reload
 ```
 
 New endpoint: `GET /layouts` lists layout ids and summaries; `/graph/ask`, `/hybrid/ask`, `/llm/cypher/ask`, and `/llm/hybrid/ask` accept an optional `"layout_id"` in the request body.
+
+## Phase 4B: Real-provider evaluation over the 60-question benchmark
+
+Turns the pipeline into a reproducible experimental study: cost-controlled real-provider runs over all 60 layout-aware questions, paper-oriented result tables (RQ2/RQ3/RQ4), and qualitative case studies. Mock stays the default; real-provider runs only execute if `LLM_PROVIDER` and its API key are configured, and every run saves full metadata (provider, model, timestamp, git commit, benchmark file hash, question count, partial/full flag, layout count, thresholds). See [docs/real_provider_experiments.md](docs/real_provider_experiments.md).
+
+```powershell
+$env:LLM_PROVIDER="anthropic"
+$env:LLM_MODEL="your_model_name_here"
+$env:ANTHROPIC_API_KEY="your_api_key_here"
+
+# Dry run: no API calls, prints split/plan/estimated calls/model/hash/worktree state
+python evaluation/run_real_provider_evaluation.py --dry-run --split test
+
+# Smoke test on dev (never report dev-split numbers as a result)
+python evaluation/run_real_provider_evaluation.py --split dev --limit 5
+
+# Paper-facing headline run: the locked, held-out test split
+python evaluation/run_real_provider_evaluation.py --split test --resume
+
+# Stress split, reported separately — never folded into the test headline
+python evaluation/run_real_provider_evaluation.py --split stress
+
+# Paper-oriented tables and grouped analysis
+python evaluation/analyze_real_provider_results.py
+
+# Qualitative case studies (Hybrid vs. Vector, Cypher vs. Vector, over-answering,
+# correct no-violation reporting, contrastive layout adjacency)
+python evaluation/extract_case_studies.py
+```
+
+If no real provider is configured, `analyze_real_provider_results.py` and `extract_case_studies.py` print setup instructions and exit cleanly instead of crashing — `extract_case_studies.py` also works offline over the mock `run_full_evaluation.py` outputs.
+
+Outputs: `evaluation/results/real_provider/{real_provider_results.json, real_provider_summary.md, real_provider_table.csv, real_provider_by_question_type.csv, real_provider_by_layout.csv, real_provider_claim_faithfulness.csv}` and `evaluation/results/case_studies.{md,json}`.
+
+## Phase 4B-0: Scientific audit fixes
+
+An independent review found the evaluation not yet paper-ready: macro-F1 silently excluded complete retrieval misses (inflating scores), thresholds were tuned and evaluated on the same data (leakage), reasoning-path matching ignored edge direction, faithfulness metrics only checked citation syntax, and hybrid fusion's contribution was never isolated. This phase is a corrective audit, not new capability — see [docs/evaluation_framework.md](docs/evaluation_framework.md) for the full policy writeups.
+
+```bash
+# Static benchmark validation (no Neo4j required)
+python evaluation/validate_benchmark.py
+
+# Threshold tuning now restricted to the dev split automatically
+python evaluation/run_threshold_ablation.py
+
+# Isolates the contribution of vector retrieval, MENTIONS anchoring,
+# graph expansion, and the violation-topic fallback
+python evaluation/run_hybrid_ablation.py
+
+# Test suite: retrieval metrics, benchmark validation, abstention policy,
+# claim-faithfulness edge cases, resume-cache compatibility
+pytest
+```
+
+Key fixes: an explicit empty-gold/empty-retrieval policy for precision/recall/F1 (`evaluation/retrieval_metrics.py`), `is not None` zero-handling in the threshold ablation, direction-sensitive reasoning-path matching (symmetric relations like `ADJACENT_TO` only), modality-specific precision/recall so vector-only isn't penalized for graph entities it can't retrieve, an initial `dev`/`test`/`stress` split, explicit `negative_evidence` semantics for answerable "no violation" questions (previously indistinguishable from unanswerable ones), and resume-cache compatibility checks (provider/model/benchmark-hash/thresholds must match or the cache is discarded).
+
+## Phase 4B-1: Held-out split repair, run safety, and claim-scope correction
+
+A second independent re-audit found the Phase 4B-0 fixes correct but the repository **still not safe for paper-facing real-provider evaluation**: the new `test` split was template-identical to `dev` (same phrasing, different layout — not actually held out), one benchmark question (Q068) was mislabeled unanswerable despite targeting a layout with a known violation, evaluation runners had no way to select a split explicitly, resume-cache checks were too weak (didn't cover prompt/corpus hashes or dirty-worktree state), and a failed API call could be silently aggregated as a normal answer. Several doc phrases ("paper-ready", "low-hallucination", "semantic faithfulness") overclaimed relative to the evidence.
+
+```bash
+python evaluation/validate_benchmark.py          # now also reports split-overlap/duplicate counts
+python evaluation/run_full_evaluation.py --split test      # headline result
+python evaluation/run_full_evaluation.py --split stress    # robustness probe, reported separately
+python evaluation/run_threshold_ablation.py --split dev    # explicit; this is the only non-leakage mode
+python evaluation/run_real_provider_evaluation.py --dry-run --split test
+pytest
+```
+
+Key fixes: **Q068** relabeled from `insufficient_evidence` to answerable with correct door-width-violation gold evidence; the contaminated 12-question `test` split reassigned to `dev` and rebuilt from scratch with genuinely paraphrased wording (Q069-Q080) not used to tune retrieval; `evaluation/validate_benchmark.py` now detects exact and template-level (Jaccard-similarity) overlap across splits and fails on exact dev/test duplicates; every evaluation runner takes an explicit `--split` (required on the real-provider runner unless `--dry-run`); resume-cache compatibility now also checks prompt-template hash, regulation-corpus hash, and split, and a `get_provider_config()` helper (`llm/providers.py`) ensures an unset `LLM_MODEL` is recorded as its concrete fallback, never `null`; a failed real-provider call is marked `failed: true`, excluded from metric aggregates, and flips the run's `run_status` to `incomplete`; and doc language was corrected project-wide (hybrid ablation's actual finding — full fusion currently underperforms the graph-only variant — is now stated plainly instead of assuming hybrid superiority).
 
 ## Expected Paper Contribution
 

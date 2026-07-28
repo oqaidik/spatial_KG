@@ -7,3 +7,4 @@ networkx
 pandas
 sentence-transformers
 numpy
+pytest

@@ -125,7 +125,9 @@ MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:
 WHERE $room_id IS NULL OR r.id = $room_id
    OR toLower(r.name) CONTAINS toLower($room_id)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)
-RETURN r AS room, q AS requirement, c AS clause
+OPTIONAL MATCH (r)-[:HAS_VIOLATION]->(v:Violation)-[:VIOLATES]->(q)
+OPTIONAL MATCH (v)-[:SUPPORTED_BY_FACT]->(fact:Room)
+RETURN r AS room, q AS requirement, c AS clause, v AS violation, fact AS causal_fact
 """
 
 
@@ -231,6 +233,7 @@ def get_evidence_for_violation(room_id: str | None = None,
         }
     row = rows[0]
     room, req, clause = row["room"], row["requirement"], row["clause"]
+    violation, causal_fact = row.get("violation"), row.get("causal_fact")
     evidence = [_node_evidence("Room", room), _node_evidence("Requirement", req)]
     path = (
         f"(Room {room.get('name')})-[:VIOLATES]->"
@@ -239,12 +242,39 @@ def get_evidence_for_violation(room_id: str | None = None,
     if clause:
         evidence.append(_node_evidence("RegulationClause", clause))
         path += f"-[:SUPPORTED_BY]->(RegulationClause {clause.get('code')})"
+    causal_evidence_summary = None
+    if violation:
+        # Causal evidence path (Phase 4B-2): Room -[:HAS_VIOLATION]->
+        # Violation -[:VIOLATES]-> Requirement, plus (when representable)
+        # the room carrying the causal spatial/property fact. This is
+        # additive detail — the direct Room-VIOLATES->Requirement path and
+        # answer above are unchanged for backward compatibility.
+        evidence.append(_node_evidence("Violation", violation))
+        causal_path = (
+            f"(Room {room.get('name')})-[:HAS_VIOLATION]->"
+            f"(Violation {violation.get('id')})-[:VIOLATES]->"
+            f"(Requirement {req.get('name')})"
+        )
+        if causal_fact:
+            evidence.append(_node_evidence("Room", causal_fact))
+            causal_path += (
+                f"; (Violation {violation.get('id')})-[:SUPPORTED_BY_FACT]->"
+                f"(Room {causal_fact.get('name')})"
+            )
+        causal_evidence_summary = (
+            f"{violation.get('explanation')} "
+            f"(observed: {violation.get('observed_value')}, "
+            f"expected: {violation.get('expected_value')})"
+        )
+        path += " | causal evidence: " + causal_path
     return {
         "answer_type": "violation_evidence",
         "layout_id": _lid(layout_id),
         "answer": (
             f"{room.get('name')} violates {req.get('name')}: "
             f"{req.get('description')}"
+            + (f" Causal evidence: {causal_evidence_summary}"
+               if causal_evidence_summary else "")
         ),
         "evidence_path": path,
         "evidence": evidence,

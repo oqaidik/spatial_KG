@@ -55,13 +55,17 @@ Q_EXPAND_REQUIREMENT = """
 MATCH (q:Requirement) WHERE q.id IN $req_ids
 OPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)
-RETURN q AS requirement, room, clause, [] AS violations
+OPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)
+OPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)
+RETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations
 """
 
 Q_ALL_VIOLATIONS = """
 MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)
-RETURN q AS requirement, room, clause, [] AS violations
+OPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)
+OPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)
+RETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations
 """
 
 VIOLATION_TOPICS = {"violation", "violates", "invalid", "evidence"}
@@ -73,11 +77,15 @@ OPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)
 OPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)
 OPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)
 OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)
+OPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)
+OPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)
 RETURN room,
        collect(DISTINCT adj) AS adjacent_rooms,
        collect(DISTINCT conn) AS connected_rooms,
        collect(DISTINCT q) AS violated_requirements,
-       collect(DISTINCT clause) AS clauses
+       collect(DISTINCT clause) AS clauses,
+       collect(DISTINCT violation) AS violation_nodes,
+       collect(DISTINCT causal_fact) AS causal_facts
 """
 
 
@@ -108,9 +116,15 @@ def anchor_entities(question: str, chunks: list[dict]) -> dict:
 # Step C — graph expansion
 # ---------------------------------------------------------------------------
 
-def expand_graph(anchors: dict, layout_id: str | None = None) -> dict:
+def expand_graph(anchors: dict, layout_id: str | None = None,
+                 use_violation_fallback: bool = True) -> dict:
     """Expand anchored entities into evidence nodes and reasoning paths,
-    scoped to one layout (default layout when layout_id is None)."""
+    scoped to one layout (default layout when layout_id is None).
+
+    `use_violation_fallback` gates the "expand all VIOLATES facts when a
+    violation-topic keyword is present but no MENTIONS-anchored requirement
+    matched" behavior — exposed so evaluation/run_hybrid_ablation.py can
+    measure its individual contribution (Phase 4B-0)."""
     layout_id = layout_id or DEFAULT_LAYOUT_ID
     evidence: dict[str, dict] = {}  # keyed by label:id to dedupe
     paths: list[dict] = []
@@ -124,6 +138,28 @@ def expand_graph(anchors: dict, layout_id: str | None = None) -> dict:
             evidence[key] = _node_evidence(label, node)
         return key
 
+    def add_causal_violation_path(room_key, req_key, row) -> None:
+        """Additive causal-evidence path (Phase 4B-2): Room -[:HAS_VIOLATION]->
+        Violation -[:VIOLATES]-> Requirement, plus the room carrying the
+        causal spatial/property fact when one is representable. Complements
+        (does not replace) the direct room_violation_requirement_clause path."""
+        violation = row.get("violation")
+        if not (room_key and req_key and violation and violation.get("id")):
+            return
+        violation_key = add("Violation", violation)
+        if not violation_key:
+            return
+        path = [room_key, "HAS_VIOLATION", violation_key, "VIOLATES", req_key]
+        paths.append({"path_type": "causal_violation_evidence", "path": path})
+        causal_fact = row.get("causal_fact")
+        if causal_fact:
+            fact_key = add("Room", causal_fact)
+            if fact_key:
+                paths.append({
+                    "path_type": "violation_causal_fact",
+                    "path": [violation_key, "SUPPORTED_BY_FACT", fact_key],
+                })
+
     requirement_rows = []
     if anchors["requirements"]:
         cypher_used.append(Q_EXPAND_REQUIREMENT.strip())
@@ -133,7 +169,7 @@ def expand_graph(anchors: dict, layout_id: str | None = None) -> dict:
         )
     # Topic fallback: violation-focused questions expand all VIOLATES facts
     # even when no retrieved chunk MENTIONS the violated requirement.
-    if VIOLATION_TOPICS & set(anchors["topics"]) and not any(
+    if use_violation_fallback and VIOLATION_TOPICS & set(anchors["topics"]) and not any(
         row["room"] for row in requirement_rows
     ):
         cypher_used.append(Q_ALL_VIOLATIONS.strip())
@@ -150,6 +186,7 @@ def expand_graph(anchors: dict, layout_id: str | None = None) -> dict:
                 paths.append(
                     {"path_type": "room_violation_requirement_clause", "path": path}
                 )
+                add_causal_violation_path(room_key, req_key, row)
 
     if anchors["rooms"]:
         cypher_used.append(Q_EXPAND_ROOM.strip())
@@ -186,6 +223,17 @@ def expand_graph(anchors: dict, layout_id: str | None = None) -> dict:
                     paths.append(
                         {"path_type": "room_violation_requirement_clause", "path": path}
                     )
+                    # Our controlled layouts have at most one violation per
+                    # room, so a single-item violation_nodes/causal_facts
+                    # list unambiguously corresponds to this requirement;
+                    # skip (no misattribution) if a room ever has more than one.
+                    if len(row["violated_requirements"]) == 1:
+                        violation = (row["violation_nodes"] or [None])[0]
+                        causal_fact = (row["causal_facts"] or [None])[0]
+                        add_causal_violation_path(
+                            room_key, req_key,
+                            {"violation": violation, "causal_fact": causal_fact},
+                        )
 
     # Dedupe identical paths (requirement- and room-expansion can overlap)
     seen, unique_paths = set(), []

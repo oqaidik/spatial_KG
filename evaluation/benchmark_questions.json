@@ -1,6 +1,6 @@
 {
-  "version": "0.4",
-  "description": "Compliance-QA benchmark over 6 controlled floor-plan layouts (Phase 4A). 60 questions; Q001-Q030 target the default layout (layout_invalid_bedroom_area, no layout_id field for backward compatibility), Q031-Q060 carry explicit layout_id. Fields `id` and `expected_answer` kept for Phase 2 runner compatibility.",
+  "version": "0.6",
+  "description": "Compliance-QA benchmark over 6 controlled floor-plan layouts (Phase 4A). 60 questions; Q001-Q030 target the default layout (layout_invalid_bedroom_area, no layout_id field for backward compatibility), Q031-Q060 carry explicit layout_id. Fields `id` and `expected_answer` kept for Phase 2 runner compatibility. Phase 4B-0: added split field (dev/test/stress; threshold tuning uses dev only, headline results report test and stress separately), negative_evidence semantics for answerable empty-gold questions (Q031), and paraphrase/stress questions Q061+. Phase 4B-1: fixed Q068 mislabeling (was insufficient_evidence despite a known door-width violation in its layout; now answerable with gold evidence), reassigned the template-contaminated original test items to dev, and added a genuinely paraphrased 12-question test split (Q069-Q080) with different wording/structure from dev, not used to tune retrieval.",
   "questions": [
     {
       "question_id": "Q001",
@@ -38,7 +38,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q002",
@@ -75,7 +76,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q003",
@@ -112,7 +114,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q004",
@@ -146,7 +149,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q005",
@@ -179,7 +183,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q006",
@@ -204,7 +209,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q007",
@@ -237,7 +243,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q008",
@@ -267,7 +274,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q009",
@@ -291,7 +299,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q010",
@@ -323,7 +332,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q011",
@@ -357,7 +367,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q012",
@@ -384,7 +395,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q013",
@@ -411,7 +423,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q014",
@@ -447,7 +460,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q015",
@@ -480,7 +494,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q016",
@@ -517,7 +532,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q017",
@@ -565,7 +581,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q018",
@@ -613,7 +630,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q019",
@@ -649,7 +667,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q020",
@@ -672,7 +691,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q021",
@@ -695,7 +715,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q022",
@@ -718,7 +739,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q023",
@@ -752,7 +774,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q024",
@@ -784,7 +807,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q025",
@@ -818,7 +842,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q026",
@@ -839,7 +864,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q027",
@@ -860,7 +886,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q028",
@@ -881,7 +908,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q029",
@@ -904,7 +932,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q030",
@@ -931,7 +960,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q031",
@@ -946,14 +976,22 @@
         "requirements": [],
         "regulation_clauses": [],
         "document_chunks": [],
-        "reasoning_paths": []
+        "reasoning_paths": [],
+        "negative_evidence": [
+          {
+            "type": "no_violation_edges",
+            "layout_id": "layout_valid_compact",
+            "description": "No Room in this layout has a VIOLATES relationship."
+          }
+        ]
       },
       "expected_capabilities": {
         "requires_text_context": false,
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q032",
@@ -981,7 +1019,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q033",
@@ -1014,7 +1053,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q034",
@@ -1038,7 +1078,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q035",
@@ -1093,7 +1134,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q036",
@@ -1128,7 +1170,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q037",
@@ -1166,7 +1209,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q038",
@@ -1191,7 +1235,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q039",
@@ -1225,7 +1270,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q040",
@@ -1261,7 +1307,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q041",
@@ -1292,7 +1339,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q042",
@@ -1314,7 +1362,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q043",
@@ -1352,7 +1401,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q044",
@@ -1377,7 +1427,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q045",
@@ -1411,7 +1462,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q046",
@@ -1447,7 +1499,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q047",
@@ -1471,7 +1524,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q048",
@@ -1499,7 +1553,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q049",
@@ -1537,7 +1592,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q050",
@@ -1568,7 +1624,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q051",
@@ -1602,7 +1659,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q052",
@@ -1638,7 +1696,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q053",
@@ -1675,7 +1734,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q054",
@@ -1697,7 +1757,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q055",
@@ -1735,7 +1796,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q056",
@@ -1769,7 +1831,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q057",
@@ -1793,7 +1856,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q058",
@@ -1817,7 +1881,8 @@
         "requires_graph_context": false,
         "requires_reasoning_path": false,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q059",
@@ -1853,7 +1918,8 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
-      }
+      },
+      "split": "dev"
     },
     {
       "question_id": "Q060",
@@ -1887,7 +1953,689 @@
         "requires_graph_context": true,
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
-      }
+      },
+      "split": "dev"
+    },
+    {
+      "question_id": "Q061",
+      "id": "Q061",
+      "question": "What makes this apartment non-compliant?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The bedroom violates the minimum bedroom area requirement.",
+      "gold_evidence": {
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "stress",
+      "stress_type": "paraphrase"
+    },
+    {
+      "question_id": "Q062",
+      "id": "Q062",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Which spatial rule is broken here?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The bedroom privacy separation rule is broken.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R4"
+        ],
+        "requirements": [
+          "REQ_PRIVACY"
+        ],
+        "regulation_clauses": [
+          "CL_PRIVACY"
+        ],
+        "document_chunks": [
+          "CHUNK_06"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "VIOLATES",
+            "Requirement:REQ_PRIVACY",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_PRIVACY"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "stress",
+      "stress_type": "paraphrase"
+    },
+    {
+      "question_id": "Q063",
+      "id": "Q063",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Does the cooking area connect to the main living zone?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "No, the Kitchen is not adjacent to the Living Room in this layout.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R2",
+          "L3_R3"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      },
+      "split": "stress",
+      "stress_type": "adversarial_vocabulary"
+    },
+    {
+      "question_id": "Q064",
+      "id": "Q064",
+      "layout_id": "layout_valid_compact",
+      "question": "Is there any compliance problem, or is the layout acceptable?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "No compliance problem; the layout is acceptable.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [],
+        "negative_evidence": [
+          {
+            "type": "no_violation_edges",
+            "layout_id": "layout_valid_compact",
+            "description": "No Room in this layout has a VIOLATES relationship."
+          }
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      },
+      "split": "stress",
+      "stress_type": "open_ended"
+    },
+    {
+      "question_id": "Q065",
+      "id": "Q065",
+      "question": "Show the evidence path for the failed requirement.",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:R4 -VIOLATES-> Requirement:REQ1 -SUPPORTED_BY-> RegulationClause:CL1.",
+      "gold_evidence": {
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      },
+      "split": "stress",
+      "stress_type": "paraphrase"
+    },
+    {
+      "question_id": "Q066",
+      "id": "Q066",
+      "question": "Is the kitchen not adjacent to the living room?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "False (negated form): the Kitchen IS adjacent to the Living Room.",
+      "gold_evidence": {
+        "rooms": [
+          "R2",
+          "R3"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R3",
+            "ADJACENT_TO",
+            "Room:R2"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "stress",
+      "stress_type": "negation"
+    },
+    {
+      "question_id": "Q067",
+      "id": "Q067",
+      "question": "What is the acoustic insulation rating of the walls between the bedroom and living room?",
+      "question_type": "insufficient_evidence",
+      "reasoning_type": "unanswerable",
+      "expected_answer_short": "Insufficient evidence: the graph contains no acoustic/insulation properties.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": false,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": false
+      },
+      "split": "stress",
+      "stress_type": "out_of_domain"
+    },
+    {
+      "question_id": "Q068",
+      "id": "Q068",
+      "layout_id": "layout_accessibility_issue",
+      "question": "Is everything fine with this apartment?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "No: the bedroom door is 0.7 m wide, below the 0.8 m accessibility minimum (MinDoorWidth, REQ_DOOR_WIDTH).",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [
+          "CL_DOOR"
+        ],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_DOOR"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "stress",
+      "stress_type": "ambiguous_but_answerable"
+    },
+    {
+      "question_id": "Q069",
+      "id": "Q069",
+      "question": "What compliance defect does this unit contain?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The bedroom violates the minimum bedroom area requirement.",
+      "gold_evidence": {
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [
+          "CL1"
+        ],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1",
+            "SUPPORTED_BY",
+            "RegulationClause:CL1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q001-style template"
+    },
+    {
+      "question_id": "Q070",
+      "id": "Q070",
+      "layout_id": "layout_valid_compact",
+      "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+      "question_type": "minimum_area_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.",
+      "gold_evidence": {
+        "rooms": [
+          "L1_R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q032-style template"
+    },
+    {
+      "question_id": "Q071",
+      "id": "Q071",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Is the cooking space properly integrated with the main day zone?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "No, the Kitchen is not adjacent to the Living Room in this layout.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R2",
+          "L3_R3"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q038-style template"
+    },
+    {
+      "question_id": "Q072",
+      "id": "Q072",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "Which encoded rule makes this candidate fail?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "WetRoomGrouping (REQ_WETROOM).",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R5"
+        ],
+        "requirements": [
+          "REQ_WETROOM"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_10"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L4_R5",
+            "VIOLATES",
+            "Requirement:REQ_WETROOM"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q045-style template"
+    },
+    {
+      "question_id": "Q073",
+      "id": "Q073",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Can the system justify this candidate's invalid label?",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:L5_R4 -VIOLATES-> Requirement:REQ_PRIVACY -SUPPORTED_BY-> RegulationClause:CL_PRIVACY.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R4"
+        ],
+        "requirements": [
+          "REQ_PRIVACY"
+        ],
+        "regulation_clauses": [
+          "CL_PRIVACY"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "VIOLATES",
+            "Requirement:REQ_PRIVACY",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_PRIVACY"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q052-style template"
+    },
+    {
+      "question_id": "Q074",
+      "id": "Q074",
+      "layout_id": "layout_accessibility_issue",
+      "question": "Is the access route acceptable under the encoded door-width requirement?",
+      "question_type": "comparison_vector_vs_graph",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "No: the door is 0.7 m wide, below the 0.8 m minimum in clause 4.4.2.",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q060-style template"
+    },
+    {
+      "question_id": "Q075",
+      "id": "Q075",
+      "layout_id": "layout_valid_compact",
+      "question": "Does the apartment pass all currently encoded checks?",
+      "question_type": "violation_explanation",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "Yes, this layout has no requirement violations.",
+      "gold_evidence": {
+        "rooms": [],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [],
+        "negative_evidence": [
+          {
+            "type": "no_violation_edges",
+            "layout_id": "layout_valid_compact",
+            "description": "No Room in this layout has a VIOLATES relationship."
+          }
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": false,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q031/Q064-style template"
+    },
+    {
+      "question_id": "Q076",
+      "id": "Q076",
+      "layout_id": "layout_invalid_bathroom_plumbing",
+      "question": "Which graph path explains the failed compliance decision?",
+      "question_type": "evidence_trace",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "The path Room:L4_R5 -VIOLATES-> Requirement:REQ_WETROOM -SUPPORTED_BY-> RegulationClause:CL_WETROOM.",
+      "gold_evidence": {
+        "rooms": [
+          "L4_R5"
+        ],
+        "requirements": [
+          "REQ_WETROOM"
+        ],
+        "regulation_clauses": [
+          "CL_WETROOM"
+        ],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L4_R5",
+            "VIOLATES",
+            "Requirement:REQ_WETROOM",
+            "SUPPORTED_BY",
+            "RegulationClause:CL_WETROOM"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q046-style template"
+    },
+    {
+      "question_id": "Q077",
+      "id": "Q077",
+      "layout_id": "layout_invalid_privacy",
+      "question": "Is there evidence for a privacy problem near the entry?",
+      "question_type": "adjacency_check",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "Yes, the Bedroom is directly adjacent to the Entrance.",
+      "gold_evidence": {
+        "rooms": [
+          "L5_R1",
+          "L5_R4"
+        ],
+        "requirements": [],
+        "regulation_clauses": [],
+        "document_chunks": [],
+        "reasoning_paths": [
+          [
+            "Room:L5_R4",
+            "ADJACENT_TO",
+            "Room:L5_R1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q050-style template"
+    },
+    {
+      "question_id": "Q078",
+      "id": "Q078",
+      "question": "What rule is violated, if any?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "MinBedroomArea (REQ1).",
+      "gold_evidence": {
+        "rooms": [
+          "R4"
+        ],
+        "requirements": [
+          "REQ1"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_01"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:R4",
+            "VIOLATES",
+            "Requirement:REQ1"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q011-style template"
+    },
+    {
+      "question_id": "Q079",
+      "id": "Q079",
+      "layout_id": "layout_accessibility_issue",
+      "question": "What accessibility rule fails for the bedroom's door?",
+      "question_type": "requirement_lookup",
+      "reasoning_type": "single_hop",
+      "expected_answer_short": "MinDoorWidth (REQ_DOOR_WIDTH).",
+      "gold_evidence": {
+        "rooms": [
+          "L6_R4"
+        ],
+        "requirements": [
+          "REQ_DOOR_WIDTH"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_07"
+        ],
+        "reasoning_paths": [
+          [
+            "Room:L6_R4",
+            "VIOLATES",
+            "Requirement:REQ_DOOR_WIDTH"
+          ]
+        ]
+      },
+      "expected_capabilities": {
+        "requires_text_context": false,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": false
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q056-style template"
+    },
+    {
+      "question_id": "Q080",
+      "id": "Q080",
+      "layout_id": "layout_invalid_kitchen_adjacency",
+      "question": "Does this floor plan meet the requirement that cooking and living spaces connect?",
+      "question_type": "comparison_vector_vs_graph",
+      "reasoning_type": "multi_hop",
+      "expected_answer_short": "No: clause 4.2.2 requires it but the Kitchen is not adjacent to the Living Room in this layout.",
+      "gold_evidence": {
+        "rooms": [
+          "L3_R2",
+          "L3_R3"
+        ],
+        "requirements": [
+          "REQ2"
+        ],
+        "regulation_clauses": [],
+        "document_chunks": [
+          "CHUNK_02"
+        ],
+        "reasoning_paths": []
+      },
+      "expected_capabilities": {
+        "requires_text_context": true,
+        "requires_graph_context": true,
+        "requires_reasoning_path": true,
+        "requires_spatial_validation": true
+      },
+      "split": "test",
+      "test_paraphrase_of": "Q036-style template (opposite label)"
     }
   ]
 }

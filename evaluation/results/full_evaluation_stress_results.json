@@ -1,0 +1,4438 @@
+{
+  "n_questions": 8,
+  "split": "stress",
+  "run_metadata": {
+    "timestamp_utc": "2026-07-28T17:17:14.806804+00:00",
+    "git_commit": "360747b3a7a333df88e3627a0c2b9bd182965de9",
+    "git_worktree_dirty": true,
+    "llm_provider": "mock",
+    "llm_model": "mock",
+    "llm_model_actual": "mock",
+    "llm_model_configured": null,
+    "llm_model_default_used": true,
+    "benchmark_file": "evaluation\\benchmark_questions.json",
+    "benchmark_file_hash": "bb24ef8af00d3226",
+    "regulation_corpus_hash": "4e4bb417493d2e16",
+    "prompt_hash": "68b9bca2910014df",
+    "source_hashes": {
+      "retrieval/hybrid_graphrag.py": "d9841e4ccf020ed2",
+      "retrieval/cypher_retrieval.py": "c835618979d534a9",
+      "retrieval/vector_rag.py": "354644dca8b2a872",
+      "llm/answer_generation.py": "204b4fb4a5c54041",
+      "llm/prompt_templates.py": "68b9bca2910014df",
+      "llm/providers.py": "f83f2d2a30abcdb4"
+    },
+    "n_benchmark_questions": 8,
+    "n_benchmark_questions_total": 80,
+    "is_partial_run": true,
+    "layout_count": 5,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "vector_index_name": "document_chunk_embedding",
+    "dependency_versions": {
+      "neo4j": "6.2.0",
+      "sentence_transformers": "5.6.0",
+      "anthropic": null
+    },
+    "config": {
+      "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
+      "HYBRID_PARTIAL_THRESHOLD": 0.35,
+      "VECTOR_SCORE_THRESHOLD": 0.7,
+      "ENABLE_HYBRID_ABSTENTION": true
+    },
+    "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "split": "stress",
+    "question_ids": [
+      "Q061",
+      "Q062",
+      "Q063",
+      "Q064",
+      "Q065",
+      "Q066",
+      "Q067",
+      "Q068"
+    ]
+  },
+  "methods": {
+    "cypher_only_retrieval": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 1.0,
+            "evidence_recall": 0.75,
+            "evidence_f1": 0.8571428571428571,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
+            "clause_hit_rate": 1.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R4"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.6,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 2
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 0
+            },
+            "evidence_precision": null,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "vacuous_no_gold_no_retrieval",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 3,
+              "gold": 3
+            },
+            "evidence_precision": 1.0,
+            "evidence_recall": 1.0,
+            "evidence_f1": 1.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
+            "clause_hit_rate": 1.0,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R4"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1667,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 3
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.5714,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 0
+            },
+            "evidence_precision": null,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "vacuous_no_gold_no_retrieval",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": true,
+            "keyword_overlap": 0.1429,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
+          "abstained": true,
+          "_unanswerable": true
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          },
+          "abstained": true,
+          "_unanswerable": false
+        }
+      ],
+      "aggregates": {
+        "macro_precision": 0.3333,
+        "macro_recall": 0.2917,
+        "macro_f1": 0.3095,
+        "room_hit_rate": 0.3333,
+        "requirement_hit_rate": 0.5,
+        "clause_hit_rate": 0.5,
+        "document_chunk_hit_rate": 0.0,
+        "reasoning_path_hit_rate": 0.0,
+        "micro_precision": 1.0,
+        "micro_recall": 0.3,
+        "micro_f1": 0.4615,
+        "citation_validity": null,
+        "has_required_citations": null,
+        "evidence_coverage": null,
+        "admits_insufficient_evidence_when_needed": 1.0,
+        "keyword_overlap": 0.2458,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.3125,
+        "vector_chunk_precision": 0.0,
+        "vector_chunk_recall": 0.0,
+        "graph_entity_precision": 0.3333,
+        "graph_entity_recall": 0.3333,
+        "reasoning_path_precision": 0.0,
+        "reasoning_path_recall": 0.0
+      },
+      "abstention": {
+        "abstention_rate": 0.625,
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.5714,
+        "over_answer_rate": 0.0,
+        "answer_coverage_rate": 0.4286,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": null,
+        "n_scored": 0,
+        "decisions": {
+          "answer": 0,
+          "partial_answer": 0,
+          "insufficient_evidence": 0
+        }
+      }
+    },
+    "vector_only_retrieval": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_08"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_05",
+                "CHUNK_06",
+                "CHUNK_09"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 2
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_02",
+                "CHUNK_05"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_06",
+                "CHUNK_07",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 3
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_05",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 3
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.3333333333333333,
+            "evidence_f1": 0.3333333333333333,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_02",
+                "CHUNK_05",
+                "CHUNK_06"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": false,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": true
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        }
+      ],
+      "aggregates": {
+        "macro_precision": 0.125,
+        "macro_recall": 0.1389,
+        "macro_f1": 0.1508,
+        "room_hit_rate": 0.0,
+        "requirement_hit_rate": 0.0,
+        "clause_hit_rate": 0.0,
+        "document_chunk_hit_rate": 0.75,
+        "reasoning_path_hit_rate": 0.0,
+        "micro_precision": 0.125,
+        "micro_recall": 0.15,
+        "micro_f1": 0.1364,
+        "citation_validity": null,
+        "has_required_citations": null,
+        "evidence_coverage": null,
+        "admits_insufficient_evidence_when_needed": 0.0,
+        "keyword_overlap": 0.0857,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.0,
+        "graph_entity_recall": 0.0,
+        "reasoning_path_precision": 0.0,
+        "reasoning_path_recall": 0.0
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.0,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 1.0,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": null,
+        "n_scored": 0,
+        "decisions": {
+          "answer": 0,
+          "partial_answer": 0,
+          "insufficient_evidence": 0
+        }
+      }
+    },
+    "hybrid_graphrag_retrieval": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_08"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.2905,
+            "components": {
+              "vector_score": 0.9683,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_05",
+                "CHUNK_06",
+                "CHUNK_09"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.2963,
+            "components": {
+              "vector_score": 0.9877,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 2,
+              "retrieved": 10,
+              "gold": 2
+            },
+            "evidence_precision": 0.2,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.33333333333333337,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.2857142857142857,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [
+                "L3_R1",
+                "L3_R2",
+                "L3_R3",
+                "L3_R4",
+                "L3_R5"
+              ],
+              "requirements": [
+                "REQ2"
+              ],
+              "regulation_clauses": [
+                "CL_KITCHEN"
+              ],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_02",
+                "CHUNK_05"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL_KITCHEN"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1429,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 1.0,
+            "components": {
+              "vector_score": 1.0,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_06",
+                "CHUNK_07",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.284,
+            "components": {
+              "vector_score": 0.9468,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 6,
+              "gold": 3
+            },
+            "evidence_precision": 0.5,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.6666666666666666,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
+            "clause_hit_rate": 1.0,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": 1.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 1.0,
+            "reasoning_path_recall": 1.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R4"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_05",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:R4",
+                  "VIOLATES",
+                  "Requirement:REQ1",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1667,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.8411,
+            "components": {
+              "vector_score": 0.8036,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 0.5
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 13,
+              "gold": 3
+            },
+            "evidence_precision": 0.23076923076923078,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.375,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 1.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.2,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.125,
+            "reasoning_path_recall": 1.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R1",
+                "R2",
+                "R3",
+                "R4",
+                "R5"
+              ],
+              "requirements": [
+                "REQ2",
+                "REQ3",
+                "REQ_PRIVACY"
+              ],
+              "regulation_clauses": [
+                "CL_KITCHEN",
+                "CL_PRIVACY"
+              ],
+              "document_chunks": [
+                "CHUNK_02",
+                "CHUNK_05",
+                "CHUNK_06"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R3",
+                  "ADJACENT_TO",
+                  "Room:R2"
+                ],
+                [
+                  "Room:R3",
+                  "CONNECTED_TO",
+                  "Room:R2"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.5714,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 1.0,
+            "components": {
+              "vector_score": 1.0,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 10,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [
+                "R1",
+                "R2",
+                "R3",
+                "R4",
+                "R5"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R4",
+                  "ADJACENT_TO",
+                  "Room:R2"
+                ],
+                [
+                  "Room:R4",
+                  "ADJACENT_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R4",
+                  "CONNECTED_TO",
+                  "Room:R2"
+                ],
+                [
+                  "Room:R4",
+                  "VIOLATES",
+                  "Requirement:REQ1",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": false,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": true,
+          "retrieval_confidence": {
+            "score": 0.993,
+            "components": {
+              "vector_score": 0.9766,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 1,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.2932,
+            "components": {
+              "vector_score": 0.9774,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        }
+      ],
+      "aggregates": {
+        "macro_precision": 0.1997,
+        "macro_recall": 0.5833,
+        "macro_f1": 0.3244,
+        "room_hit_rate": 0.5,
+        "requirement_hit_rate": 0.25,
+        "clause_hit_rate": 0.25,
+        "document_chunk_hit_rate": 0.75,
+        "reasoning_path_hit_rate": 0.4,
+        "micro_precision": 0.1961,
+        "micro_recall": 0.5,
+        "micro_f1": 0.2817,
+        "citation_validity": null,
+        "has_required_citations": null,
+        "evidence_coverage": null,
+        "admits_insufficient_evidence_when_needed": 0.0,
+        "keyword_overlap": 0.1101,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.2122,
+        "graph_entity_recall": 0.5,
+        "reasoning_path_precision": 0.1607,
+        "reasoning_path_recall": 0.4
+      },
+      "abstention": {
+        "abstention_rate": 0.5,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.5714,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.4286,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": 0.6248,
+        "n_scored": 8,
+        "decisions": {
+          "answer": 4,
+          "partial_answer": 0,
+          "insufficient_evidence": 4
+        }
+      }
+    },
+    "llm_only": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.4,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": true,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": true
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1667,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        }
+      ],
+      "aggregates": {
+        "macro_precision": null,
+        "macro_recall": null,
+        "macro_f1": null,
+        "room_hit_rate": null,
+        "requirement_hit_rate": null,
+        "clause_hit_rate": null,
+        "document_chunk_hit_rate": null,
+        "reasoning_path_hit_rate": null,
+        "micro_precision": null,
+        "micro_recall": null,
+        "micro_f1": null,
+        "citation_validity": null,
+        "has_required_citations": null,
+        "evidence_coverage": null,
+        "admits_insufficient_evidence_when_needed": 1.0,
+        "keyword_overlap": 0.1673,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.6667,
+        "vector_chunk_precision": null,
+        "vector_chunk_recall": null,
+        "graph_entity_precision": null,
+        "graph_entity_recall": null,
+        "reasoning_path_precision": null,
+        "reasoning_path_recall": null
+      },
+      "abstention": {
+        "abstention_rate": 1.0,
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 1.0,
+        "over_answer_rate": 0.0,
+        "answer_coverage_rate": 0.0,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": null,
+        "n_scored": 0,
+        "decisions": {
+          "answer": 0,
+          "partial_answer": 0,
+          "insufficient_evidence": 0
+        }
+      }
+    },
+    "vector_rag_llm": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_08"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_05",
+                "CHUNK_06",
+                "CHUNK_09"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 2
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_02",
+                "CHUNK_05"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_06",
+                "CHUNK_07",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 3
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_05",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 3
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.3333333333333333,
+            "evidence_f1": 0.3333333333333333,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_02",
+                "CHUNK_05",
+                "CHUNK_06"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": false,
+            "keyword_overlap": 0.1429,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": true
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        }
+      ],
+      "aggregates": {
+        "macro_precision": 0.125,
+        "macro_recall": 0.1389,
+        "macro_f1": 0.1508,
+        "room_hit_rate": 0.0,
+        "requirement_hit_rate": 0.0,
+        "clause_hit_rate": 0.0,
+        "document_chunk_hit_rate": 0.75,
+        "reasoning_path_hit_rate": 0.0,
+        "micro_precision": 0.125,
+        "micro_recall": 0.15,
+        "micro_f1": 0.1364,
+        "citation_validity": 1.0,
+        "has_required_citations": 1.0,
+        "evidence_coverage": 1.0,
+        "admits_insufficient_evidence_when_needed": 0.0,
+        "keyword_overlap": 0.0429,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.5,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.0,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.0,
+        "graph_entity_recall": 0.0,
+        "reasoning_path_precision": 0.0,
+        "reasoning_path_recall": 0.0
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.0,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 1.0,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": null,
+        "n_scored": 0,
+        "decisions": {
+          "answer": 0,
+          "partial_answer": 0,
+          "insufficient_evidence": 0
+        }
+      }
+    },
+    "cypher_llm": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 1.0,
+            "evidence_recall": 0.75,
+            "evidence_f1": 0.8571428571428571,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
+            "clause_hit_rate": 1.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R4"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 2
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 0
+            },
+            "evidence_precision": null,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "vacuous_no_gold_no_retrieval",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.4,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 3,
+              "gold": 3
+            },
+            "evidence_precision": 1.0,
+            "evidence_recall": 1.0,
+            "evidence_f1": 1.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
+            "clause_hit_rate": 1.0,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R4"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3"
+            ]
+          },
+          "claims": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 3
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 0
+            },
+            "evidence_precision": null,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "vacuous_no_gold_no_retrieval",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": null,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": true,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": true
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 0,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1667,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.6667
+          },
+          "abstained": true,
+          "_unanswerable": false
+        }
+      ],
+      "aggregates": {
+        "macro_precision": 0.3333,
+        "macro_recall": 0.2917,
+        "macro_f1": 0.3095,
+        "room_hit_rate": 0.3333,
+        "requirement_hit_rate": 0.5,
+        "clause_hit_rate": 0.5,
+        "document_chunk_hit_rate": 0.0,
+        "reasoning_path_hit_rate": 0.0,
+        "micro_precision": 1.0,
+        "micro_recall": 0.3,
+        "micro_f1": 0.4615,
+        "citation_validity": 1.0,
+        "has_required_citations": 1.0,
+        "evidence_coverage": 1.0,
+        "admits_insufficient_evidence_when_needed": 1.0,
+        "keyword_overlap": 0.1423,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.125,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.5,
+        "vector_chunk_precision": 0.0,
+        "vector_chunk_recall": 0.0,
+        "graph_entity_precision": 0.3333,
+        "graph_entity_recall": 0.3333,
+        "reasoning_path_precision": 0.0,
+        "reasoning_path_recall": 0.0
+      },
+      "abstention": {
+        "abstention_rate": 0.75,
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.7143,
+        "over_answer_rate": 0.0,
+        "answer_coverage_rate": 0.2857,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": null,
+        "n_scored": 0,
+        "decisions": {
+          "answer": 0,
+          "partial_answer": 0,
+          "insufficient_evidence": 0
+        }
+      }
+    },
+    "hybrid_graphrag_llm": {
+      "per_question": [
+        {
+          "question_id": "Q061",
+          "layout_id": null,
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_08"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.2905,
+            "components": {
+              "vector_score": 0.9683,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        },
+        {
+          "question_id": "Q062",
+          "layout_id": "layout_invalid_privacy",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 1,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.3333333333333333,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.28571428571428575,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_05",
+                "CHUNK_06",
+                "CHUNK_09"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.2963,
+            "components": {
+              "vector_score": 0.9877,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        },
+        {
+          "question_id": "Q063",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 2,
+              "retrieved": 10,
+              "gold": 2
+            },
+            "evidence_precision": 0.2,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.33333333333333337,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.2857142857142857,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [
+                "L3_R1",
+                "L3_R2",
+                "L3_R3",
+                "L3_R4",
+                "L3_R5"
+              ],
+              "requirements": [
+                "REQ2"
+              ],
+              "regulation_clauses": [
+                "CL_KITCHEN"
+              ],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_02",
+                "CHUNK_05"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL_KITCHEN"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 1.0,
+            "components": {
+              "vector_score": 1.0,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q064",
+          "layout_id": "layout_valid_compact",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": null,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": null,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_06",
+                "CHUNK_07",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.284,
+            "components": {
+              "vector_score": 0.9468,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        },
+        {
+          "question_id": "Q065",
+          "layout_id": null,
+          "question_type": "evidence_trace",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 6,
+              "gold": 3
+            },
+            "evidence_precision": 0.5,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.6666666666666666,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
+            "clause_hit_rate": 1.0,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": 1.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 1.0,
+            "reasoning_path_recall": 1.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R4"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_05",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:R4",
+                  "VIOLATES",
+                  "Requirement:REQ1",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1667,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3",
+              "P1",
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.8411,
+            "components": {
+              "vector_score": 0.8036,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 0.5
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q066",
+          "layout_id": null,
+          "question_type": "adjacency_check",
+          "reasoning_type": "single_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 3,
+              "retrieved": 13,
+              "gold": 3
+            },
+            "evidence_precision": 0.23076923076923078,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.375,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": 1.0,
+            "reasoning_path_hit_rate": 1.0,
+            "vector_chunk_precision": 0.3333333333333333,
+            "vector_chunk_recall": 1.0,
+            "graph_entity_precision": 0.2,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.125,
+            "reasoning_path_recall": 1.0,
+            "retrieved_evidence": {
+              "rooms": [
+                "R1",
+                "R2",
+                "R3",
+                "R4",
+                "R5"
+              ],
+              "requirements": [
+                "REQ2",
+                "REQ3",
+                "REQ_PRIVACY"
+              ],
+              "regulation_clauses": [
+                "CL_KITCHEN",
+                "CL_PRIVACY"
+              ],
+              "document_chunks": [
+                "CHUNK_02",
+                "CHUNK_05",
+                "CHUNK_06"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R3",
+                  "ADJACENT_TO",
+                  "Room:R2"
+                ],
+                [
+                  "Room:R3",
+                  "CONNECTED_TO",
+                  "Room:R2"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G10",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "G8",
+              "G9",
+              "P1",
+              "P10",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 1.0,
+            "components": {
+              "vector_score": 1.0,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q067",
+          "layout_id": null,
+          "question_type": "insufficient_evidence",
+          "reasoning_type": "unanswerable",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": false,
+            "requires_graph_context": false,
+            "requires_reasoning_path": false,
+            "requires_spatial_validation": false
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 10,
+              "gold": 0
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": null,
+            "evidence_f1": null,
+            "evidence_case": "over_answer_no_gold",
+            "room_hit_rate": null,
+            "requirement_hit_rate": null,
+            "clause_hit_rate": null,
+            "document_chunk_hit_rate": null,
+            "reasoning_path_hit_rate": null,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": null,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": null,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": null,
+            "retrieved_evidence": {
+              "rooms": [
+                "R1",
+                "R2",
+                "R3",
+                "R4",
+                "R5"
+              ],
+              "requirements": [
+                "REQ1"
+              ],
+              "regulation_clauses": [
+                "CL1"
+              ],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_07"
+              ],
+              "reasoning_paths": [
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "ADJACENT_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R1"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R3"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R4"
+                ],
+                [
+                  "Room:R2",
+                  "CONNECTED_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R4",
+                  "ADJACENT_TO",
+                  "Room:R2"
+                ],
+                [
+                  "Room:R4",
+                  "ADJACENT_TO",
+                  "Room:R5"
+                ],
+                [
+                  "Room:R4",
+                  "CONNECTED_TO",
+                  "Room:R2"
+                ],
+                [
+                  "Room:R4",
+                  "VIOLATES",
+                  "Requirement:REQ1",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL1"
+                ]
+              ]
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": false,
+            "keyword_overlap": 0.4286,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "P1",
+              "P10",
+              "P11",
+              "P12",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          },
+          "abstained": false,
+          "_unanswerable": true,
+          "retrieval_confidence": {
+            "score": 0.993,
+            "components": {
+              "vector_score": 0.9766,
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
+            },
+            "decision": "answer"
+          }
+        },
+        {
+          "question_id": "Q068",
+          "layout_id": "layout_accessibility_issue",
+          "question_type": "violation_explanation",
+          "reasoning_type": "multi_hop",
+          "split": "stress",
+          "expected_capabilities": {
+            "requires_text_context": true,
+            "requires_graph_context": true,
+            "requires_reasoning_path": true,
+            "requires_spatial_validation": true
+          },
+          "retrieval": {
+            "counts": {
+              "true_positives": 0,
+              "retrieved": 3,
+              "gold": 4
+            },
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.0,
+            "requirement_hit_rate": 0.0,
+            "clause_hit_rate": 0.0,
+            "document_chunk_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 0.0,
+            "vector_chunk_precision": 0.0,
+            "vector_chunk_recall": 0.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
+            "reasoning_path_precision": 0.0,
+            "reasoning_path_recall": 0.0,
+            "retrieved_evidence": {
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
+              "document_chunks": [
+                "CHUNK_01",
+                "CHUNK_06",
+                "CHUNK_10"
+              ],
+              "reasoning_paths": []
+            }
+          },
+          "answer": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claims": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
+          },
+          "abstained": true,
+          "_unanswerable": false,
+          "retrieval_confidence": {
+            "score": 0.2932,
+            "components": {
+              "vector_score": 0.9774,
+              "graph_evidence_score": 0.0,
+              "reasoning_path_score": 0.0,
+              "question_entity_match_score": 0.0
+            },
+            "decision": "insufficient_evidence"
+          }
+        }
+      ],
+      "aggregates": {
+        "macro_precision": 0.1997,
+        "macro_recall": 0.5833,
+        "macro_f1": 0.3244,
+        "room_hit_rate": 0.5,
+        "requirement_hit_rate": 0.25,
+        "clause_hit_rate": 0.25,
+        "document_chunk_hit_rate": 0.75,
+        "reasoning_path_hit_rate": 0.4,
+        "micro_precision": 0.1961,
+        "micro_recall": 0.5,
+        "micro_f1": 0.2817,
+        "citation_validity": 1.0,
+        "has_required_citations": 1.0,
+        "evidence_coverage": 1.0,
+        "admits_insufficient_evidence_when_needed": 0.0,
+        "keyword_overlap": 0.0744,
+        "unsupported_citation_count": 0.0,
+        "cited_claim_rate": 0.5416,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.1666,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.2122,
+        "graph_entity_recall": 0.5,
+        "reasoning_path_precision": 0.1607,
+        "reasoning_path_recall": 0.4
+      },
+      "abstention": {
+        "abstention_rate": 0.5,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.5714,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.4286,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "confidence": {
+        "mean_score": 0.6248,
+        "n_scored": 8,
+        "decisions": {
+          "answer": 4,
+          "partial_answer": 0,
+          "insufficient_evidence": 4
+        }
+      }
+    }
+  }
+}

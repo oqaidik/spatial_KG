@@ -32,10 +32,21 @@ VECTOR_INDEX_NAME = "document_chunk_embedding"
 
 # Deterministic keyword -> Requirement.id mapping (Requirements loaded by
 # kg_builder/load_to_neo4j.py). Keys are matched against lowercased chunk text.
+# Phase 4B-0 audit: the multi-layout requirements (REQ_WETROOM, REQ_PRIVACY,
+# REQ_DOOR_WIDTH) added in Phase 4A were absent here, so their regulation
+# chunks never linked via MENTIONS — silently degrading hybrid retrieval for
+# those violation types. Also broadened REQ1-3 coverage (daylight, storage,
+# accessibility, kitchen adjacency wording variants).
 REQUIREMENT_KEYWORDS = {
     "REQ1": ["sleeping", "bedroom area", "minimum floor area of 9"],
-    "REQ2": ["kitchen"],
+    "REQ2": ["kitchen", "adjacent to, or openly connected with, the living",
+             "kitchen adjacency"],
     "REQ3": ["passage room", "crossing a bedroom"],
+    "REQ_WETROOM": ["wet room", "wet-room", "plumbing", "service shaft",
+                     "grouped horizontally"],
+    "REQ_PRIVACY": ["privacy", "passage room", "separated from the entrance",
+                     "circulation space"],
+    "REQ_DOOR_WIDTH": ["door", "clear opening width", "accessibility"],
 }
 
 # Section-title keyword -> category tag for chunk metadata.

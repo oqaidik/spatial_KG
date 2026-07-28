@@ -19,6 +19,7 @@ TODO (Phase 3C): real-provider runs (LLM_PROVIDER=anthropic), claim-level
 faithfulness via LLM-as-judge validated against human labels.
 """
 
+import argparse
 import csv
 import json
 import sys
@@ -52,6 +53,14 @@ MACRO_METRIC_KEYS = [
     "evidence_precision", "evidence_recall", "evidence_f1",
     "room_hit_rate", "requirement_hit_rate", "clause_hit_rate",
     "document_chunk_hit_rate", "reasoning_path_hit_rate",
+]
+# Modality-specific metrics (Phase 4B-0): isolate each modality's own
+# quality instead of penalizing e.g. vector-only retrieval end-to-end for
+# graph entities it cannot fetch by design.
+MODALITY_METRIC_KEYS = [
+    "vector_chunk_precision", "vector_chunk_recall",
+    "graph_entity_precision", "graph_entity_recall",
+    "reasoning_path_precision", "reasoning_path_recall",
 ]
 ANSWER_METRIC_KEYS = [
     "citation_validity", "has_required_citations", "evidence_coverage",
@@ -106,9 +115,6 @@ def _confidence_of(result: dict):
 def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
     per_question = []
     raw_outputs = []
-    abstention_records = []
-    confidence_scores = []
-    decisions = {"answer": 0, "partial_answer": 0, "insufficient_evidence": 0}
 
     for q in questions:
         try:
@@ -123,6 +129,7 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
             "layout_id": q.get("layout_id"),
             "question_type": q["question_type"],
             "reasoning_type": q.get("reasoning_type"),
+            "split": q.get("split", "unassigned"),
             "expected_capabilities": q.get("expected_capabilities", {}),
         }
         if method in RETRIEVAL_METHODS and "error" not in result:
@@ -136,31 +143,47 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
         }
         abstained = is_abstention(result, answer)
         record["abstained"] = abstained
-        abstention_records.append(
-            {"unanswerable": is_unanswerable(q), "abstained": abstained}
-        )
+        record["_unanswerable"] = is_unanswerable(q)
         confidence = _confidence_of(result)
         if confidence:
             record["retrieval_confidence"] = confidence
-            confidence_scores.append(confidence["score"])
-            decisions[confidence["decision"]] = decisions.get(confidence["decision"], 0) + 1
         per_question.append(record)
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     with open(RAW_DIR / f"{method}.json", "w", encoding="utf-8") as f:
         json.dump({"method": method, "outputs": raw_outputs}, f, indent=2)
 
-    # Macro aggregates (per-question average over applicable questions)
+    return aggregate_records(per_question)
+
+
+def aggregate_records(per_question: list[dict]) -> dict:
+    """Aggregates (macro/micro/answer/claim/modality metrics, abstention,
+    confidence) computed from a list of per-question records. Factored out
+    of `evaluate_method` (Phase 4B-1) so the same aggregation logic can be
+    reapplied to a SUBSET of records — e.g. filtering the full run's
+    per-question records down to just the `test` split for a split-specific
+    summary, without re-running retrieval/generation."""
+    abstention_records = [
+        {"unanswerable": r.get("_unanswerable", False), "abstained": r.get("abstained", False)}
+        for r in per_question
+    ]
+    confidence_scores = [
+        r["retrieval_confidence"]["score"] for r in per_question
+        if r.get("retrieval_confidence")
+    ]
+    decisions = {"answer": 0, "partial_answer": 0, "insufficient_evidence": 0}
+    for r in per_question:
+        conf = r.get("retrieval_confidence")
+        if conf:
+            decisions[conf["decision"]] = decisions.get(conf["decision"], 0) + 1
+
     aggregates = {
         f"macro_{k.replace('evidence_', '')}" if k.startswith("evidence_") else k: _avg(
             r.get("retrieval", {}).get(k) for r in per_question
         )
         for k in MACRO_METRIC_KEYS
     }
-    # Micro aggregates (pooled counts)
-    counts = [
-        r["retrieval"]["counts"] for r in per_question if "retrieval" in r
-    ]
+    counts = [r["retrieval"]["counts"] for r in per_question if "retrieval" in r]
     aggregates.update(
         _micro(counts) if counts
         else {"micro_precision": None, "micro_recall": None, "micro_f1": None}
@@ -169,6 +192,8 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
         aggregates[key] = _avg(r["answer"].get(key) for r in per_question)
     for key in CLAIM_METRIC_KEYS:
         aggregates[key] = _avg(r["claims"].get(key) for r in per_question)
+    for key in MODALITY_METRIC_KEYS:
+        aggregates[key] = _avg(r.get("retrieval", {}).get(key) for r in per_question)
 
     return {
         "per_question": per_question,
@@ -255,10 +280,22 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
         "",
         "LLM provider: mock (deterministic) unless LLM_PROVIDER is set.",
         "",
+        "**If this file covers all splits combined (default `run_full_evaluation.py` "
+        "invocation), it is DESCRIPTIVE ONLY — dev, test, and stress questions "
+        "are pooled together. Report `full_evaluation_test_summary.md` as the "
+        "headline held-out result; `full_evaluation_dev_summary.md` is a tuning "
+        "diagnostic, not a result; `full_evaluation_stress_summary.md` is "
+        "reported separately as a robustness probe.**",
+        "",
         "## Macro vs. micro metrics",
         "",
         "- **Macro**: metric computed per question, then averaged over questions "
-        "where it applies (questions without gold/retrieved items are excluded).",
+        "where it applies. 'Applies' follows an explicit empty-gold/empty-"
+        "retrieval policy (Phase 4B-0, see `evaluation/retrieval_metrics.py`): "
+        "gold nonempty + retrieval empty scores 0.0 and IS included (a real "
+        "miss); only the vacuous case (gold empty AND retrieval empty) and "
+        "the over-answer case (gold empty, retrieval nonempty, recall N/A) "
+        "are excluded from the macro average.",
         "- **Micro**: evidence items pooled over ALL questions first, then "
         "precision/recall/F1 computed once globally.",
         "- Macro-F1 is the average of per-question F1 values, NOT the F1 of the "
@@ -309,6 +346,27 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
             + f" | {fmt(data['confidence']['mean_score'])} | {decisions_str} |"
         )
 
+    modality = ["vector_chunk_precision", "vector_chunk_recall",
+                "graph_entity_precision", "graph_entity_recall",
+                "reasoning_path_precision", "reasoning_path_recall"]
+    lines += [
+        "",
+        "## Modality-specific evidence quality (Phase 4B-0)",
+        "",
+        "End-to-end precision/recall (above) can penalize a modality for "
+        "evidence categories it cannot retrieve by design (e.g. vector-only "
+        "retrieval has no access to graph entities). These metrics score "
+        "each modality only against the evidence it is capable of returning.",
+        "",
+        "| Method | " + " | ".join(modality) + " |",
+        "|---|" + "---|" * len(modality),
+    ]
+    for method, data in evaluations.items():
+        lines.append(
+            f"| {method} | "
+            + " | ".join(fmt(data["aggregates"].get(k)) for k in modality) + " |"
+        )
+
     lines += [
         "",
         "## Expected hallucination risk notes",
@@ -331,15 +389,50 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
         "",
         "Grouped results: `full_evaluation_by_question_type.csv`, "
         "`full_evaluation_by_reasoning_type.csv`, "
-        "`full_evaluation_by_capability.csv`.",
+        "`full_evaluation_by_capability.csv`, `full_evaluation_by_split.csv`. "
+        "Threshold tuning must only use the `dev` split; `test` and `stress` "
+        "results should be reported separately and treated as locked/held-out.",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _filter_evaluations(evaluations: dict, split: str) -> dict:
+    """Rebuild an evaluations dict restricted to one split's per-question
+    records, with aggregates recomputed from just that subset (Phase
+    4B-1) — no retrieval/generation is re-run."""
+    filtered = {}
+    for method, data in evaluations.items():
+        records = [r for r in data["per_question"] if r.get("split") == split]
+        filtered[method] = aggregate_records(records)
+    return filtered
+
+
+def _write_split_outputs(evaluations: dict, n_questions: int, split_label: str,
+                         prefix: str) -> None:
+    write_main_csv(evaluations, RESULTS_DIR / f"{prefix}_table.csv")
+    write_summary_md(evaluations, n_questions, RESULTS_DIR / f"{prefix}_summary.md")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--split", choices=["dev", "test", "stress", "all"], default="all",
+        help="Benchmark split to evaluate. 'all' (default) runs every "
+             "question and writes split-specific summaries in addition to "
+             "the combined report — the combined ('all') numbers are "
+             "descriptive only, NOT a headline generalization result; "
+             "report the 'test' split for that. A specific split runs only "
+             "that subset and writes only its own outputs.",
+    )
+    args = parser.parse_args()
+
     with open(BENCHMARK_PATH, encoding="utf-8") as f:
-        questions = json.load(f)["questions"]
-    print(f"Loaded {len(questions)} benchmark questions.")
+        all_questions = json.load(f)["questions"]
+    questions = (
+        all_questions if args.split == "all"
+        else [q for q in all_questions if q.get("split", "dev") == args.split]
+    )
+    print(f"Loaded {len(questions)} questions (split={args.split}).")
 
     evaluations = {}
     try:
@@ -355,8 +448,22 @@ def main() -> None:
 
     RESULTS_DIR.mkdir(exist_ok=True)
     metadata = save_run_metadata(
-        RESULTS_DIR / "run_metadata.json", BENCHMARK_PATH, len(questions)
+        RESULTS_DIR / "run_metadata.json", BENCHMARK_PATH, len(questions),
+        extra={"split": args.split, "question_ids": [q["question_id"] for q in questions]},
     )
+
+    if args.split != "all":
+        prefix = f"full_evaluation_{args.split}"
+        with open(RESULTS_DIR / f"{prefix}_results.json", "w", encoding="utf-8") as f:
+            json.dump(
+                {"n_questions": len(questions), "split": args.split,
+                 "run_metadata": metadata, "methods": evaluations},
+                f, indent=2,
+            )
+        _write_split_outputs(evaluations, len(questions), args.split, prefix)
+        print(f"Wrote split-specific results to evaluation/results/{prefix}_*.")
+        return
+
     with open(RESULTS_DIR / "full_evaluation_results.json", "w", encoding="utf-8") as f:
         json.dump(
             {
@@ -366,6 +473,26 @@ def main() -> None:
             },
             f, indent=2,
         )
+
+    # Split-specific summaries derived from the same run (Phase 4B-1): dev
+    # is a tuning diagnostic, test is the headline held-out result, stress
+    # is reported separately and never used to tune anything.
+    for split in ("dev", "test", "stress"):
+        split_questions = [q for q in questions if q.get("split", "dev") == split]
+        if not split_questions:
+            continue
+        split_evaluations = _filter_evaluations(evaluations, split)
+        prefix = f"full_evaluation_{split}"
+        with open(RESULTS_DIR / f"{prefix}_results.json", "w", encoding="utf-8") as f:
+            json.dump(
+                {"n_questions": len(split_questions), "split": split,
+                 "run_metadata": metadata, "methods": split_evaluations},
+                f, indent=2,
+            )
+        _write_split_outputs(split_evaluations, len(split_questions), split, prefix)
+    print("Wrote per-split summaries: full_evaluation_{dev,test,stress}_{summary.md,table.csv}. "
+          "The combined full_evaluation_summary.md below is DESCRIPTIVE ONLY — "
+          "report full_evaluation_test_summary.md as the headline result.")
 
     write_main_csv(evaluations, RESULTS_DIR / "full_evaluation_table.csv")
     write_summary_md(evaluations, len(questions),
@@ -378,6 +505,10 @@ def main() -> None:
     _write_group_csv(
         _grouped_rows(evaluations, lambda r: [r.get("reasoning_type") or "unknown"]),
         RESULTS_DIR / "full_evaluation_by_reasoning_type.csv",
+    )
+    _write_group_csv(
+        _grouped_rows(evaluations, lambda r: [r.get("split") or "unassigned"]),
+        RESULTS_DIR / "full_evaluation_by_split.csv",
     )
     _write_group_csv(
         _grouped_rows(

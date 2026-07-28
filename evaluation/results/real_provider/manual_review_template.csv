@@ -1,0 +1,291 @@
+question_id,layout_id,method,expected_answer_short,generated_answer,human_correctness_score,human_citation_support_score,human_abstention_quality,notes
+Q069,layout_invalid_bedroom_area,llm_only,The bedroom violates the minimum bedroom area requirement.,"I cannot identify any compliance defects because:
+
+1. **No floor plan provided** - I haven't been given a layout, drawing, or image to review.
+
+2. **No specific unit details** - I don't know which building, project, or unit you're referring to.
+
+3. **No evidence available** - As stated in my instructions, I have no retrieved evidence about the actual building.
+
+**To help you, I would need:**
+- A floor plan image or drawing file
+- Project/building context
+- Relevant building codes or standards you want checked against
+- Specific areas of concern
+
+If you can provide these details, I can help identify potential compliance issues related to:
+- Egress/emergency exits
+- Accessibility standards (ADA/local codes)
+- Room dimensions and spacing
+- Window/light requirements
+- Fire separation/rated walls
+- Sanitary facilities placement
+- Other code-specific requirements
+
+Please share the floor plan and context, and I'll do my best to help.",,,,
+Q070,layout_valid_compact,llm_only,"Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.","I cannot verify whether the private sleeping area satisfies the encoded spatial rules.
+
+To answer this question properly, I would need to:
+
+1. **Review the specific floor plan/BIM model** to see the actual dimensions, layout, and configuration of the private sleeping area
+2. **Know the encoded spatial rules** that apply (building codes, standards, or project-specific requirements regarding minimum area, ceiling height, natural light, ventilation, egress requirements, etc.)
+3. **Compare the actual design against those rules**
+
+Since I have no evidence about the building's actual design or the specific spatial rules in question, I cannot make this determination. 
+
+**Please provide:**
+- The floor plan or BIM data showing the private sleeping area
+- The relevant spatial rules/codes that apply
+- Any specific compliance criteria you're checking against
+
+Then I can help assess compliance.",,,,
+Q071,layout_invalid_kitchen_adjacency,llm_only,"No, the Kitchen is not adjacent to the Living Room in this layout.","I cannot verify whether the cooking space is properly integrated with the main day zone, as I have no access to the building's floor plan or BIM model to inspect the actual layout.
+
+To assess this, I would need to review:
+- The floor plan showing the spatial relationship between kitchen and day zone
+- The physical connections and openings between these spaces
+- Relevant design standards or project requirements for integration
+
+If you can share the floor plan or specific layout details, I'd be happy to help analyze the integration.",,,,
+Q072,layout_invalid_bathroom_plumbing,llm_only,WetRoomGrouping (REQ_WETROOM).,"I cannot answer this question because:
+
+1. **No floor plan or design provided** - I don't have access to any candidate design, layout, or BIM model to evaluate.
+
+2. **No encoded rules specified** - I don't know which compliance rules or codes should be applied.
+
+3. **No failure criteria defined** - I don't know what specific violations you're referring to.
+
+To help you, please provide:
+- The floor plan or design documentation
+- The applicable building codes or encoded rules
+- Details about which candidate design is being evaluated
+- The specific compliance criteria in question
+
+I'm ready to assist once you share this information.",,,,
+Q073,layout_invalid_privacy,llm_only,The path Room:L5_R4 -VIOLATES-> Requirement:REQ_PRIVACY -SUPPORTED_BY-> RegulationClause:CL_PRIVACY.,"I cannot verify whether a specific candidate's label is invalid without seeing:
+
+1. **The actual floor plan or BIM model** in question
+2. **The labeling system or standards** being applied (e.g., IFC standards, local building codes, company conventions)
+3. **The candidate label itself** and what it claims
+4. **The justification** the system has provided
+
+To answer your question properly, I would need you to provide:
+
+- What label is being questioned?
+- What makes it ""invalid"" according to your standards?
+- What justification has the system offered?
+- What compliance rules or naming conventions apply?
+
+**I cannot assume facts about the design or assessment.** Please share these details so I can help assess whether any justification is reasonable.",,,,
+Q069,layout_invalid_bedroom_area,vector_rag_llm,The bedroom violates the minimum bedroom area requirement.,"I cannot identify any compliance defect without evidence about the **actual layout** of this specific unit.
+
+The evidence provided [V1, V2, V3] contains only **regulatory requirements**:
+
+- Main entrance connection requirements [V1]
+- Door width minimums [V2]
+- Daylight/window requirements for habitable rooms [V3]
+
+To assess compliance defects, I would need:
+
+1. **Floor plan data** showing actual room relationships, door locations, and door widths
+2. **Window specifications** (location, glazed area per room)
+3. **Room classification** (which spaces are ""habitable,"" entrances, circulation)
+
+**Please provide the floor plan or layout evidence** so I can cross-reference it against these regulations.",,,,
+Q070,layout_valid_compact,vector_rag_llm,"Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.","I cannot verify compliance of the specific design because:
+
+1. **No layout data provided** — I have only regulation text chunks [V1], [V2], [V3], not the actual floor plan or spatial graph of the ""private sleeping area"" in question.
+
+2. **Required information is missing:**
+   - Floor area of the sleeping area (needed to check [V1]: minimum 9 m²)
+   - Door/access configuration (needed to check [V2]: whether it serves as a passage room)
+   - Window/glazing dimensions and orientation (needed to check [V3]: minimum 10% glazed area ratio)
+
+**To assess compliance, I would need:**
+- Floor plan showing room dimensions and layout
+- Door locations and connections to other rooms
+- Window specifications (size, external facing, glazed area)
+
+Please provide the spatial evidence (floor plan, room measurements, or graph facts about the design).",,,,
+Q071,layout_invalid_kitchen_adjacency,vector_rag_llm,"No, the Kitchen is not adjacent to the Living Room in this layout.","I cannot verify compliance with this question based on the evidence provided.
+
+The regulation [V1] requires that ""the kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.""
+
+However, to assess whether your cooking space is properly integrated, I would need:
+
+- **Floor plan data** showing the actual spatial relationship between the kitchen and living/dining areas
+- **Confirmation** of whether adjacency or open connection exists in your specific design
+
+The regulation text alone establishes the *requirement* but not the *facts* about your layout.
+
+**To proceed:** Please provide floor plan information, room adjacencies, or spatial descriptions of how your kitchen relates to the day zones.",,,,
+Q072,layout_invalid_bathroom_plumbing,vector_rag_llm,WetRoomGrouping (REQ_WETROOM).,"I cannot answer this question because:
+
+1. **No candidate layout provided** – You have not supplied a specific floor plan, BIM model, or design to evaluate.
+
+2. **Evidence is regulatory text only** – The three regulation chunks [V1], [V2], [V3] define rules for:
+   - Bedroom privacy (no pass-through) [V1]
+   - Door widths (0.80 m internal, 0.90 m entrance) [V2]
+   - Minimum bedroom area (9 m²) [V3]
+
+   But they do not contain facts about any actual design.
+
+3. **Compliance verification requires both** – To identify a failure, I would need:
+   - The candidate layout/dimensions/room configuration
+   - Comparison against the rules above
+
+**Please provide** the floor plan details, room dimensions, circulation paths, or door specifications you wish me to assess against these regulations.",,,,
+Q073,layout_invalid_privacy,vector_rag_llm,The path Room:L5_R4 -VIOLATES-> Requirement:REQ_PRIVACY -SUPPORTED_BY-> RegulationClause:CL_PRIVACY.,"I cannot answer this question because:
+
+1. **No candidate design provided**: You have not submitted a specific floor plan, layout diagram, or design proposal to evaluate.
+
+2. **No ""invalid label"" specified**: You have not identified which label is claimed to be invalid, nor provided the design feature it applies to.
+
+3. **Regulation text only**: The evidence [V1], [V2], [V3] contains only regulatory requirements. It does not contain information about any candidate design or labeling.
+
+To assist you, please provide:
+- The specific room or design element labeled as invalid
+- The floor plan or spatial description of the candidate
+- The label that is being questioned
+
+Then I can assess whether the design complies with the relevant rules [V1], [V2], or [V3].",,,,
+Q069,layout_invalid_bedroom_area,cypher_llm,The bedroom violates the minimum bedroom area requirement.,"Insufficient evidence.
+
+No graph facts, floor plan, BIM data, or visual evidence have been provided. I cannot identify any compliance defects without:
+
+- A floor plan or BIM model showing room layout, dimensions, and features
+- Specification of which code or standard applies (e.g., building code, accessibility standard, fire code)
+- Documentation of the actual spatial relationships and design elements
+
+Please provide the relevant evidence to proceed with compliance assessment.",,,,
+Q070,layout_valid_compact,cypher_llm,"Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.","I cannot answer this question because **no evidence has been provided**.
+
+To assess whether a private sleeping area satisfies encoded spatial rules, I would need:
+
+1. **Graph facts** describing the layout, dimensions, and spatial relationships of the private sleeping area
+2. **Encoded spatial rules** specifying what requirements must be met (e.g., minimum area, door placement, window requirements, accessibility constraints, etc.)
+
+Please provide the relevant evidence (floor plan data, spatial rules, or BIM graph facts) and I will conduct a compliance assessment based strictly on that material.",,,,
+Q071,layout_invalid_kitchen_adjacency,cypher_llm,"No, the Kitchen is not adjacent to the Living Room in this layout.","I cannot answer this question because no evidence has been provided.
+
+To assess whether the cooking space is properly integrated with the main day zone, I would need:
+
+- **Graph evidence** describing the spatial layout (e.g., adjacency relationships, door connections, open-plan configuration, or separation barriers between cooking and day-zone areas)
+- **Plan data** showing room locations and their physical relationships
+
+Please provide the floor plan graph or BIM data so I can evaluate this compliance question with proper citations.",,,,
+Q072,layout_invalid_bathroom_plumbing,cypher_llm,WetRoomGrouping (REQ_WETROOM).,"I cannot answer this question because **no evidence has been provided**.
+
+To determine which encoded rule makes a candidate fail, I would need:
+
+1. **Graph facts** describing the candidate layout/floor plan
+2. **Encoded rules** (compliance requirements or constraints)
+3. **The candidate design** being evaluated
+
+Please provide:
+- BIM/floor-plan data or graph structure
+- Compliance rules or constraints to check against
+- The specific candidate being assessed
+
+Then I can cite evidence and identify which rule(s) are violated.",,,,
+Q073,layout_invalid_privacy,cypher_llm,The path Room:L5_R4 -VIOLATES-> Requirement:REQ_PRIVACY -SUPPORTED_BY-> RegulationClause:CL_PRIVACY.,"I cannot answer this question based on the evidence provided.
+
+**Reason:** The evidence does not contain:
+- A ""candidate"" label or proposal to evaluate [G1, G2, G3]
+- Any actual floor-plan connectivity data showing how L5_R4 (Bedroom) relates to entrance or circulation spaces [G1, G2, G3]
+- A compliance assessment or determination of invalidity [G1, G2, G3]
+
+**What the evidence shows:**
+- L5_R4 is labeled a bedroom with 10.5 m² [G1]
+- A privacy requirement exists for bedrooms [G2]
+- A regulation clause prohibits bedrooms as passage rooms [G3]
+
+**To answer your question, I would need:**
+- The specific ""candidate label"" being challenged
+- Graph evidence of L5_R4's adjacencies (e.g., does it connect directly to entrance? does it pass through circulation space?)
+- A compliance determination or flagged issue
+
+Please provide the candidate label and relevant connectivity evidence.",,,,
+Q069,layout_invalid_bedroom_area,hybrid_graphrag_llm,The bedroom violates the minimum bedroom area requirement.,"**Insufficient evidence.**
+
+The retrieval system did not identify any compliance defect in the unit you are asking about. No floor plan, BIM data, or specific unit description was provided for analysis.
+
+To assess compliance defects, I would need:
+- A floor plan or BIM model of the specific unit
+- Room dimensions and locations
+- Door and window specifications
+- Entrance configuration details
+
+The vector evidence retrieved [V1], [V2], [V3] shows *applicable requirements* (entrance circulation, door widths, daylight for habitable rooms), but without evidence describing the actual unit being evaluated, I cannot identify whether it violates any of these standards.
+
+**Please provide the unit's floor plan or detailed specification so a compliance assessment can be performed.**",,,,
+Q070,layout_valid_compact,hybrid_graphrag_llm,"Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.","I cannot fully answer this question based on the evidence provided.
+
+**What I can assess:**
+
+The encoded spatial rules are defined in the graph evidence:
+
+1. **Minimum bedroom area** [G1]: Bedrooms must be ≥9.0 m² [V1]
+2. **Bathroom accessibility** [G3]: Bathrooms must be reachable without passing through bedrooms [V2]
+3. **Bedroom privacy separation** [G4]: Bedrooms must not serve as passage rooms and must be separated from entrance by circulation space [V5]
+4. **Daylight requirement** [V3]: Every habitable room (including bedrooms) needs ≥10% glazed area relative to floor area
+
+**What is missing:**
+
+- **No floor plan data**: I have no graph facts describing the actual layout, dimensions, room connectivity, window sizes, or entrance configuration of the ""private sleeping area""
+- **No spatial relationships**: No evidence of actual door positions, circulation paths, or adjacencies
+- **No measurements**: No actual floor areas, glazed areas, or distances provided
+
+**To complete compliance verification, provide:**
+- Room dimensions and calculated areas [m²]
+- Door/passage connectivity diagram
+- Window dimensions and calculated glazed percentages
+- Position relative to entrance and circulation spaces",,,,
+Q071,layout_invalid_kitchen_adjacency,hybrid_graphrag_llm,"No, the Kitchen is not adjacent to the Living Room in this layout.","**Insufficient Evidence**
+
+The available evidence is insufficient to answer this question. The retrieval system did not identify matching evidence with adequate confidence for your specific query.
+
+**What was retrieved:**
+
+The weakly related evidence [V1] addresses kitchen adjacency requirements, stating that ""The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."" However, this evidence alone does not establish what constitutes the ""main day zone"" or provide criteria to assess whether a cooking space is ""properly integrated"" with it.
+
+**What is needed to answer:**
+
+To provide a compliant assessment, I would require:
+- A floor plan or BIM model showing the actual layout of the cooking space and day zone(s)
+- Clear definition of what constitutes the ""main day zone"" in your specific context
+- Relevant regulatory or design standard sections defining ""proper integration""
+
+**Recommendation:**
+
+Please provide the floor plan or BIM data along with the applicable building standards or codes you are working under.",,,,
+Q072,layout_invalid_bathroom_plumbing,hybrid_graphrag_llm,WetRoomGrouping (REQ_WETROOM).,"I cannot answer this question. The available evidence is insufficient.
+
+**Why:** You have asked which rule a candidate fails, but you have not provided:
+- A candidate floor plan or design to evaluate
+- Any claim about what the candidate violates
+
+**What the evidence contains:** The retrieved chunks [V1], [V2], and [V3] define three compliance rules:
+- Bedroom privacy separation [V1]
+- Minimum door widths [V2]
+- Minimum bedroom area [V3]
+
+To answer your question, I would need both the candidate specification and evidence of a specific violation against one or more of these rules. Please provide the candidate details and the alleged non-compliance.",,,,
+Q073,layout_invalid_privacy,hybrid_graphrag_llm,The path Room:L5_R4 -VIOLATES-> Requirement:REQ_PRIVACY -SUPPORTED_BY-> RegulationClause:CL_PRIVACY.,"No, the system **cannot justify** the invalid label based on the evidence provided.
+
+**Analysis:**
+
+The reasoning path [P1] claims that Room L5_R4 (Bedroom, 10.5 m²) violates Requirement REQ_PRIVACY, which is supported by Regulation Clause CL_PRIVACY [V2].
+
+However, [P1] provides **only a violation assertion without supporting evidence**. To justify the violation, the system would need to cite **graph facts showing the actual spatial relationships**—specifically:
+
+- A direct connection from L5_R4 to the entrance (contradicting [V2] and [G1])
+- Evidence that L5_R4 serves as a passage room to another habitable space or bathroom
+
+**What is missing:**
+- No graph edges showing adjacency/connectivity between L5_R4 and entrance, or between L5_R4 and other rooms
+- No room-to-room passage relationships documented
+- No spatial layout data confirming the violation exists in the actual design
+
+**Conclusion:**
+The label ""VIOLATES"" cannot be justified. The evidence shows only the *requirement* [V2, G1, G3] and a single *room* [G2], but **no design evidence demonstrating that the bedroom actually fails the separation requirement**. The path [P1] is an unsupported claim without grounding in layout facts.",,,,

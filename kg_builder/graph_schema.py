@@ -38,6 +38,7 @@ UNIQUE_ID_LABELS = [
     "Room",
     "Requirement",
     "RegulationClause",
+    "Violation",
 ]
 
 

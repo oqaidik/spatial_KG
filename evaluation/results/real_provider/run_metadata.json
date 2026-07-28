@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-07-28T18:23:52.124848+00:00",
+  "git_commit": "360747b3a7a333df88e3627a0c2b9bd182965de9",
+  "git_worktree_dirty": true,
+  "llm_provider": "anthropic",
+  "llm_model": "claude-haiku-4-5-20251001",
+  "llm_model_actual": "claude-haiku-4-5-20251001",
+  "llm_model_configured": "claude-haiku-4-5-20251001",
+  "llm_model_default_used": false,
+  "benchmark_file": "evaluation\\benchmark_questions.json",
+  "benchmark_file_hash": "bb24ef8af00d3226",
+  "regulation_corpus_hash": "4e4bb417493d2e16",
+  "prompt_hash": "68b9bca2910014df",
+  "source_hashes": {
+    "retrieval/hybrid_graphrag.py": "d9841e4ccf020ed2",
+    "retrieval/cypher_retrieval.py": "c835618979d534a9",
+    "retrieval/vector_rag.py": "354644dca8b2a872",
+    "llm/answer_generation.py": "204b4fb4a5c54041",
+    "llm/prompt_templates.py": "68b9bca2910014df",
+    "llm/providers.py": "f83f2d2a30abcdb4"
+  },
+  "n_benchmark_questions": 5,
+  "n_benchmark_questions_total": 80,
+  "is_partial_run": true,
+  "layout_count": 5,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "vector_index_name": "document_chunk_embedding",
+  "dependency_versions": {
+    "neo4j": "6.2.0",
+    "sentence_transformers": "5.6.0",
+    "anthropic": "0.120.2"
+  },
+  "config": {
+    "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
+    "HYBRID_PARTIAL_THRESHOLD": 0.35,
+    "VECTOR_SCORE_THRESHOLD": 0.7,
+    "ENABLE_HYBRID_ABSTENTION": true
+  },
+  "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "split": "test",
+  "limit": 5,
+  "resume": false,
+  "methods": [
+    "llm_only",
+    "vector_rag_llm",
+    "cypher_llm",
+    "hybrid_graphrag_llm"
+  ],
+  "n_layouts_covered": 4,
+  "question_ids": [
+    "Q069",
+    "Q070",
+    "Q071",
+    "Q072",
+    "Q073"
+  ],
+  "run_status": "complete",
+  "n_completed_answers": 20,
+  "n_failed_answers": 0,
+  "n_resumed_from_cache": 0
+}

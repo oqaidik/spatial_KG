@@ -2,11 +2,11 @@
 
 ## Why evaluation is central
 
-The project's claimed contribution is that **hybrid GraphRAG improves compliance QA over vector-only and Cypher-only retrieval** (RQ2/RQ3) and **reduces hallucination via graph grounding** (RQ4). Those are empirical claims; the benchmark, gold evidence, and metrics defined here are what turn the pipeline into a study. This framework becomes the paper's experimental-setup section.
+The project's motivating hypothesis is that **hybrid GraphRAG can improve compliance QA over vector-only and Cypher-only retrieval** (RQ2/RQ3) and that **graph grounding can reduce hallucination risk** (RQ4). These are empirical claims that must be demonstrated, not assumed — the benchmark, gold evidence, and metrics defined here are what turn the pipeline into a study. As of Phase 4B-1, the hybrid-contribution ablation (`docs/hybrid_graphrag_baseline.md`) shows the current implementation does NOT yet support the RQ2 claim: the graph channel is the actual driver of evidence quality, and vector/MENTIONS anchoring needs improvement before fusion beats graph-only. This framework becomes the paper's experimental-setup section once the underlying claims are actually supported by evidence.
 
 ## Benchmark design
 
-`evaluation/benchmark_questions.json` (v0.3) contains **30 questions across 10 categories**, deliberately balanced so that:
+`evaluation/benchmark_questions.json` contains **80 layout-aware questions across 10 categories** spanning **6 controlled layout candidates** (Phase 4A: 60 core questions; Phase 4B-0: +8 `stress` questions; Phase 4B-1: +12 genuinely held-out `test` questions replacing the contaminated original test split — see "Benchmark splits" below), deliberately balanced so that:
 
 - some questions are answerable from **text alone** (`regulation_context` — e.g. minimum door width),
 - some only from **graph facts** (`adjacency_check`, `graph_neighborhood`, `simple_factual_graph_query`),
@@ -66,16 +66,79 @@ Thresholds live in `config/settings.py` (env-overridable); abstention can be dis
 
 **Why abstention matters for RQ4:** hallucination in RAG systems is usually *over-answering* — fluently asserting facts the evidence does not contain. A calibrated refusal converts those cases into measurable, honest abstentions. The abstention metrics (`evaluation/abstention_metrics.py`) quantify the trade-off: `correct_abstention_rate` (abstaining on the unanswerable probes) vs. `false_abstention_rate` (wrongly refusing answerable questions), plus `over_answer_rate` and `answer_coverage_rate`.
 
+## Empty-gold / empty-retrieval policy (Phase 4B-0 audit fix)
+
+An independent audit found that macro-F1 was inflated: when gold evidence was nonempty but retrieval returned nothing, precision/recall/F1 became `None` and were silently **excluded** from the macro average instead of scoring as a failure. The explicit policy now applied everywhere (`evaluation/retrieval_metrics.py`):
+
+| gold | retrieved | precision | recall | f1 | in macro average? |
+|---|---|---|---|---|---|
+| nonempty | empty | 0.0 | 0.0 | 0.0 | **yes** — a genuine miss |
+| empty | empty | None | None | None | no — vacuous, nothing was expected or returned |
+| empty | nonempty | 0.0 | None (N/A) | None | precision counted; recall/F1 excluded — this is an **over-answer**, judged by `over_answer_rate` (abstention metrics), not by recall |
+| nonempty | nonempty | standard | standard | standard | yes |
+
+Each retrieval-metrics result carries an `evidence_case` label (`normal` / `miss_no_retrieval` / `vacuous_no_gold_no_retrieval` / `over_answer_no_gold`) so this can be audited per question, not just trusted in aggregate.
+
+**Macro precision / recall / F1**: each computed per question under the table above, then averaged over questions where the metric is defined (excludes only the vacuous and over-answer-recall rows).
+
+**Micro precision / recall / F1**: item counts (true positives, retrieved, gold) are pooled across ALL questions first, then P/R/F1 computed once globally. Zero is a valid micro value — it must be produced with an explicit `is not None` check, not `if micro_p:` (a real zero-precision run was previously coerced to `None` and dropped by that bug too; see `run_threshold_ablation.py`).
+
+**Why macro-F1 can differ from the harmonic mean of macro-P and macro-R**: macro-F1 is the *mean of per-question F1 values*, not `F1(mean(P), mean(R))`. Because F1 is a nonlinear (harmonic-mean) function of P and R, and because the set of questions contributing to each macro average can differ under the table above, the two numbers are not interchangeable — report both, don't derive one from the other.
+
+## Modality-specific metrics (Phase 4B-0)
+
+End-to-end precision/recall scores a method against ALL gold evidence categories, which unfairly penalizes vector-only retrieval for graph entities (rooms, requirements, clauses) it has no mechanism to retrieve, and vice versa for Cypher-only against document chunks. `evaluation/retrieval_metrics.py` additionally reports, per question: `vector_chunk_precision/recall` (document chunks only), `graph_entity_precision/recall` (rooms + requirements + clauses only), and `reasoning_path_precision/recall` (canonical-path matching, see below). Use end-to-end metrics for overall system comparison and modality-specific metrics to explain *why* a method scored the way it did.
+
+## Reasoning-path matching is direction-sensitive (Phase 4B-0)
+
+Reasoning paths were previously compared as `frozenset`s of their flat token list, which made ALL relations order-insensitive — `Room VIOLATES Requirement` and `Requirement VIOLATES Room` compared equal, which is not a meaningful reading of the graph. `canonical_path()` now preserves node/relation order for directional relations (`VIOLATES`, `SUPPORTED_BY`, `MENTIONS`) and only normalizes for reversal when a path consists **entirely** of symmetric relations (`ADJACENT_TO`, `CONNECTED_TO`) — a real, undirected physical fact read either way.
+
+## Benchmark splits (Phase 4B-0, repaired Phase 4B-1)
+
+`evaluation/benchmark_questions.json` questions carry a `split` field:
+
+- **dev** (60 questions): used for threshold tuning (`evaluation/run_threshold_ablation.py --split dev`, the default) and any routing/keyword-list changes.
+- **test** (12 questions): locked evaluation set. Report these as the headline retrieval/answer numbers; do not tune anything against them.
+- **stress** (8 questions): paraphrases, adversarial vocabulary, negation, out-of-domain, and ambiguous questions, reported separately. The keyword-based routing in `retrieval/hybrid_graphrag.py` is deliberately NOT tuned against stress OR test wording — a low score on either split is real signal about generalization, not a bug to be keyword-patched away.
+
+**Phase 4B-1 contamination fix:** a second independent audit found the original `test` split (12 questions) was template-identical to `dev` questions — same phrasing, different question id, targeting different layouts of the same violation type. That is not a held-out set; it measures nothing beyond dev. The contaminated items were reassigned to `dev`, and `test` was rebuilt from scratch (Q069-Q080) with genuinely different phrasing, sentence structure, and vocabulary (see the examples in the questions themselves, e.g. "What compliance defect does this unit contain?" instead of "Why is this layout invalid?"). Retrieval routing (`retrieval/hybrid_graphrag.py` keyword lists) was NOT updated to recognize the new test phrasing — a low test-split score reflects a real routing gap, not a benchmark bug to silently fix by expanding keyword lists to match test wording.
+
+`evaluation/validate_benchmark.py` now includes automated split-overlap detection (exact-duplicate and template-Jaccard-similarity checks across dev/test/stress) specifically to prevent this contamination from recurring silently.
+
+Every evaluation runner accepts `--split {dev,test,stress,all}`:
+
+```bash
+python evaluation/run_full_evaluation.py --split test        # headline result
+python evaluation/run_full_evaluation.py --split stress       # robustness probe, reported separately
+python evaluation/run_threshold_ablation.py --split dev       # default; only mode that is not leakage
+python evaluation/run_real_provider_evaluation.py --split test --dry-run
+```
+
+`run_full_evaluation.py --split all` (the default with no flag) additionally writes `full_evaluation_{dev,test,stress}_summary.md`/`_table.csv` alongside the combined `full_evaluation_summary.md`/`_table.csv` — the combined file is explicitly labeled DESCRIPTIVE ONLY in its own text; `full_evaluation_test_summary.md` is the headline result.
+
+## Negative-evidence vs. unanswerable questions (Phase 4B-0)
+
+Two different things were previously conflated under "empty gold evidence": genuinely unanswerable questions (`question_type: insufficient_evidence`, e.g. asking about a nonexistent garage) and questions that are answerable with a **negative** answer (e.g. "does this valid layout have any violations?" → no, correctly, with no violation edges to cite). The former should trigger abstention; the latter should trigger a confident negative answer, and abstaining on it is a `false_abstention`, not correct behavior. Answerable empty-gold questions now carry an explicit `gold_evidence.negative_evidence` marker (see Q031, Q064) instead of being indistinguishable from unanswerable ones; `evaluation/validate_benchmark.py` enforces that every answerable+empty-gold question has one.
+
+## Benchmark validation
+
+`evaluation/validate_benchmark.py` statically checks the benchmark against the graph definitions in `kg_builder/` (no Neo4j connection needed): unique question ids, required fields, valid layout ids, gold rooms/requirements/clauses/chunks actually exist in their layout, reasoning paths correspond to real graph edges, no cross-layout room contamination, unanswerable questions have empty gold evidence, and answerable empty-gold questions are explicitly marked negative-evidence. Run it after any benchmark edit:
+
+```bash
+python evaluation/validate_benchmark.py
+```
+
 ## Limitations of the automatic evaluation
 
 Stated plainly, because they bound what the current numbers mean:
 
 1. Keyword overlap is lexical — a wrong answer with the right vocabulary scores well.
-2. Citation validity is bookkeeping — it does not check that the cited item *supports* the claim.
-3. The default mock provider produces templated answers; only real-provider runs are scientifically meaningful.
-4. One sample layout; generalization requires multiple IFC-derived graphs.
+2. Citation validity is bookkeeping — it does not check that the cited item *supports* the claim. Claim-level faithfulness (`evaluation/claim_faithfulness.py`) improves on this but is still a **deterministic surface heuristic** (citation presence, unknown-id detection, entity-term matching), not semantic verification — it will not catch a claim that cites a real, known evidence id which does not actually support what the claim asserts (see `tests/test_claim_faithfulness.py` for pinned examples). Treat it as a lower bound on hallucination until an LLM-as-judge step validated against human labels is added.
+3. The default **mock provider produces deterministic templated answers**. It exists to verify the pipeline (retrieval → fusion → citation → metrics) runs correctly and to keep CI free — it is scaffolding, not a scientific result. No LLM-quality or hallucination-rate claim can be supported by mock-provider numbers; only real-provider runs count (`docs/real_provider_experiments.md`).
+4. All layouts are synthetic and hand-authored (6 controlled floor plans, Phase 4A); generalization to real, IFC-derived buildings is untested.
+5. Benchmark wording was originally tightly coupled to the retrieval layer's routing keywords, inflating apparent accuracy. The `stress` split (Phase 4B-0) exists specifically to measure this gap honestly, and routing keywords are not tuned against it.
 
-Phase 3B addresses (1)–(3) via claim-level faithfulness scoring (LLM-as-judge, validated against human annotation) and real-provider sweeps.
+Phase 3B addresses citation/coverage checks via claim-level faithfulness scoring; full resolution (LLM-as-judge validated against human annotation) and real-provider sweeps are Phase 4B+ work — see `docs/real_provider_experiments.md` for what's still required before any RQ1/RQ2 paper claim.
 
 ## Support for the research questions
 
@@ -85,8 +148,30 @@ Phase 3B addresses (1)–(3) via claim-level faithfulness scoring (LLM-as-judge,
 
 ## Running
 
+Mock provider (offline, default, deterministic):
+
 ```bash
 python evaluation/run_full_evaluation.py
 ```
 
 Raw outputs land in `evaluation/results/raw/`, aggregates in `full_evaluation_results.json`, `full_evaluation_table.csv`, and the human-readable `full_evaluation_summary.md`.
+
+Real-provider runs, paper-oriented tables, and case studies (Phase 4B — see `docs/real_provider_experiments.md` for full details):
+
+```bash
+python evaluation/run_real_provider_evaluation.py --dry-run
+python evaluation/run_real_provider_evaluation.py --limit 5
+python evaluation/run_real_provider_evaluation.py --limit 60 --resume
+python evaluation/analyze_real_provider_results.py
+python evaluation/extract_case_studies.py
+```
+
+`analyze_real_provider_results.py` and `extract_case_studies.py` use the same method names and metric keys as the mock full evaluation (`METHODS`/`LLM_METHODS` in `evaluation/method_registry.py`, `METRIC_KEYS` shared across scripts), so mock and real-provider numbers are directly comparable in the same tables.
+
+Benchmark validation, hybrid contribution ablation, and the test suite:
+
+```bash
+python evaluation/validate_benchmark.py
+python evaluation/run_hybrid_ablation.py
+pytest
+```

@@ -1,0 +1,5 @@
+method,cited_claim_rate,unknown_citation_rate,high_risk_claim_rate,abstention_claim_rate
+llm_only,0.0,0.0,0.0,0.2175
+vector_rag_llm,0.29,0.0,0.5933,0.1167
+cypher_llm,0.0667,0.0,0.1333,0.2567
+hybrid_graphrag_llm,0.45,0.0333,0.4333,0.1833

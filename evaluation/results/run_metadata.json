@@ -1,10 +1,35 @@
 {
-  "timestamp_utc": "2026-07-09T23:51:33.531167+00:00",
-  "git_commit": "9ee1018f36ae0005db9267e684bac64a84de9f45",
+  "timestamp_utc": "2026-07-28T18:55:55.953258+00:00",
+  "git_commit": "360747b3a7a333df88e3627a0c2b9bd182965de9",
+  "git_worktree_dirty": true,
   "llm_provider": "mock",
-  "llm_model": null,
-  "benchmark_file": "C:\\Users\\ADMIN\\Desktop\\graph-aec-projects\\spatial_KG\\evaluation\\benchmark_questions.json",
-  "n_benchmark_questions": 60,
+  "llm_model": "mock",
+  "llm_model_actual": "mock",
+  "llm_model_configured": null,
+  "llm_model_default_used": true,
+  "benchmark_file": "evaluation\\benchmark_questions.json",
+  "benchmark_file_hash": "bb24ef8af00d3226",
+  "regulation_corpus_hash": "4e4bb417493d2e16",
+  "prompt_hash": "ea47199341ff873c",
+  "source_hashes": {
+    "retrieval/hybrid_graphrag.py": "e3441b33c313ad0c",
+    "retrieval/cypher_retrieval.py": "52487113e1f23af2",
+    "retrieval/vector_rag.py": "354644dca8b2a872",
+    "llm/answer_generation.py": "204b4fb4a5c54041",
+    "llm/prompt_templates.py": "ea47199341ff873c",
+    "llm/providers.py": "f83f2d2a30abcdb4"
+  },
+  "n_benchmark_questions": 12,
+  "n_benchmark_questions_total": 80,
+  "is_partial_run": true,
+  "layout_count": 5,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "vector_index_name": "document_chunk_embedding",
+  "dependency_versions": {
+    "neo4j": "6.2.0",
+    "sentence_transformers": "5.6.0",
+    "anthropic": "0.120.2"
+  },
   "config": {
     "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
     "HYBRID_PARTIAL_THRESHOLD": 0.35,
@@ -12,5 +37,20 @@
     "ENABLE_HYBRID_ABSTENTION": true
   },
   "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
-  "platform": "Windows-11-10.0.26200-SP0"
+  "platform": "Windows-11-10.0.26200-SP0",
+  "split": "test",
+  "question_ids": [
+    "Q069",
+    "Q070",
+    "Q071",
+    "Q072",
+    "Q073",
+    "Q074",
+    "Q075",
+    "Q076",
+    "Q077",
+    "Q078",
+    "Q079",
+    "Q080"
+  ]
 }

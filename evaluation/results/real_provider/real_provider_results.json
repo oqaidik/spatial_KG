@@ -1,0 +1,1919 @@
+{
+  "run_metadata": {
+    "timestamp_utc": "2026-07-28T18:23:52.124848+00:00",
+    "git_commit": "360747b3a7a333df88e3627a0c2b9bd182965de9",
+    "git_worktree_dirty": true,
+    "llm_provider": "anthropic",
+    "llm_model": "claude-haiku-4-5-20251001",
+    "llm_model_actual": "claude-haiku-4-5-20251001",
+    "llm_model_configured": "claude-haiku-4-5-20251001",
+    "llm_model_default_used": false,
+    "benchmark_file": "evaluation\\benchmark_questions.json",
+    "benchmark_file_hash": "bb24ef8af00d3226",
+    "regulation_corpus_hash": "4e4bb417493d2e16",
+    "prompt_hash": "68b9bca2910014df",
+    "source_hashes": {
+      "retrieval/hybrid_graphrag.py": "d9841e4ccf020ed2",
+      "retrieval/cypher_retrieval.py": "c835618979d534a9",
+      "retrieval/vector_rag.py": "354644dca8b2a872",
+      "llm/answer_generation.py": "204b4fb4a5c54041",
+      "llm/prompt_templates.py": "68b9bca2910014df",
+      "llm/providers.py": "f83f2d2a30abcdb4"
+    },
+    "n_benchmark_questions": 5,
+    "n_benchmark_questions_total": 80,
+    "is_partial_run": true,
+    "layout_count": 5,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "vector_index_name": "document_chunk_embedding",
+    "dependency_versions": {
+      "neo4j": "6.2.0",
+      "sentence_transformers": "5.6.0",
+      "anthropic": "0.120.2"
+    },
+    "config": {
+      "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
+      "HYBRID_PARTIAL_THRESHOLD": 0.35,
+      "VECTOR_SCORE_THRESHOLD": 0.7,
+      "ENABLE_HYBRID_ABSTENTION": true
+    },
+    "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "split": "test",
+    "limit": 5,
+    "resume": false,
+    "methods": [
+      "llm_only",
+      "vector_rag_llm",
+      "cypher_llm",
+      "hybrid_graphrag_llm"
+    ],
+    "n_layouts_covered": 4,
+    "question_ids": [
+      "Q069",
+      "Q070",
+      "Q071",
+      "Q072",
+      "Q073"
+    ],
+    "run_status": "complete",
+    "n_completed_answers": 20,
+    "n_failed_answers": 0,
+    "n_resumed_from_cache": 0
+  },
+  "methods": {
+    "llm_only": {
+      "per_question": [
+        {
+          "question_id": "Q069",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 7,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.1429
+          }
+        },
+        {
+          "question_id": "Q070",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1429,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 6,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
+          }
+        },
+        {
+          "question_id": "Q071",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.4286,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          }
+        },
+        {
+          "question_id": "Q072",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 7,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.0
+          }
+        },
+        {
+          "question_id": "Q073",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 9,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.1111
+          }
+        }
+      ],
+      "aggregates": {
+        "citation_validity": null,
+        "evidence_coverage": null,
+        "keyword_overlap": 0.1143,
+        "cited_claim_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.0,
+        "abstention_claim_rate": 0.2175
+      },
+      "abstention": {
+        "abstention_rate": 0.8,
+        "correct_abstention_rate": null,
+        "false_abstention_rate": 0.8,
+        "over_answer_rate": null,
+        "answer_coverage_rate": 0.2,
+        "n_unanswerable": 0,
+        "n_answerable": 5
+      },
+      "n_completed": 5,
+      "n_failed": 0,
+      "n_total": 5
+    },
+    "vector_rag_llm": {
+      "per_question": [
+        {
+          "question_id": "Q069",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 5,
+            "cited_claim_rate": 0.2,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.8,
+            "abstention_claim_rate": 0.0
+          }
+        },
+        {
+          "question_id": "Q070",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1429,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.5,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.25,
+            "abstention_claim_rate": 0.25
+          }
+        },
+        {
+          "question_id": "Q071",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 0.3333333333333333,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.8571,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.3333,
+            "abstention_claim_rate": 0.3333
+          }
+        },
+        {
+          "question_id": "Q072",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 6,
+            "cited_claim_rate": 0.1667,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.8333,
+            "abstention_claim_rate": 0.0
+          }
+        },
+        {
+          "question_id": "Q073",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 8,
+            "cited_claim_rate": 0.25,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.75,
+            "abstention_claim_rate": 0.0
+          }
+        }
+      ],
+      "aggregates": {
+        "citation_validity": 1.0,
+        "evidence_coverage": 0.8667,
+        "keyword_overlap": 0.24,
+        "cited_claim_rate": 0.29,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.5933,
+        "abstention_claim_rate": 0.1167
+      },
+      "abstention": {
+        "abstention_rate": 0.4,
+        "correct_abstention_rate": null,
+        "false_abstention_rate": 0.4,
+        "over_answer_rate": null,
+        "answer_coverage_rate": 0.6,
+        "n_unanswerable": 0,
+        "n_answerable": 5
+      },
+      "n_completed": 5,
+      "n_failed": 0,
+      "n_total": 5
+    },
+    "cypher_llm": {
+      "per_question": [
+        {
+          "question_id": "Q069",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.3333
+          }
+        },
+        {
+          "question_id": "Q070",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.1429,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.25
+          }
+        },
+        {
+          "question_id": "Q071",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.4286,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 2,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.5
+          }
+        },
+        {
+          "question_id": "Q072",
+          "answer_metrics": {
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": []
+          },
+          "claim_metrics": {
+            "total_claims": 5,
+            "cited_claim_rate": 0.0,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.0,
+            "abstention_claim_rate": 0.2
+          }
+        },
+        {
+          "question_id": "Q073",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 3,
+            "cited_claim_rate": 0.3333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.6667,
+            "abstention_claim_rate": 0.0
+          }
+        }
+      ],
+      "aggregates": {
+        "citation_validity": 1.0,
+        "evidence_coverage": 1.0,
+        "keyword_overlap": 0.1143,
+        "cited_claim_rate": 0.0667,
+        "unknown_citation_rate": 0.0,
+        "high_risk_claim_rate": 0.1333,
+        "abstention_claim_rate": 0.2567
+      },
+      "abstention": {
+        "abstention_rate": 0.8,
+        "correct_abstention_rate": null,
+        "false_abstention_rate": 0.8,
+        "over_answer_rate": null,
+        "answer_coverage_rate": 0.2,
+        "n_unanswerable": 0,
+        "n_answerable": 5
+      },
+      "n_completed": 5,
+      "n_failed": 0,
+      "n_total": 5
+    },
+    "hybrid_graphrag_llm": {
+      "per_question": [
+        {
+          "question_id": "Q069",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.25,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.5,
+            "abstention_claim_rate": 0.25
+          }
+        },
+        {
+          "question_id": "Q070",
+          "answer_metrics": {
+            "citation_validity": 0.8571428571428571,
+            "has_required_citations": true,
+            "evidence_coverage": 0.75,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.2857,
+            "unsupported_citation_count": 1,
+            "unknown_citation_count": 1,
+            "cited_ids": [
+              "G1",
+              "G3",
+              "G4",
+              "V1",
+              "V2",
+              "V3",
+              "V5"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 6,
+            "cited_claim_rate": 0.6667,
+            "unknown_citation_rate": 0.1667,
+            "high_risk_claim_rate": 0.5,
+            "abstention_claim_rate": 0.1667
+          }
+        },
+        {
+          "question_id": "Q071",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 0.3333333333333333,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.7143,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.25,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.5,
+            "abstention_claim_rate": 0.25
+          }
+        },
+        {
+          "question_id": "Q072",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.0,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 4,
+            "cited_claim_rate": 0.25,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.5,
+            "abstention_claim_rate": 0.25
+          }
+        },
+        {
+          "question_id": "Q073",
+          "answer_metrics": {
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 0.5714285714285714,
+            "admits_insufficient_evidence_when_needed": null,
+            "keyword_overlap": 0.3333,
+            "unsupported_citation_count": 0,
+            "unknown_citation_count": 0,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "P1",
+              "V2"
+            ]
+          },
+          "claim_metrics": {
+            "total_claims": 6,
+            "cited_claim_rate": 0.8333,
+            "unknown_citation_rate": 0.0,
+            "high_risk_claim_rate": 0.1667,
+            "abstention_claim_rate": 0.0
+          }
+        }
+      ],
+      "aggregates": {
+        "citation_validity": 0.9714,
+        "evidence_coverage": 0.731,
+        "keyword_overlap": 0.3067,
+        "cited_claim_rate": 0.45,
+        "unknown_citation_rate": 0.0333,
+        "high_risk_claim_rate": 0.4333,
+        "abstention_claim_rate": 0.1833
+      },
+      "abstention": {
+        "abstention_rate": 0.8,
+        "correct_abstention_rate": null,
+        "false_abstention_rate": 0.8,
+        "over_answer_rate": null,
+        "answer_coverage_rate": 0.2,
+        "n_unanswerable": 0,
+        "n_answerable": 5
+      },
+      "n_completed": 5,
+      "n_failed": 0,
+      "n_total": 5
+    }
+  },
+  "raw": {
+    "llm_only": [
+      {
+        "question_id": "Q069",
+        "result": {
+          "question": "What compliance defect does this unit contain?",
+          "method": "llm_only",
+          "generated_answer": "I cannot identify any compliance defects because:\n\n1. **No floor plan provided** - I haven't been given a layout, drawing, or image to review.\n\n2. **No specific unit details** - I don't know which building, project, or unit you're referring to.\n\n3. **No evidence available** - As stated in my instructions, I have no retrieved evidence about the actual building.\n\n**To help you, I would need:**\n- A floor plan image or drawing file\n- Project/building context\n- Relevant building codes or standards you want checked against\n- Specific areas of concern\n\nIf you can provide these details, I can help identify potential compliance issues related to:\n- Egress/emergency exits\n- Accessibility standards (ADA/local codes)\n- Room dimensions and spacing\n- Window/light requirements\n- Fire separation/rated walls\n- Sanitary facilities placement\n- Other code-specific requirements\n\nPlease share the floor plan and context, and I'll do my best to help.",
+          "retrieval_context": null,
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "No retrieval: the model cannot know the actual layout.",
+            "Any specific claim about the design would be a hallucination."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q070",
+        "result": {
+          "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+          "method": "llm_only",
+          "generated_answer": "I cannot verify whether the private sleeping area satisfies the encoded spatial rules.\n\nTo answer this question properly, I would need to:\n\n1. **Review the specific floor plan/BIM model** to see the actual dimensions, layout, and configuration of the private sleeping area\n2. **Know the encoded spatial rules** that apply (building codes, standards, or project-specific requirements regarding minimum area, ceiling height, natural light, ventilation, egress requirements, etc.)\n3. **Compare the actual design against those rules**\n\nSince I have no evidence about the building's actual design or the specific spatial rules in question, I cannot make this determination. \n\n**Please provide:**\n- The floor plan or BIM data showing the private sleeping area\n- The relevant spatial rules/codes that apply\n- Any specific compliance criteria you're checking against\n\nThen I can help assess compliance.",
+          "retrieval_context": null,
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "No retrieval: the model cannot know the actual layout.",
+            "Any specific claim about the design would be a hallucination."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q071",
+        "result": {
+          "question": "Is the cooking space properly integrated with the main day zone?",
+          "method": "llm_only",
+          "generated_answer": "I cannot verify whether the cooking space is properly integrated with the main day zone, as I have no access to the building's floor plan or BIM model to inspect the actual layout.\n\nTo assess this, I would need to review:\n- The floor plan showing the spatial relationship between kitchen and day zone\n- The physical connections and openings between these spaces\n- Relevant design standards or project requirements for integration\n\nIf you can share the floor plan or specific layout details, I'd be happy to help analyze the integration.",
+          "retrieval_context": null,
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "No retrieval: the model cannot know the actual layout.",
+            "Any specific claim about the design would be a hallucination."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q072",
+        "result": {
+          "question": "Which encoded rule makes this candidate fail?",
+          "method": "llm_only",
+          "generated_answer": "I cannot answer this question because:\n\n1. **No floor plan or design provided** - I don't have access to any candidate design, layout, or BIM model to evaluate.\n\n2. **No encoded rules specified** - I don't know which compliance rules or codes should be applied.\n\n3. **No failure criteria defined** - I don't know what specific violations you're referring to.\n\nTo help you, please provide:\n- The floor plan or design documentation\n- The applicable building codes or encoded rules\n- Details about which candidate design is being evaluated\n- The specific compliance criteria in question\n\nI'm ready to assist once you share this information.",
+          "retrieval_context": null,
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "No retrieval: the model cannot know the actual layout.",
+            "Any specific claim about the design would be a hallucination."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q073",
+        "result": {
+          "question": "Can the system justify this candidate's invalid label?",
+          "method": "llm_only",
+          "generated_answer": "I cannot verify whether a specific candidate's label is invalid without seeing:\n\n1. **The actual floor plan or BIM model** in question\n2. **The labeling system or standards** being applied (e.g., IFC standards, local building codes, company conventions)\n3. **The candidate label itself** and what it claims\n4. **The justification** the system has provided\n\nTo answer your question properly, I would need you to provide:\n\n- What label is being questioned?\n- What makes it \"invalid\" according to your standards?\n- What justification has the system offered?\n- What compliance rules or naming conventions apply?\n\n**I cannot assume facts about the design or assessment.** Please share these details so I can help assess whether any justification is reasonable.",
+          "retrieval_context": null,
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "No retrieval: the model cannot know the actual layout.",
+            "Any specific claim about the design would be a hallucination."
+          ]
+        },
+        "failed": false
+      }
+    ],
+    "vector_rag_llm": [
+      {
+        "question_id": "Q069",
+        "result": {
+          "question": "What compliance defect does this unit contain?",
+          "method": "vector_rag_llm",
+          "generated_answer": "I cannot identify any compliance defect without evidence about the **actual layout** of this specific unit.\n\nThe evidence provided [V1, V2, V3] contains only **regulatory requirements**:\n\n- Main entrance connection requirements [V1]\n- Door width minimums [V2]\n- Daylight/window requirements for habitable rooms [V3]\n\nTo assess compliance defects, I would need:\n\n1. **Floor plan data** showing actual room relationships, door locations, and door widths\n2. **Window specifications** (location, glazed area per room)\n3. **Room classification** (which spaces are \"habitable,\" entrances, circulation)\n\n**Please provide the floor plan or layout evidence** so I can cross-reference it against these regulations.",
+          "retrieval_context": {
+            "chunks": [
+              {
+                "chunk_id": "CHUNK_05",
+                "score": 0.62407386302948,
+                "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+                "source": "sample_building_requirements.md",
+                "section": "4.3.2",
+                "category": "circulation"
+              },
+              {
+                "chunk_id": "CHUNK_07",
+                "score": 0.5953388214111328,
+                "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+                "source": "sample_building_requirements.md",
+                "section": "4.4.2",
+                "category": "accessibility"
+              },
+              {
+                "chunk_id": "CHUNK_04",
+                "score": 0.5864927768707275,
+                "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+                "source": "sample_building_requirements.md",
+                "section": "4.3.1",
+                "category": "daylight"
+              }
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_05",
+              "section": "4.3.2",
+              "score": 0.62407386302948
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_07",
+              "section": "4.4.2",
+              "score": 0.5953388214111328
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.5864927768707275
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is regulation text only; instance facts are unavailable.",
+            "The model can explain rules but cannot verify the layout."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q070",
+        "result": {
+          "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+          "method": "vector_rag_llm",
+          "generated_answer": "I cannot verify compliance of the specific design because:\n\n1. **No layout data provided** \u2014 I have only regulation text chunks [V1], [V2], [V3], not the actual floor plan or spatial graph of the \"private sleeping area\" in question.\n\n2. **Required information is missing:**\n   - Floor area of the sleeping area (needed to check [V1]: minimum 9 m\u00b2)\n   - Door/access configuration (needed to check [V2]: whether it serves as a passage room)\n   - Window/glazing dimensions and orientation (needed to check [V3]: minimum 10% glazed area ratio)\n\n**To assess compliance, I would need:**\n- Floor plan showing room dimensions and layout\n- Door locations and connections to other rooms\n- Window specifications (size, external facing, glazed area)\n\nPlease provide the spatial evidence (floor plan, room measurements, or graph facts about the design).",
+          "retrieval_context": {
+            "chunks": [
+              {
+                "chunk_id": "CHUNK_01",
+                "score": 0.7240009307861328,
+                "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+                "source": "sample_building_requirements.md",
+                "section": "4.2.1",
+                "category": "space_dimensions"
+              },
+              {
+                "chunk_id": "CHUNK_06",
+                "score": 0.7016284465789795,
+                "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+                "source": "sample_building_requirements.md",
+                "section": "4.4.1",
+                "category": "privacy"
+              },
+              {
+                "chunk_id": "CHUNK_04",
+                "score": 0.6772527694702148,
+                "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+                "source": "sample_building_requirements.md",
+                "section": "4.3.1",
+                "category": "daylight"
+              }
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_01",
+              "section": "4.2.1",
+              "score": 0.7240009307861328
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.7016284465789795
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.6772527694702148
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is regulation text only; instance facts are unavailable.",
+            "The model can explain rules but cannot verify the layout."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q071",
+        "result": {
+          "question": "Is the cooking space properly integrated with the main day zone?",
+          "method": "vector_rag_llm",
+          "generated_answer": "I cannot verify compliance with this question based on the evidence provided.\n\nThe regulation [V1] requires that \"the kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.\"\n\nHowever, to assess whether your cooking space is properly integrated, I would need:\n\n- **Floor plan data** showing the actual spatial relationship between the kitchen and living/dining areas\n- **Confirmation** of whether adjacency or open connection exists in your specific design\n\nThe regulation text alone establishes the *requirement* but not the *facts* about your layout.\n\n**To proceed:** Please provide floor plan information, room adjacencies, or spatial descriptions of how your kitchen relates to the day zones.",
+          "retrieval_context": {
+            "chunks": [
+              {
+                "chunk_id": "CHUNK_02",
+                "score": 0.6689910888671875,
+                "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+                "source": "sample_building_requirements.md",
+                "section": "4.2.2",
+                "category": "adjacency"
+              },
+              {
+                "chunk_id": "CHUNK_04",
+                "score": 0.6411869525909424,
+                "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+                "source": "sample_building_requirements.md",
+                "section": "4.3.1",
+                "category": "daylight"
+              },
+              {
+                "chunk_id": "CHUNK_05",
+                "score": 0.6369558572769165,
+                "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+                "source": "sample_building_requirements.md",
+                "section": "4.3.2",
+                "category": "circulation"
+              }
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_02",
+              "section": "4.2.2",
+              "score": 0.6689910888671875
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.6411869525909424
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_05",
+              "section": "4.3.2",
+              "score": 0.6369558572769165
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is regulation text only; instance facts are unavailable.",
+            "The model can explain rules but cannot verify the layout."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q072",
+        "result": {
+          "question": "Which encoded rule makes this candidate fail?",
+          "method": "vector_rag_llm",
+          "generated_answer": "I cannot answer this question because:\n\n1. **No candidate layout provided** \u2013 You have not supplied a specific floor plan, BIM model, or design to evaluate.\n\n2. **Evidence is regulatory text only** \u2013 The three regulation chunks [V1], [V2], [V3] define rules for:\n   - Bedroom privacy (no pass-through) [V1]\n   - Door widths (0.80 m internal, 0.90 m entrance) [V2]\n   - Minimum bedroom area (9 m\u00b2) [V3]\n\n   But they do not contain facts about any actual design.\n\n3. **Compliance verification requires both** \u2013 To identify a failure, I would need:\n   - The candidate layout/dimensions/room configuration\n   - Comparison against the rules above\n\n**Please provide** the floor plan details, room dimensions, circulation paths, or door specifications you wish me to assess against these regulations.",
+          "retrieval_context": {
+            "chunks": [
+              {
+                "chunk_id": "CHUNK_06",
+                "score": 0.5568289756774902,
+                "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+                "source": "sample_building_requirements.md",
+                "section": "4.4.1",
+                "category": "privacy"
+              },
+              {
+                "chunk_id": "CHUNK_07",
+                "score": 0.5536940097808838,
+                "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+                "source": "sample_building_requirements.md",
+                "section": "4.4.2",
+                "category": "accessibility"
+              },
+              {
+                "chunk_id": "CHUNK_01",
+                "score": 0.5452616214752197,
+                "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+                "source": "sample_building_requirements.md",
+                "section": "4.2.1",
+                "category": "space_dimensions"
+              }
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.5568289756774902
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_07",
+              "section": "4.4.2",
+              "score": 0.5536940097808838
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_01",
+              "section": "4.2.1",
+              "score": 0.5452616214752197
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is regulation text only; instance facts are unavailable.",
+            "The model can explain rules but cannot verify the layout."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q073",
+        "result": {
+          "question": "Can the system justify this candidate's invalid label?",
+          "method": "vector_rag_llm",
+          "generated_answer": "I cannot answer this question because:\n\n1. **No candidate design provided**: You have not submitted a specific floor plan, layout diagram, or design proposal to evaluate.\n\n2. **No \"invalid label\" specified**: You have not identified which label is claimed to be invalid, nor provided the design feature it applies to.\n\n3. **Regulation text only**: The evidence [V1], [V2], [V3] contains only regulatory requirements. It does not contain information about any candidate design or labeling.\n\nTo assist you, please provide:\n- The specific room or design element labeled as invalid\n- The floor plan or spatial description of the candidate\n- The label that is being questioned\n\nThen I can assess whether the design complies with the relevant rules [V1], [V2], or [V3].",
+          "retrieval_context": {
+            "chunks": [
+              {
+                "chunk_id": "CHUNK_02",
+                "score": 0.5377805233001709,
+                "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+                "source": "sample_building_requirements.md",
+                "section": "4.2.2",
+                "category": "adjacency"
+              },
+              {
+                "chunk_id": "CHUNK_06",
+                "score": 0.5129654407501221,
+                "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+                "source": "sample_building_requirements.md",
+                "section": "4.4.1",
+                "category": "privacy"
+              },
+              {
+                "chunk_id": "CHUNK_08",
+                "score": 0.5110011100769043,
+                "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+                "source": "sample_building_requirements.md",
+                "section": "4.5.1",
+                "category": "storage"
+              }
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_02",
+              "section": "4.2.2",
+              "score": 0.5377805233001709
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.5129654407501221
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_08",
+              "section": "4.5.1",
+              "score": 0.5110011100769043
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is regulation text only; instance facts are unavailable.",
+            "The model can explain rules but cannot verify the layout."
+          ]
+        },
+        "failed": false
+      }
+    ],
+    "cypher_llm": [
+      {
+        "question_id": "Q069",
+        "result": {
+          "question": "What compliance defect does this unit contain?",
+          "method": "cypher_llm",
+          "generated_answer": "Insufficient evidence.\n\nNo graph facts, floor plan, BIM data, or visual evidence have been provided. I cannot identify any compliance defects without:\n\n- A floor plan or BIM model showing room layout, dimensions, and features\n- Specification of which code or standard applies (e.g., building code, accessibility standard, fire code)\n- Documentation of the actual spatial relationships and design elements\n\nPlease provide the relevant evidence to proceed with compliance assessment.",
+          "retrieval_context": {
+            "answer_type": "unsupported",
+            "layout_id": "layout_invalid_bedroom_area",
+            "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
+            "evidence": [],
+            "cypher_used": null,
+            "question": "What compliance defect does this unit contain?"
+          },
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is graph facts only; regulation text is unavailable.",
+            "Keyword-routed retrieval limits question coverage."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q070",
+        "result": {
+          "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+          "method": "cypher_llm",
+          "generated_answer": "I cannot answer this question because **no evidence has been provided**.\n\nTo assess whether a private sleeping area satisfies encoded spatial rules, I would need:\n\n1. **Graph facts** describing the layout, dimensions, and spatial relationships of the private sleeping area\n2. **Encoded spatial rules** specifying what requirements must be met (e.g., minimum area, door placement, window requirements, accessibility constraints, etc.)\n\nPlease provide the relevant evidence (floor plan data, spatial rules, or BIM graph facts) and I will conduct a compliance assessment based strictly on that material.",
+          "retrieval_context": {
+            "answer_type": "unsupported",
+            "layout_id": "layout_valid_compact",
+            "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
+            "evidence": [],
+            "cypher_used": null,
+            "question": "Does the private sleeping area satisfy the encoded spatial rules?"
+          },
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is graph facts only; regulation text is unavailable.",
+            "Keyword-routed retrieval limits question coverage."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q071",
+        "result": {
+          "question": "Is the cooking space properly integrated with the main day zone?",
+          "method": "cypher_llm",
+          "generated_answer": "I cannot answer this question because no evidence has been provided.\n\nTo assess whether the cooking space is properly integrated with the main day zone, I would need:\n\n- **Graph evidence** describing the spatial layout (e.g., adjacency relationships, door connections, open-plan configuration, or separation barriers between cooking and day-zone areas)\n- **Plan data** showing room locations and their physical relationships\n\nPlease provide the floor plan graph or BIM data so I can evaluate this compliance question with proper citations.",
+          "retrieval_context": {
+            "answer_type": "unsupported",
+            "layout_id": "layout_invalid_kitchen_adjacency",
+            "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
+            "evidence": [],
+            "cypher_used": null,
+            "question": "Is the cooking space properly integrated with the main day zone?"
+          },
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is graph facts only; regulation text is unavailable.",
+            "Keyword-routed retrieval limits question coverage."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q072",
+        "result": {
+          "question": "Which encoded rule makes this candidate fail?",
+          "method": "cypher_llm",
+          "generated_answer": "I cannot answer this question because **no evidence has been provided**.\n\nTo determine which encoded rule makes a candidate fail, I would need:\n\n1. **Graph facts** describing the candidate layout/floor plan\n2. **Encoded rules** (compliance requirements or constraints)\n3. **The candidate design** being evaluated\n\nPlease provide:\n- BIM/floor-plan data or graph structure\n- Compliance rules or constraints to check against\n- The specific candidate being assessed\n\nThen I can cite evidence and identify which rule(s) are violated.",
+          "retrieval_context": {
+            "answer_type": "unsupported",
+            "layout_id": "layout_invalid_bathroom_plumbing",
+            "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
+            "evidence": [],
+            "cypher_used": null,
+            "question": "Which encoded rule makes this candidate fail?"
+          },
+          "citations": {},
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": false,
+            "cited_ids": [],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is graph facts only; regulation text is unavailable.",
+            "Keyword-routed retrieval limits question coverage."
+          ]
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q073",
+        "result": {
+          "question": "Can the system justify this candidate's invalid label?",
+          "method": "cypher_llm",
+          "generated_answer": "I cannot answer this question based on the evidence provided.\n\n**Reason:** The evidence does not contain:\n- A \"candidate\" label or proposal to evaluate [G1, G2, G3]\n- Any actual floor-plan connectivity data showing how L5_R4 (Bedroom) relates to entrance or circulation spaces [G1, G2, G3]\n- A compliance assessment or determination of invalidity [G1, G2, G3]\n\n**What the evidence shows:**\n- L5_R4 is labeled a bedroom with 10.5 m\u00b2 [G1]\n- A privacy requirement exists for bedrooms [G2]\n- A regulation clause prohibits bedrooms as passage rooms [G3]\n\n**To answer your question, I would need:**\n- The specific \"candidate label\" being challenged\n- Graph evidence of L5_R4's adjacencies (e.g., does it connect directly to entrance? does it pass through circulation space?)\n- A compliance determination or flagged issue\n\nPlease provide the candidate label and relevant connectivity evidence.",
+          "retrieval_context": {
+            "answer_type": "violation_explanation",
+            "layout_id": "layout_invalid_privacy",
+            "answer": "The layout is invalid because: Bedroom (area 10.5 m2) violates BedroomPrivacySeparation: Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space.",
+            "evidence": [
+              {
+                "node_label": "Room",
+                "id": "L5_R4",
+                "properties": {
+                  "area_m2": 10.5,
+                  "name": "Bedroom",
+                  "type": "bedroom"
+                }
+              },
+              {
+                "node_label": "Requirement",
+                "id": "REQ_PRIVACY",
+                "properties": {
+                  "applies_to": "bedroom",
+                  "name": "BedroomPrivacySeparation",
+                  "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+                }
+              },
+              {
+                "node_label": "RegulationClause",
+                "id": "CL_PRIVACY",
+                "properties": {
+                  "code": "SAMPLE-CODE 4.4.1",
+                  "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+                }
+              }
+            ],
+            "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+            "question": "Can the system justify this candidate's invalid label?"
+          },
+          "citations": {
+            "G1": {
+              "type": "graph_node",
+              "node_label": "Room",
+              "id": "L5_R4"
+            },
+            "G2": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ_PRIVACY"
+            },
+            "G3": {
+              "type": "graph_node",
+              "node_label": "RegulationClause",
+              "id": "CL_PRIVACY"
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Evidence is graph facts only; regulation text is unavailable.",
+            "Keyword-routed retrieval limits question coverage."
+          ]
+        },
+        "failed": false
+      }
+    ],
+    "hybrid_graphrag_llm": [
+      {
+        "question_id": "Q069",
+        "result": {
+          "question": "What compliance defect does this unit contain?",
+          "method": "hybrid_graphrag_llm",
+          "generated_answer": "**Insufficient evidence.**\n\nThe retrieval system did not identify any compliance defect in the unit you are asking about. No floor plan, BIM data, or specific unit description was provided for analysis.\n\nTo assess compliance defects, I would need:\n- A floor plan or BIM model of the specific unit\n- Room dimensions and locations\n- Door and window specifications\n- Entrance configuration details\n\nThe vector evidence retrieved [V1], [V2], [V3] shows *applicable requirements* (entrance circulation, door widths, daylight for habitable rooms), but without evidence describing the actual unit being evaluated, I cannot identify whether it violates any of these standards.\n\n**Please provide the unit's floor plan or detailed specification so a compliance assessment can be performed.**",
+          "retrieval_context": {
+            "question": "What compliance defect does this unit contain?",
+            "layout_id": "layout_invalid_bedroom_area",
+            "answer_type": "insufficient_evidence",
+            "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+            "retrieval_confidence": {
+              "score": 0.2674,
+              "components": {
+                "vector_score": 0.8915,
+                "graph_evidence_score": 0.0,
+                "reasoning_path_score": 0.0,
+                "question_entity_match_score": 0.0
+              },
+              "decision": "insufficient_evidence"
+            },
+            "anchored_entities": {
+              "rooms": [],
+              "requirements": [],
+              "topics": []
+            },
+            "vector_context": [
+              {
+                "chunk_id": "CHUNK_05",
+                "score": 0.6241,
+                "section": "4.3.2",
+                "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+              },
+              {
+                "chunk_id": "CHUNK_07",
+                "score": 0.5953,
+                "section": "4.4.2",
+                "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+              },
+              {
+                "chunk_id": "CHUNK_04",
+                "score": 0.5865,
+                "section": "4.3.1",
+                "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+              }
+            ],
+            "graph_evidence": [],
+            "reasoning_paths": [],
+            "cypher_used": [],
+            "limitations": [
+              "The system abstained: retrieval confidence 0.2674 is below the abstention threshold.",
+              "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_05",
+              "section": "4.3.2",
+              "score": 0.6241
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_07",
+              "section": "4.4.2",
+              "score": 0.5953
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.5865
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Retrieval abstained (confidence below threshold); the LLM was instructed not to answer.",
+            "Weak vector chunks are cited only as what was retrieved."
+          ],
+          "abstained": true
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q070",
+        "result": {
+          "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+          "method": "hybrid_graphrag_llm",
+          "generated_answer": "I cannot fully answer this question based on the evidence provided.\n\n**What I can assess:**\n\nThe encoded spatial rules are defined in the graph evidence:\n\n1. **Minimum bedroom area** [G1]: Bedrooms must be \u22659.0 m\u00b2 [V1]\n2. **Bathroom accessibility** [G3]: Bathrooms must be reachable without passing through bedrooms [V2]\n3. **Bedroom privacy separation** [G4]: Bedrooms must not serve as passage rooms and must be separated from entrance by circulation space [V5]\n4. **Daylight requirement** [V3]: Every habitable room (including bedrooms) needs \u226510% glazed area relative to floor area\n\n**What is missing:**\n\n- **No floor plan data**: I have no graph facts describing the actual layout, dimensions, room connectivity, window sizes, or entrance configuration of the \"private sleeping area\"\n- **No spatial relationships**: No evidence of actual door positions, circulation paths, or adjacencies\n- **No measurements**: No actual floor areas, glazed areas, or distances provided\n\n**To complete compliance verification, provide:**\n- Room dimensions and calculated areas [m\u00b2]\n- Door/passage connectivity diagram\n- Window dimensions and calculated glazed percentages\n- Position relative to entrance and circulation spaces",
+          "retrieval_context": {
+            "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+            "layout_id": "layout_valid_compact",
+            "answer_type": "hybrid_graphrag_retrieval",
+            "answer": "Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06); 4.3.1 (CHUNK_04).",
+            "retrieval_confidence": {
+              "score": 0.8,
+              "components": {
+                "vector_score": 1.0,
+                "graph_evidence_score": 1.0,
+                "reasoning_path_score": 0.0,
+                "question_entity_match_score": 1.0
+              },
+              "decision": "answer"
+            },
+            "anchored_entities": {
+              "rooms": [],
+              "requirements": [
+                "REQ1",
+                "REQ3",
+                "REQ_PRIVACY"
+              ],
+              "topics": []
+            },
+            "vector_context": [
+              {
+                "chunk_id": "CHUNK_01",
+                "score": 0.724,
+                "section": "4.2.1",
+                "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+              },
+              {
+                "chunk_id": "CHUNK_06",
+                "score": 0.7016,
+                "section": "4.4.1",
+                "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+              },
+              {
+                "chunk_id": "CHUNK_04",
+                "score": 0.6773,
+                "section": "4.3.1",
+                "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+              }
+            ],
+            "graph_evidence": [
+              {
+                "node_label": "Requirement",
+                "id": "REQ1",
+                "properties": {
+                  "unit": "m2",
+                  "applies_to": "bedroom",
+                  "name": "MinBedroomArea",
+                  "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+                  "threshold": 9.0
+                }
+              },
+              {
+                "node_label": "RegulationClause",
+                "id": "CL1",
+                "properties": {
+                  "code": "SAMPLE-CODE 4.2.1",
+                  "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+                }
+              },
+              {
+                "node_label": "Requirement",
+                "id": "REQ3",
+                "properties": {
+                  "applies_to": "bathroom",
+                  "name": "BathroomAccessible",
+                  "description": "Every bathroom must be reachable without passing through a bedroom."
+                }
+              },
+              {
+                "node_label": "Requirement",
+                "id": "REQ_PRIVACY",
+                "properties": {
+                  "applies_to": "bedroom",
+                  "name": "BedroomPrivacySeparation",
+                  "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+                }
+              },
+              {
+                "node_label": "RegulationClause",
+                "id": "CL_PRIVACY",
+                "properties": {
+                  "code": "SAMPLE-CODE 4.4.1",
+                  "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+                }
+              }
+            ],
+            "reasoning_paths": [],
+            "cypher_used": [
+              "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nRETURN q AS requirement, room, clause, [] AS violations"
+            ],
+            "limitations": [
+              "This phase performs retrieval and deterministic evidence fusion only.",
+              "No LLM answer generation is used yet.",
+              "The answer template is deterministic."
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_01",
+              "section": "4.2.1",
+              "score": 0.724
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.7016
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.6773
+            },
+            "G1": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ1"
+            },
+            "G2": {
+              "type": "graph_node",
+              "node_label": "RegulationClause",
+              "id": "CL1"
+            },
+            "G3": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ3"
+            },
+            "G4": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ_PRIVACY"
+            },
+            "G5": {
+              "type": "graph_node",
+              "node_label": "RegulationClause",
+              "id": "CL_PRIVACY"
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "G1",
+              "G3",
+              "G4",
+              "V1",
+              "V2",
+              "V3",
+              "V5"
+            ],
+            "unknown_ids": [
+              "V5"
+            ],
+            "unsupported_claims_detected": true,
+            "notes": [
+              "Answer cites unknown evidence ids: ['V5']."
+            ]
+          },
+          "limitations": [
+            "Answer quality depends on retrieval coverage (keyword anchoring).",
+            "Mock provider by default; real-LLM results pending (Phase 3)."
+          ],
+          "abstained": false
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q071",
+        "result": {
+          "question": "Is the cooking space properly integrated with the main day zone?",
+          "method": "hybrid_graphrag_llm",
+          "generated_answer": "**Insufficient Evidence**\n\nThe available evidence is insufficient to answer this question. The retrieval system did not identify matching evidence with adequate confidence for your specific query.\n\n**What was retrieved:**\n\nThe weakly related evidence [V1] addresses kitchen adjacency requirements, stating that \"The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.\" However, this evidence alone does not establish what constitutes the \"main day zone\" or provide criteria to assess whether a cooking space is \"properly integrated\" with it.\n\n**What is needed to answer:**\n\nTo provide a compliant assessment, I would require:\n- A floor plan or BIM model showing the actual layout of the cooking space and day zone(s)\n- Clear definition of what constitutes the \"main day zone\" in your specific context\n- Relevant regulatory or design standard sections defining \"proper integration\"\n\n**Recommendation:**\n\nPlease provide the floor plan or BIM data along with the applicable building standards or codes you are working under.",
+          "retrieval_context": {
+            "question": "Is the cooking space properly integrated with the main day zone?",
+            "layout_id": "layout_invalid_kitchen_adjacency",
+            "answer_type": "insufficient_evidence",
+            "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+            "retrieval_confidence": {
+              "score": 0.2867,
+              "components": {
+                "vector_score": 0.9557,
+                "graph_evidence_score": 0.0,
+                "reasoning_path_score": 0.0,
+                "question_entity_match_score": 0.0
+              },
+              "decision": "insufficient_evidence"
+            },
+            "anchored_entities": {
+              "rooms": [],
+              "requirements": [],
+              "topics": []
+            },
+            "vector_context": [
+              {
+                "chunk_id": "CHUNK_02",
+                "score": 0.669,
+                "section": "4.2.2",
+                "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."
+              },
+              {
+                "chunk_id": "CHUNK_04",
+                "score": 0.6412,
+                "section": "4.3.1",
+                "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+              },
+              {
+                "chunk_id": "CHUNK_05",
+                "score": 0.637,
+                "section": "4.3.2",
+                "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+              }
+            ],
+            "graph_evidence": [],
+            "reasoning_paths": [],
+            "cypher_used": [],
+            "limitations": [
+              "The system abstained: retrieval confidence 0.2867 is below the abstention threshold.",
+              "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_02",
+              "section": "4.2.2",
+              "score": 0.669
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.6412
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_05",
+              "section": "4.3.2",
+              "score": 0.637
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Retrieval abstained (confidence below threshold); the LLM was instructed not to answer.",
+            "Weak vector chunks are cited only as what was retrieved."
+          ],
+          "abstained": true
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q072",
+        "result": {
+          "question": "Which encoded rule makes this candidate fail?",
+          "method": "hybrid_graphrag_llm",
+          "generated_answer": "I cannot answer this question. The available evidence is insufficient.\n\n**Why:** You have asked which rule a candidate fails, but you have not provided:\n- A candidate floor plan or design to evaluate\n- Any claim about what the candidate violates\n\n**What the evidence contains:** The retrieved chunks [V1], [V2], and [V3] define three compliance rules:\n- Bedroom privacy separation [V1]\n- Minimum door widths [V2]\n- Minimum bedroom area [V3]\n\nTo answer your question, I would need both the candidate specification and evidence of a specific violation against one or more of these rules. Please provide the candidate details and the alleged non-compliance.",
+          "retrieval_context": {
+            "question": "Which encoded rule makes this candidate fail?",
+            "layout_id": "layout_invalid_bathroom_plumbing",
+            "answer_type": "insufficient_evidence",
+            "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+            "retrieval_confidence": {
+              "score": 0.2386,
+              "components": {
+                "vector_score": 0.7955,
+                "graph_evidence_score": 0.0,
+                "reasoning_path_score": 0.0,
+                "question_entity_match_score": 0.0
+              },
+              "decision": "insufficient_evidence"
+            },
+            "anchored_entities": {
+              "rooms": [],
+              "requirements": [],
+              "topics": []
+            },
+            "vector_context": [
+              {
+                "chunk_id": "CHUNK_06",
+                "score": 0.5568,
+                "section": "4.4.1",
+                "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+              },
+              {
+                "chunk_id": "CHUNK_07",
+                "score": 0.5537,
+                "section": "4.4.2",
+                "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+              },
+              {
+                "chunk_id": "CHUNK_01",
+                "score": 0.5453,
+                "section": "4.2.1",
+                "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+              }
+            ],
+            "graph_evidence": [],
+            "reasoning_paths": [],
+            "cypher_used": [],
+            "limitations": [
+              "The system abstained: retrieval confidence 0.2386 is below the abstention threshold.",
+              "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.5568
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_07",
+              "section": "4.4.2",
+              "score": 0.5537
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_01",
+              "section": "4.2.1",
+              "score": 0.5453
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "V1",
+              "V2",
+              "V3"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Retrieval abstained (confidence below threshold); the LLM was instructed not to answer.",
+            "Weak vector chunks are cited only as what was retrieved."
+          ],
+          "abstained": true
+        },
+        "failed": false
+      },
+      {
+        "question_id": "Q073",
+        "result": {
+          "question": "Can the system justify this candidate's invalid label?",
+          "method": "hybrid_graphrag_llm",
+          "generated_answer": "No, the system **cannot justify** the invalid label based on the evidence provided.\n\n**Analysis:**\n\nThe reasoning path [P1] claims that Room L5_R4 (Bedroom, 10.5 m\u00b2) violates Requirement REQ_PRIVACY, which is supported by Regulation Clause CL_PRIVACY [V2].\n\nHowever, [P1] provides **only a violation assertion without supporting evidence**. To justify the violation, the system would need to cite **graph facts showing the actual spatial relationships**\u2014specifically:\n\n- A direct connection from L5_R4 to the entrance (contradicting [V2] and [G1])\n- Evidence that L5_R4 serves as a passage room to another habitable space or bathroom\n\n**What is missing:**\n- No graph edges showing adjacency/connectivity between L5_R4 and entrance, or between L5_R4 and other rooms\n- No room-to-room passage relationships documented\n- No spatial layout data confirming the violation exists in the actual design\n\n**Conclusion:**\nThe label \"VIOLATES\" cannot be justified. The evidence shows only the *requirement* [V2, G1, G3] and a single *room* [G2], but **no design evidence demonstrating that the bedroom actually fails the separation requirement**. The path [P1] is an unsupported claim without grounding in layout facts.",
+          "retrieval_context": {
+            "question": "Can the system justify this candidate's invalid label?",
+            "layout_id": "layout_invalid_privacy",
+            "answer_type": "hybrid_graphrag_retrieval",
+            "answer": "The graph confirms that Bedroom (area 10.5 m2) violates BedroomPrivacySeparation (threshold None m2). Supported by SAMPLE-CODE 4.4.1. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.5.1 (CHUNK_08).",
+            "retrieval_confidence": {
+              "score": 0.8305,
+              "components": {
+                "vector_score": 0.7683,
+                "graph_evidence_score": 1.0,
+                "reasoning_path_score": 1.0,
+                "question_entity_match_score": 0.5
+              },
+              "decision": "answer"
+            },
+            "anchored_entities": {
+              "rooms": [],
+              "requirements": [],
+              "topics": [
+                "invalid"
+              ]
+            },
+            "vector_context": [
+              {
+                "chunk_id": "CHUNK_02",
+                "score": 0.5378,
+                "section": "4.2.2",
+                "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."
+              },
+              {
+                "chunk_id": "CHUNK_06",
+                "score": 0.513,
+                "section": "4.4.1",
+                "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+              },
+              {
+                "chunk_id": "CHUNK_08",
+                "score": 0.511,
+                "section": "4.5.1",
+                "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area."
+              }
+            ],
+            "graph_evidence": [
+              {
+                "node_label": "Requirement",
+                "id": "REQ_PRIVACY",
+                "properties": {
+                  "applies_to": "bedroom",
+                  "name": "BedroomPrivacySeparation",
+                  "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+                }
+              },
+              {
+                "node_label": "Room",
+                "id": "L5_R4",
+                "properties": {
+                  "area_m2": 10.5,
+                  "name": "Bedroom",
+                  "type": "bedroom"
+                }
+              },
+              {
+                "node_label": "RegulationClause",
+                "id": "CL_PRIVACY",
+                "properties": {
+                  "code": "SAMPLE-CODE 4.4.1",
+                  "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+                }
+              }
+            ],
+            "reasoning_paths": [
+              {
+                "path_type": "room_violation_requirement_clause",
+                "path": [
+                  "Room:L5_R4",
+                  "VIOLATES",
+                  "Requirement:REQ_PRIVACY",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL_PRIVACY"
+                ]
+              }
+            ],
+            "cypher_used": [
+              "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nRETURN q AS requirement, room, clause, [] AS violations"
+            ],
+            "limitations": [
+              "This phase performs retrieval and deterministic evidence fusion only.",
+              "No LLM answer generation is used yet.",
+              "The answer template is deterministic."
+            ]
+          },
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_02",
+              "section": "4.2.2",
+              "score": 0.5378
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.513
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_08",
+              "section": "4.5.1",
+              "score": 0.511
+            },
+            "G1": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ_PRIVACY"
+            },
+            "G2": {
+              "type": "graph_node",
+              "node_label": "Room",
+              "id": "L5_R4"
+            },
+            "G3": {
+              "type": "graph_node",
+              "node_label": "RegulationClause",
+              "id": "CL_PRIVACY"
+            },
+            "P1": {
+              "type": "reasoning_path",
+              "path": [
+                "Room:L5_R4",
+                "VIOLATES",
+                "Requirement:REQ_PRIVACY",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_PRIVACY"
+              ]
+            }
+          },
+          "provider": "anthropic",
+          "faithfulness_checks": {
+            "has_citations": true,
+            "cited_ids": [
+              "G1",
+              "G2",
+              "P1",
+              "V2"
+            ],
+            "unknown_ids": [],
+            "unsupported_claims_detected": false,
+            "notes": []
+          },
+          "limitations": [
+            "Answer quality depends on retrieval coverage (keyword anchoring).",
+            "Mock provider by default; real-LLM results pending (Phase 3)."
+          ],
+          "abstained": false
+        },
+        "failed": false
+      }
+    ]
+  }
+}

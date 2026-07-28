@@ -16,21 +16,68 @@ $env:ANTHROPIC_API_KEY="your_api_key_here"
 
 The model is never hardcoded in method logic — it comes from `LLM_MODEL`, falling back to a single documented default constant in `llm/providers.py`. Missing package or key produces a clear error, not a silent fallback.
 
-## Run a smoke test first
+## Split selection is required (Phase 4B-1)
 
-Always start with 5 questions to verify configuration and estimate cost:
+`--split {dev,test,stress,all}` is REQUIRED unless `--dry-run` is also passed. This is deliberate: before Phase 4B-1 it was too easy to burn real-provider budget on an unspecified mix of dev/test/stress questions, or worse, to accidentally run the "headline" evaluation on `dev` (the same split used for threshold tuning — evaluating on it would be leakage, not a result).
 
-```bash
-python evaluation/run_real_provider_evaluation.py --limit 5
+**Recommended workflow:**
+
+1. Tune thresholds offline on `dev` (`run_threshold_ablation.py --split dev`, no LLM cost).
+2. Dry-run against `test` to see the plan and cost before spending anything: `--dry-run --split test`.
+3. Smoke-test the real provider on a small `dev` slice to check the integration works: `--split dev --limit 5`.
+4. Run the paper-facing evaluation on the locked `test` split: `--split test`.
+5. Run `stress` separately and report it as a robustness probe, not folded into the headline number.
+
+## Cost control: dry run first
+
+`--dry-run` never calls the API. It prints the selected split, provider/model config (actual model AND whether it's a fallback default), question count, methods, estimated call count (`n_questions x n_llm_methods`, 4 LLM methods), whether `--resume` is enabled and how many calls it would save, the benchmark file hash, and the git worktree's dirty/clean state:
+
+```powershell
+$env:LLM_PROVIDER="anthropic"
+$env:LLM_MODEL="your_model_name_here"
+$env:ANTHROPIC_API_KEY="your_api_key_here"
+
+python evaluation/run_real_provider_evaluation.py --dry-run --split test
 ```
 
-Then the full benchmark:
+## Run a smoke test, then the paper-facing test split
+
+Always start with a small dev-split smoke test to verify configuration and estimate cost:
 
 ```bash
-python evaluation/run_real_provider_evaluation.py --limit 30
+python evaluation/run_real_provider_evaluation.py --split dev --limit 5
 ```
 
-The script refuses to run with `LLM_PROVIDER=mock` (use `run_full_evaluation.py` for offline sweeps). It runs only the four LLM conditions (llm_only, vector_rag_llm, cypher_llm, hybrid_graphrag_llm) and writes to `evaluation/results/real_provider/`.
+Then the locked test split. `--resume` reuses any already-saved method/question outputs from a prior run (matched by question id, AND only if provider/model/benchmark-hash/prompt-hash/corpus-hash/split/thresholds all still match — see "Resume-cache safety" below) — safer and cheaper for reruns after a partial failure:
+
+```bash
+python evaluation/run_real_provider_evaluation.py --split test --resume
+```
+
+Report `stress` separately, never folded into the test-split headline number:
+
+```bash
+python evaluation/run_real_provider_evaluation.py --split stress
+```
+
+The script refuses to run with `LLM_PROVIDER=mock` (use `run_full_evaluation.py` for offline sweeps) and exits with a clear message (not a traceback) if required environment variables for the configured provider are missing. It runs only the four LLM conditions (llm_only, vector_rag_llm, cypher_llm, hybrid_graphrag_llm) and writes to `evaluation/results/real_provider/`.
+
+## Provider-failure handling (Phase 4B-1)
+
+A failed API call (timeout, rate limit, malformed response) is recorded as `{"question_id": ..., "result": {"error": ...}, "failed": true}` in `real_provider_results.json` and is **excluded from the metric aggregates** for that method — it is never silently counted as a normal answered question. `run_metadata.json` records `run_status: "incomplete"` whenever any call failed, plus `n_completed_answers`, `n_failed_answers`, and `n_resumed_from_cache`. The summary markdown prints the run status in bold and will not let an incomplete run's numbers pass as if they were a clean, complete evaluation. Always check `run_status` before reporting a result table.
+
+## Generating paper-oriented tables and case studies
+
+After a real-provider run (or even over the mock full-evaluation outputs, for format development):
+
+```bash
+python evaluation/analyze_real_provider_results.py
+python evaluation/extract_case_studies.py
+```
+
+`analyze_real_provider_results.py` reads `real_provider_results.json` and writes `real_provider_summary.md`, `real_provider_table.csv`, `real_provider_by_question_type.csv`, `real_provider_by_layout.csv`, and `real_provider_claim_faithfulness.csv`. If no real-provider results exist yet, it prints setup instructions and exits cleanly rather than crashing.
+
+`extract_case_studies.py` prefers real-provider results but falls back to the mock `evaluation/results/raw/` outputs, and writes `evaluation/results/case_studies.md` and `case_studies.json` with representative cases (Hybrid vs. Vector RAG, Cypher-only vs. Vector RAG, over-answering on insufficient evidence, correct no-violation reporting, and a contrastive layout-scoped adjacency pair).
 
 ## Interpreting claim-level faithfulness
 
@@ -45,8 +92,24 @@ These are deterministic surface heuristics. They catch citation bookkeeping fail
 
 ## Reproducibility: why metadata is stored
 
-Every run writes `run_metadata.json`: timestamp, git commit, provider, model, benchmark file and size, all abstention thresholds, Python version, and platform. LLM results are not interpretable without knowing exactly which model and configuration produced them — reviewers will ask, and re-runs must be comparable. Keep the metadata file with any result table you report.
+Every run writes `run_metadata.json`, including (Phase 4B-1 additions in *italics*): timestamp, git commit, *git worktree dirty/clean state*, provider, *actual model used (with `llm_model_default_used` making explicit whether it's a configured value or the concrete fallback default — an unset `LLM_MODEL` is never recorded as `null`)*, benchmark file path and content hash, *prompt-template hash*, *regulation corpus hash*, *source hashes for the retrieval/generation modules*, number of questions evaluated vs. total in the benchmark, whether the run is partial or full, layout count, *selected split*, *question ids evaluated*, all abstention thresholds, *embedding model name and vector index name*, *dependency versions*, Python version, and platform. LLM results are not interpretable without knowing exactly which model, prompt, code, and data version produced them — reviewers will ask, and re-runs must be comparable. Keep the metadata file with any result table you report.
 
 ## Why API keys must never be committed
 
 Keys grant billable and potentially abusable access. `.env` is gitignored; only `.env.example` (with empty placeholders) is tracked. If a key is ever committed, revoke it immediately — removing the commit does not un-leak it.
+
+## Resume-cache safety (Phase 4B-0, hardened Phase 4B-1)
+
+`--resume` reuses cached outputs only when ALL of the following match the current run exactly: provider, actual model (not just the configured value — the resolved fallback), benchmark file hash, prompt-template hash, regulation corpus hash, and selected split, plus the abstention/vector thresholds (`_compatible_run` in `run_real_provider_evaluation.py`). On any mismatch it prints the specific field that differs and regenerates everything from scratch rather than silently mixing results from two different models, prompts, or benchmark versions. Per-entry, a cached answer is also dropped if its stored question text no longer matches the current benchmark entry for that id, or if the cached entry itself recorded a failure (`failed: true` — a failed call is never treated as a reusable result).
+
+## Scientific status — what real-provider results can and cannot support (Phase 4B-1)
+
+Before citing any number from this pipeline in a paper:
+
+- **Mock-provider results cannot support LLM or hallucination claims.** They verify plumbing (retrieval → citation → metrics), not answer quality. Only real-provider runs count, and only against the `test` split — a `dev` or `all`-split real-provider run is a smoke test, not a headline result.
+- **Citation validity and claim-faithfulness scores are heuristic claim-risk checks, not semantic faithfulness.** `citation_validity` confirms a cited id exists in the evidence map, not that the cited item supports the claim. `evaluation/claim_faithfulness.py`'s `high_risk_claim_rate` etc. are deterministic surface heuristics (see `docs/evaluation_framework.md` and `tests/test_claim_faithfulness.py` for pinned failure cases they do NOT catch). Do not describe these as "semantic faithfulness" or a calibrated hallucination rate anywhere in a paper draft.
+- **The current hybrid-fusion ablation does not support an RQ2 "hybrid beats vector-only" claim** — see `docs/hybrid_graphrag_baseline.md`: graph expansion is the actual driver of evidence quality; vector/MENTIONS anchoring currently needs improvement before fusion adds value over graph-only. Any RQ2 paper claim must either fix this or state the finding honestly as-is.
+- **Layouts are synthetic.** All 6 layouts (and all 80 benchmark questions) are hand-authored, not IFC-derived from a real building. Generalization is untested.
+- **A real-provider paper claim additionally requires**: (1) a real-provider run over the locked `test` split reported separately from `stress` and with `run_status: "complete"` (no failed calls silently dropped), (2) a human-validated sample of claim-level faithfulness judgments (or an LLM-as-judge step itself validated against human labels), (3) a stronger non-trivial baseline than `llm_only` if the paper claims more than "grounding beats no grounding", (4) resolution of the hybrid-ablation finding above, and (5) at least one real/IFC-derived layout before claiming generalization beyond this synthetic dataset.
+
+**Bottom line on what's safe right now:** (A) a small real-provider **smoke test** on `--split dev --limit 5` is safe and recommended to verify the integration. (B) a **test-split real-provider run** (`--split test`) is now safe to execute (split leakage fixed, Q068 fixed, resume/failure handling hardened) and its numbers can be reported as a preliminary, honestly-scoped result. (C) **paper claims about hallucination reduction or semantic faithfulness are NOT yet supported** by anything in this repository — those require human validation and, per the ablation finding above, an improved vector-anchoring component before an RQ2 superiority claim can be made at all.

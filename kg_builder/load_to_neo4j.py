@@ -48,6 +48,7 @@ def create_constraints(session) -> None:
 def clear_layouts(session) -> None:
     session.run(
         "MATCH (n) WHERE n:Building OR n:Floor OR n:Room OR n:LayoutCandidate "
+        "OR n:Violation "
         "DETACH DELETE n"
     )
 

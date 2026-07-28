@@ -5,6 +5,7 @@ Use only the evidence provided.
 Do not use outside knowledge.
 If the evidence is insufficient, say so.
 Every factual claim must include a citation id such as [V1], [G2], or [P1].
+Use only the citation IDs explicitly listed in the evidence block below. Never invent, renumber, or extrapolate a citation ID (e.g. do not cite [V5] if only [V1]-[V3] were provided).
 Do not invent rooms, requirements, thresholds, regulations, or relationships.
 Prefer concise technical explanations."""
 

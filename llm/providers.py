@@ -138,6 +138,32 @@ class AnthropicLLMProvider(LLMProvider):
 # TODO: GeminiLLMProvider / Vertex AI (Phase 3C+)
 
 
+_DEFAULT_MODELS = {
+    "anthropic": DEFAULT_ANTHROPIC_MODEL,
+    "mock": "mock",
+}
+
+
+def get_provider_config() -> dict:
+    """Resolve the provider/model that will actually be used, WITHOUT
+    constructing a client (no API key required to call this — used for
+    metadata and --dry-run reporting, Phase 4B-1).
+
+    Fixes a metadata bug where an unset LLM_MODEL was recorded as `null`
+    instead of the concrete fallback model that generation actually uses.
+    """
+    provider = os.getenv("LLM_PROVIDER", "mock").lower()
+    configured_model = os.getenv("LLM_MODEL") or None
+    default_model = _DEFAULT_MODELS.get(provider)
+    actual_model = configured_model or default_model
+    return {
+        "provider": provider,
+        "actual_model": actual_model,
+        "configured_model": configured_model,
+        "default_model_used": configured_model is None,
+    }
+
+
 def get_llm_provider() -> LLMProvider:
     """Provider factory driven by the LLM_PROVIDER env var (default: mock)."""
     provider = os.getenv("LLM_PROVIDER", "mock").lower()

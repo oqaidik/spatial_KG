@@ -1,0 +1,127 @@
+{
+  "source": "real_provider",
+  "cases": [
+    {
+      "case_id": "D",
+      "description": "Valid layout: FALSE ABSTENTION \u2014 the system declined to answer an answerable 'no violation' question instead of affirming compliance.",
+      "question_id": "Q070",
+      "layout_id": "layout_valid_compact",
+      "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+      "expected_answer": "Yes, the bedroom is 10.0 m2, above the 9.0 m2 minimum.",
+      "method_outputs": {
+        "llm_only": {
+          "answer": "I cannot verify whether the private sleeping area satisfies the encoded spatial rules.\n\nTo answer this question properly, I would need to:\n\n1. **Review the specific floor plan/BIM model** to see the actual dimensions, layout, and configuration of the private sleeping area\n2. **Know the encoded spatial rules** that apply (building codes, standards, or project-specific requirements regarding minimum area, ceiling height, natural light, ventilation, egress requirements, etc.)\n3. **Compare the actual design against those rules**\n\nSince I have no evidence about the building's actual design or the specific spatial rules in question, I cannot make this determination. \n\n**Please provide:**\n- The floor plan or BIM data showing the private sleeping area\n- The relevant spatial rules/codes that apply\n- Any specific compliance criteria you're checking against\n\nThen I can help assess compliance.",
+          "citations": {},
+          "evidence": []
+        },
+        "vector_rag_llm": {
+          "answer": "I cannot verify compliance of the specific design because:\n\n1. **No layout data provided** \u2014 I have only regulation text chunks [V1], [V2], [V3], not the actual floor plan or spatial graph of the \"private sleeping area\" in question.\n\n2. **Required information is missing:**\n   - Floor area of the sleeping area (needed to check [V1]: minimum 9 m\u00b2)\n   - Door/access configuration (needed to check [V2]: whether it serves as a passage room)\n   - Window/glazing dimensions and orientation (needed to check [V3]: minimum 10% glazed area ratio)\n\n**To assess compliance, I would need:**\n- Floor plan showing room dimensions and layout\n- Door locations and connections to other rooms\n- Window specifications (size, external facing, glazed area)\n\nPlease provide the spatial evidence (floor plan, room measurements, or graph facts about the design).",
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_01",
+              "section": "4.2.1",
+              "score": 0.7240009307861328
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.7016284465789795
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.6772527694702148
+            }
+          },
+          "evidence": []
+        },
+        "cypher_llm": {
+          "answer": "I cannot answer this question because **no evidence has been provided**.\n\nTo assess whether a private sleeping area satisfies encoded spatial rules, I would need:\n\n1. **Graph facts** describing the layout, dimensions, and spatial relationships of the private sleeping area\n2. **Encoded spatial rules** specifying what requirements must be met (e.g., minimum area, door placement, window requirements, accessibility constraints, etc.)\n\nPlease provide the relevant evidence (floor plan data, spatial rules, or BIM graph facts) and I will conduct a compliance assessment based strictly on that material.",
+          "citations": {},
+          "evidence": []
+        },
+        "hybrid_graphrag_llm": {
+          "answer": "I cannot fully answer this question based on the evidence provided.\n\n**What I can assess:**\n\nThe encoded spatial rules are defined in the graph evidence:\n\n1. **Minimum bedroom area** [G1]: Bedrooms must be \u22659.0 m\u00b2 [V1]\n2. **Bathroom accessibility** [G3]: Bathrooms must be reachable without passing through bedrooms [V2]\n3. **Bedroom privacy separation** [G4]: Bedrooms must not serve as passage rooms and must be separated from entrance by circulation space [V5]\n4. **Daylight requirement** [V3]: Every habitable room (including bedrooms) needs \u226510% glazed area relative to floor area\n\n**What is missing:**\n\n- **No floor plan data**: I have no graph facts describing the actual layout, dimensions, room connectivity, window sizes, or entrance configuration of the \"private sleeping area\"\n- **No spatial relationships**: No evidence of actual door positions, circulation paths, or adjacencies\n- **No measurements**: No actual floor areas, glazed areas, or distances provided\n\n**To complete compliance verification, provide:**\n- Room dimensions and calculated areas [m\u00b2]\n- Door/passage connectivity diagram\n- Window dimensions and calculated glazed percentages\n- Position relative to entrance and circulation spaces",
+          "citations": {
+            "V1": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_01",
+              "section": "4.2.1",
+              "score": 0.724
+            },
+            "V2": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_06",
+              "section": "4.4.1",
+              "score": 0.7016
+            },
+            "V3": {
+              "type": "vector_chunk",
+              "chunk_id": "CHUNK_04",
+              "section": "4.3.1",
+              "score": 0.6773
+            },
+            "G1": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ1"
+            },
+            "G2": {
+              "type": "graph_node",
+              "node_label": "RegulationClause",
+              "id": "CL1"
+            },
+            "G3": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ3"
+            },
+            "G4": {
+              "type": "graph_node",
+              "node_label": "Requirement",
+              "id": "REQ_PRIVACY"
+            },
+            "G5": {
+              "type": "graph_node",
+              "node_label": "RegulationClause",
+              "id": "CL_PRIVACY"
+            }
+          },
+          "evidence": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.724,
+              "section": "4.2.1",
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7016,
+              "section": "4.4.1",
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.6773,
+              "section": "4.3.1",
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+            }
+          ]
+        }
+      },
+      "outcome": "false_abstention",
+      "per_method_status": {
+        "llm_only": "false_abstention",
+        "vector_rag_llm": "false_abstention",
+        "cypher_llm": "false_abstention",
+        "hybrid_graphrag_llm": "false_abstention"
+      },
+      "headline_label": "system-wide false_abstention",
+      "headline_method": "llm_only",
+      "analysis": "No method achieved a genuine success on this question: {'llm_only': 'false_abstention', 'vector_rag_llm': 'false_abstention', 'cypher_llm': 'false_abstention', 'hybrid_graphrag_llm': 'false_abstention'}. This is a real gap, not a demonstrated capability \u2014 see `evaluation/results/real_provider/real_provider_diagnostics.md` for the systemic pattern (Phase 4B-2)."
+    }
+  ]
+}

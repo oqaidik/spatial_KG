@@ -99,6 +99,16 @@ LAYOUTS = {
         "violation_type": "minimum_bedroom_area",
         "description": "Bedroom (7.5 m2) below the 9.0 m2 minimum (legacy sample layout).",
         "legacy": True,
+        "violations": [
+            {
+                "room_id": "R4", "requirement_id": "REQ1",
+                "violation_id": "VIOL_R4", "type": "minimum_bedroom_area",
+                "explanation": "Bedroom floor area (7.5 m2) is below the "
+                "9.0 m2 minimum required for a habitable sleeping room.",
+                "observed_value": "7.5 m2", "expected_value": ">= 9.0 m2",
+                "causal_fact_room_id": "R4",  # property-based: the room's own area_m2
+            },
+        ],
     },
     "layout_invalid_kitchen_adjacency": {
         "label": "invalid",
@@ -121,7 +131,20 @@ LAYOUTS = {
             ("L3_R1", "L3_R3"), ("L3_R1", "L3_R2"), ("L3_R2", "L3_R4"),
             ("L3_R2", "L3_R5"),
         ],
-        "violations": [("L3_R3", "REQ2")],
+        "violations": [
+            {
+                "room_id": "L3_R3", "requirement_id": "REQ2",
+                "violation_id": "VIOL_L3_R3", "type": "kitchen_adjacency",
+                "explanation": "Kitchen L3_R3 has no ADJACENT_TO or "
+                "CONNECTED_TO edge to Living Room L3_R2 — the kitchen is "
+                "isolated next to the entrance instead.",
+                "observed_value": "not adjacent to living room",
+                "expected_value": "adjacent to living/dining area",
+                # Absence of an edge can't be cited as a fact node; point at
+                # the room the kitchen SHOULD be (but isn't) adjacent to.
+                "causal_fact_room_id": "L3_R2",
+            },
+        ],
     },
     "layout_invalid_bathroom_plumbing": {
         "label": "invalid",
@@ -144,7 +167,19 @@ LAYOUTS = {
             ("L4_R1", "L4_R2"), ("L4_R1", "L4_R3"), ("L4_R2", "L4_R4"),
             ("L4_R4", "L4_R5"),
         ],
-        "violations": [("L4_R5", "REQ_WETROOM")],
+        "violations": [
+            {
+                "room_id": "L4_R5", "requirement_id": "REQ_WETROOM",
+                "violation_id": "VIOL_L4_R5", "type": "wet_room_grouping",
+                "explanation": "Bathroom L4_R5 has no ADJACENT_TO or "
+                "CONNECTED_TO edge to Kitchen L4_R3 — the wet rooms are on "
+                "opposite sides of the plan instead of grouped near a "
+                "shared plumbing zone.",
+                "observed_value": "not adjacent/connected to kitchen",
+                "expected_value": "grouped horizontally with other wet rooms",
+                "causal_fact_room_id": "L4_R3",
+            },
+        ],
     },
     "layout_invalid_privacy": {
         "label": "invalid",
@@ -167,7 +202,21 @@ LAYOUTS = {
             ("L5_R1", "L5_R4"), ("L5_R1", "L5_R2"), ("L5_R2", "L5_R3"),
             ("L5_R2", "L5_R5"),
         ],
-        "violations": [("L5_R4", "REQ_PRIVACY")],
+        "violations": [
+            {
+                "room_id": "L5_R4", "requirement_id": "REQ_PRIVACY",
+                "violation_id": "VIOL_L5_R4", "type": "bedroom_privacy",
+                "explanation": "Bedroom L5_R4 is directly ADJACENT_TO and "
+                "CONNECTED_TO Entrance L5_R1, with no intervening "
+                "circulation space, so it is exposed to the entrance in "
+                "violation of the privacy-separation requirement.",
+                "observed_value": "adjacent/connected to entrance",
+                "expected_value": "separated from entrance by circulation space",
+                # This one IS a real, retrievable graph fact (the ADJACENT_TO
+                # edge to the entrance already in `adjacent` above).
+                "causal_fact_room_id": "L5_R1",
+            },
+        ],
     },
     "layout_accessibility_issue": {
         "label": "invalid",
@@ -190,7 +239,16 @@ LAYOUTS = {
             ("L6_R1", "L6_R2"), ("L6_R2", "L6_R3"), ("L6_R2", "L6_R4"),
             ("L6_R2", "L6_R5"),
         ],
-        "violations": [("L6_R4", "REQ_DOOR_WIDTH")],
+        "violations": [
+            {
+                "room_id": "L6_R4", "requirement_id": "REQ_DOOR_WIDTH",
+                "violation_id": "VIOL_L6_R4", "type": "door_width",
+                "explanation": "Bedroom L6_R4 door clear opening width "
+                "(0.7 m) is below the 0.8 m accessibility minimum.",
+                "observed_value": "0.7 m", "expected_value": ">= 0.8 m",
+                "causal_fact_room_id": "L6_R4",  # property-based: door_width_m
+            },
+        ],
     },
 }
 
@@ -221,6 +279,41 @@ def get_shared_graph() -> dict:
     return {"nodes": nodes, "relationships": relationships}
 
 
+def _violation_graph(violations: list[dict]) -> tuple[list, list]:
+    """Violation nodes + causal-evidence edges (Phase 4B-2), ADDITIVE to the
+    existing direct Room-[:VIOLATES]->Requirement edge (kept unchanged so
+    all existing benchmark gold reasoning paths stay valid).
+
+    Emits, per violation:
+        Room  -[:HAS_VIOLATION]-> Violation
+        Violation -[:VIOLATES]-> Requirement
+        Violation -[:SUPPORTED_BY_FACT]-> Room   (the room carrying the
+            causal spatial/property fact — itself for property-based
+            violations like area/door-width, or the "should have been
+            adjacent to" room for missing-adjacency violations)
+    """
+    nodes, rels = [], []
+    for v in violations:
+        nodes.append((
+            "Violation",
+            {
+                "id": v["violation_id"],
+                "type": v["type"],
+                "explanation": v["explanation"],
+                "observed_value": v.get("observed_value"),
+                "expected_value": v.get("expected_value"),
+            },
+        ))
+        rels.append(("HAS_VIOLATION", "Room", v["room_id"], "Violation", v["violation_id"]))
+        rels.append(("VIOLATES", "Violation", v["violation_id"], "Requirement", v["requirement_id"]))
+        if v.get("causal_fact_room_id"):
+            rels.append((
+                "SUPPORTED_BY_FACT", "Violation", v["violation_id"],
+                "Room", v["causal_fact_room_id"],
+            ))
+    return nodes, rels
+
+
 def get_layout_graph(layout_id: str) -> dict:
     """One layout as {nodes, relationships} in the loader's format,
     including its LayoutCandidate node and CONTAINS edges."""
@@ -236,13 +329,16 @@ def get_layout_graph(layout_id: str) -> dict:
     )
 
     if spec.get("legacy"):
-        # Legacy sample layout: reuse sample_data verbatim, add the candidate.
+        # Legacy sample layout: reuse sample_data verbatim, add the candidate
+        # plus (Phase 4B-2) additive Violation causal-evidence nodes/edges.
         room_ids = [p["id"] for label, p in _LEGACY_NODES if label == "Room"]
+        violation_nodes, violation_rels = _violation_graph(spec.get("violations", []))
         return {
-            "nodes": [candidate] + list(_LEGACY_NODES),
+            "nodes": [candidate] + list(_LEGACY_NODES) + violation_nodes,
             "relationships": list(_LEGACY_RELS)
             + [("CONTAINS", "LayoutCandidate", layout_id, "Room", rid)
-               for rid in room_ids],
+               for rid in room_ids]
+            + violation_rels,
         }
 
     nodes = [candidate,
@@ -261,7 +357,12 @@ def get_layout_graph(layout_id: str) -> dict:
         rels.append(("ADJACENT_TO", "Room", a, "Room", b))
     for a, b in spec["connected"]:
         rels.append(("CONNECTED_TO", "Room", a, "Room", b))
-    for room_id, req_id in spec["violations"]:
-        rels.append(("VIOLATES", "Room", room_id, "Requirement", req_id))
+    for v in spec["violations"]:
+        # Kept unchanged: existing benchmark gold reasoning paths depend on
+        # this direct edge. Violation nodes (below) are additive detail.
+        rels.append(("VIOLATES", "Room", v["room_id"], "Requirement", v["requirement_id"]))
+    violation_nodes, violation_rels = _violation_graph(spec["violations"])
+    nodes += violation_nodes
+    rels += violation_rels
 
     return {"nodes": nodes, "relationships": rels}
