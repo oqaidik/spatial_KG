@@ -64,6 +64,50 @@ See [docs/research_problem.md](docs/research_problem.md) and [docs/graph_schema.
 - [x] **Phase 4B-1**: Held-out split repair (test split was contaminated by dev templates; rebuilt with genuine paraphrases), fixed a mislabeled benchmark question, explicit `--split` selection on every evaluation runner, provider-failure isolation (a failed API call now marks the run incomplete instead of being aggregated as a normal result), and a claim-language pass removing overclaiming wording ("paper-ready" → "paper-oriented", "low-hallucination" → "auditable evidence", "semantic faithfulness" → "heuristic claim-risk checks"). See [docs/evaluation_framework.md](docs/evaluation_framework.md) and [docs/real_provider_experiments.md](docs/real_provider_experiments.md).
 - [ ] IFC parsing, GraphRAG retrieval, LLM answering, evaluation, GNN, GCP — see [docs/roadmap.md](docs/roadmap.md)
 
+## Current Status (research prototype, not paper-final)
+
+This is a **research prototype** for spatial knowledge graphs and GraphRAG-based floor-plan compliance reasoning — it is not a finished tool and not a paper-final result. The repository currently supports: Neo4j graph construction over synthetic layout candidates, regulation-clause chunking, Cypher-only retrieval, vector RAG, hybrid GraphRAG (vector + Cypher fusion), LLM answer generation with citations, and a evaluation/ablation framework. Everything here should be read as work-in-progress evidence, not a validated benchmark result.
+
+### What works
+
+- Neo4j spatial/compliance knowledge graph construction (`kg_builder/`), including multi-layout support.
+- Multi-layout synthetic benchmark: 6 controlled layouts, 5 violation types + a valid control, 80 questions across `dev`/`test`/`stress` splits.
+- Four retrieval/answer conditions compared side by side: Cypher-only, vector-only, hybrid GraphRAG, and LLM-only baselines (each with and without LLM generation).
+- Split-aware evaluation (`evaluation/run_full_evaluation.py --split ...`) with macro/micro metrics, grouped breakdowns, and abstention-quality metrics.
+- A real-provider (Anthropic) smoke test with structured run metadata and resume-cache safety checks.
+- Diagnostic reports for false abstention, citation validity, and evidence coverage (`evaluation/diagnose_real_provider_run.py`, `evaluation/extract_case_studies.py`).
+- A pytest test suite covering retrieval metrics, benchmark validation, abstention policy, and claim-faithfulness edge cases — currently passing.
+
+### Known limitations
+
+- The current real-provider run is a **failure-analysis smoke test**, not a performance result — it exists to surface failure modes on 5 questions, not to establish accuracy or hallucination rates.
+- **High false-abstention rate**: on the initial 5-question real-provider `test`-split run, `llm_only`, `cypher_llm`, and `hybrid_graphrag_llm` each declined to answer 4/5 answerable questions (80% false abstention); `vector_rag_llm` declined 2/5 (40%).
+- **Entity linking is still weak**: functional/paraphrased phrases (e.g. "private sleeping area", "cooking space", "main day zone") are not reliably mapped to canonical room types (Bedroom, Kitchen, Living/Dining), which drives some of the retrieval and abstention failures above.
+- **Citation validity is not semantic faithfulness**: citation-validity metrics only check that cited ids exist in the evidence map, not that the cited evidence actually supports the claim next to it.
+- Some violations still need deeper **causal spatial evidence**, not just a bare `Room -[:VIOLATES]-> Requirement` edge — the model has been observed refusing to treat an unsupported `VIOLATES` assertion as justified (see Q073 in the diagnostics report).
+- The synthetic, controlled-violation benchmark should **not be overgeneralized** to real BIM/IFC data — no real floor-plan data has been used yet.
+
+### Real-provider smoke test findings
+
+Latest run: provider **Anthropic**, model **claude-haiku-4-5-20251001**, split **test**, limit **5** questions, run status **complete** — 20 completed calls (5 questions × 4 methods), 0 failed calls.
+
+Main finding: the end-to-end API pipeline works correctly (no failed calls, valid run metadata), but the results themselves show high false abstention and missing layout-entity grounding rather than good compliance answering. This is a pipeline-health check, not evidence that the methods work well.
+
+Full detail:
+
+- [evaluation/results/real_provider/real_provider_summary.md](evaluation/results/real_provider/real_provider_summary.md)
+- [evaluation/results/real_provider/real_provider_diagnostics.md](evaluation/results/real_provider/real_provider_diagnostics.md)
+- [evaluation/results/case_studies.md](evaluation/results/case_studies.md)
+
+### Next research steps
+
+- Improve entity linking for functional/paraphrased room references, developed and validated on `dev`/`stress` examples only — never on the locked `test` split.
+- Extend causal spatial evidence (`SUPPORTED_BY_FACT` edges) behind controlled violations beyond the current 5 violation types.
+- Re-run real-provider evaluation on the `test` split only after retrieval/evidence grounding has measurably improved, not before.
+- Add human or semantic evaluation for claim support (`manual_review_template.csv` or an LLM-as-judge step), since current claim-faithfulness checks are surface heuristics only.
+- Prepare larger and more realistic floor-plan/BIM datasets beyond the current synthetic layouts.
+- Later: explore GNN-based retrieval/reranking over the spatial KG.
+
 ## Run Locally
 
 ```bash
