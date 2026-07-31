@@ -2,8 +2,8 @@
   "n_questions": 8,
   "split": "stress",
   "run_metadata": {
-    "timestamp_utc": "2026-07-28T17:17:14.806804+00:00",
-    "git_commit": "360747b3a7a333df88e3627a0c2b9bd182965de9",
+    "timestamp_utc": "2026-07-31T12:13:12.521978+00:00",
+    "git_commit": "37351ce06c1c15073f34fd50600aa3f34bc419af",
     "git_worktree_dirty": true,
     "llm_provider": "mock",
     "llm_model": "mock",
@@ -13,13 +13,13 @@
     "benchmark_file": "evaluation\\benchmark_questions.json",
     "benchmark_file_hash": "bb24ef8af00d3226",
     "regulation_corpus_hash": "4e4bb417493d2e16",
-    "prompt_hash": "68b9bca2910014df",
+    "prompt_hash": "a5dc98f409d936e6",
     "source_hashes": {
-      "retrieval/hybrid_graphrag.py": "d9841e4ccf020ed2",
-      "retrieval/cypher_retrieval.py": "c835618979d534a9",
+      "retrieval/hybrid_graphrag.py": "b4282da7b77ba644",
+      "retrieval/cypher_retrieval.py": "ccff0d3875bd474a",
       "retrieval/vector_rag.py": "354644dca8b2a872",
       "llm/answer_generation.py": "204b4fb4a5c54041",
-      "llm/prompt_templates.py": "68b9bca2910014df",
+      "llm/prompt_templates.py": "a5dc98f409d936e6",
       "llm/providers.py": "f83f2d2a30abcdb4"
     },
     "n_benchmark_questions": 8,
@@ -31,7 +31,7 @@
     "dependency_versions": {
       "neo4j": "6.2.0",
       "sentence_transformers": "5.6.0",
-      "anthropic": null
+      "anthropic": "0.120.2"
     },
     "config": {
       "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
@@ -364,7 +364,7 @@
             "cited_ids": []
           },
           "claims": {
-            "total_claims": 1,
+            "total_claims": 3,
             "cited_claim_rate": 0.0,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
@@ -1413,10 +1413,32 @@
                 ],
                 [
                   "Room:L3_R3",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2"
+                ],
+                [
+                  "Room:L3_R3",
                   "VIOLATES",
                   "Requirement:REQ2",
                   "SUPPORTED_BY",
                   "RegulationClause:CL_KITCHEN"
+                ],
+                [
+                  "Violation:VIOL_L3_R3",
+                  "SUPPORTED_BY_FACT",
+                  "Room:L3_R2"
                 ]
               ]
             }
@@ -1557,7 +1579,7 @@
             "vector_chunk_recall": null,
             "graph_entity_precision": 1.0,
             "graph_entity_recall": 1.0,
-            "reasoning_path_precision": 1.0,
+            "reasoning_path_precision": 0.3333333333333333,
             "reasoning_path_recall": 1.0,
             "retrieved_evidence": {
               "rooms": [
@@ -1577,10 +1599,22 @@
               "reasoning_paths": [
                 [
                   "Room:R4",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_R4",
+                  "VIOLATES",
+                  "Requirement:REQ1"
+                ],
+                [
+                  "Room:R4",
                   "VIOLATES",
                   "Requirement:REQ1",
                   "SUPPORTED_BY",
                   "RegulationClause:CL1"
+                ],
+                [
+                  "Violation:VIOL_R4",
+                  "SUPPORTED_BY_FACT",
+                  "Room:R4"
                 ]
               ]
             }
@@ -1864,10 +1898,22 @@
                 ],
                 [
                   "Room:R4",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_R4",
+                  "VIOLATES",
+                  "Requirement:REQ1"
+                ],
+                [
+                  "Room:R4",
                   "VIOLATES",
                   "Requirement:REQ1",
                   "SUPPORTED_BY",
                   "RegulationClause:CL1"
+                ],
+                [
+                  "Violation:VIOL_R4",
+                  "SUPPORTED_BY_FACT",
+                  "Room:R4"
                 ]
               ]
             }
@@ -2004,7 +2050,7 @@
         "vector_chunk_recall": 0.75,
         "graph_entity_precision": 0.2122,
         "graph_entity_recall": 0.5,
-        "reasoning_path_precision": 0.1607,
+        "reasoning_path_precision": 0.0655,
         "reasoning_path_recall": 0.4
       },
       "abstention": {
@@ -3250,7 +3296,9 @@
             "cited_ids": [
               "G1",
               "G2",
-              "G3"
+              "G3",
+              "G4",
+              "G5"
             ]
           },
           "claims": {
@@ -3740,10 +3788,32 @@
                 ],
                 [
                   "Room:L3_R3",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2"
+                ],
+                [
+                  "Room:L3_R3",
                   "VIOLATES",
                   "Requirement:REQ2",
                   "SUPPORTED_BY",
                   "RegulationClause:CL_KITCHEN"
+                ],
+                [
+                  "Violation:VIOL_L3_R3",
+                  "SUPPORTED_BY_FACT",
+                  "Room:L3_R2"
                 ]
               ]
             }
@@ -3764,13 +3834,18 @@
               "G5",
               "G6",
               "G7",
+              "G8",
               "P1",
+              "P10",
+              "P11",
               "P2",
               "P3",
               "P4",
               "P5",
               "P6",
               "P7",
+              "P8",
+              "P9",
               "V1",
               "V2",
               "V3"
@@ -3906,7 +3981,7 @@
             "vector_chunk_recall": null,
             "graph_entity_precision": 1.0,
             "graph_entity_recall": 1.0,
-            "reasoning_path_precision": 1.0,
+            "reasoning_path_precision": 0.3333333333333333,
             "reasoning_path_recall": 1.0,
             "retrieved_evidence": {
               "rooms": [
@@ -3926,10 +4001,22 @@
               "reasoning_paths": [
                 [
                   "Room:R4",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_R4",
+                  "VIOLATES",
+                  "Requirement:REQ1"
+                ],
+                [
+                  "Room:R4",
                   "VIOLATES",
                   "Requirement:REQ1",
                   "SUPPORTED_BY",
                   "RegulationClause:CL1"
+                ],
+                [
+                  "Violation:VIOL_R4",
+                  "SUPPORTED_BY_FACT",
+                  "Room:R4"
                 ]
               ]
             }
@@ -3946,7 +4033,10 @@
               "G1",
               "G2",
               "G3",
+              "G4",
               "P1",
+              "P2",
+              "P3",
               "V1",
               "V2",
               "V3"
@@ -4245,10 +4335,22 @@
                 ],
                 [
                   "Room:R4",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_R4",
+                  "VIOLATES",
+                  "Requirement:REQ1"
+                ],
+                [
+                  "Room:R4",
                   "VIOLATES",
                   "Requirement:REQ1",
                   "SUPPORTED_BY",
                   "RegulationClause:CL1"
+                ],
+                [
+                  "Violation:VIOL_R4",
+                  "SUPPORTED_BY_FACT",
+                  "Room:R4"
                 ]
               ]
             }
@@ -4269,10 +4371,13 @@
               "G5",
               "G6",
               "G7",
+              "G8",
               "P1",
               "P10",
               "P11",
               "P12",
+              "P13",
+              "P14",
               "P2",
               "P3",
               "P4",
@@ -4412,7 +4517,7 @@
         "vector_chunk_recall": 0.75,
         "graph_entity_precision": 0.2122,
         "graph_entity_recall": 0.5,
-        "reasoning_path_precision": 0.1607,
+        "reasoning_path_precision": 0.0655,
         "reasoning_path_recall": 0.4
       },
       "abstention": {

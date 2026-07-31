@@ -91,6 +91,16 @@
       "rate": 0.8
     }
   },
+  "entity_linking_summary": {
+    "applicable_rows": 0,
+    "success_count": 0,
+    "success_rate": null
+  },
+  "causal_evidence_summary": {
+    "violation_node_present_count": 0,
+    "causal_evidence_present_count": 0,
+    "missing_layout_entity_count": 13
+  },
   "rows": [
     {
       "question_id": "Q069",
@@ -108,7 +118,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": null
     },
     {
       "question_id": "Q070",
@@ -126,7 +140,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": null
     },
     {
       "question_id": "Q071",
@@ -144,7 +162,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": null
     },
     {
       "question_id": "Q072",
@@ -162,7 +184,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "needs_manual_review"
+      "category": "needs_manual_review",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": null
     },
     {
       "question_id": "Q073",
@@ -180,7 +206,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": null
     },
     {
       "question_id": "Q069",
@@ -198,7 +228,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.8,
-      "category": "missing_layout_entity"
+      "category": "missing_layout_entity",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q070",
@@ -216,7 +250,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.25,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q071",
@@ -234,7 +272,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.3333,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q072",
@@ -252,7 +294,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.8333,
-      "category": "missing_layout_entity"
+      "category": "missing_layout_entity",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q073",
@@ -270,7 +316,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.75,
-      "category": "missing_layout_entity"
+      "category": "missing_layout_entity",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q069",
@@ -288,7 +338,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q070",
@@ -306,7 +360,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q071",
@@ -324,7 +382,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q072",
@@ -342,7 +404,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.0,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q073",
@@ -360,7 +426,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.6667,
-      "category": "missing_reasoning_path"
+      "category": "missing_reasoning_path",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": false
     },
     {
       "question_id": "Q069",
@@ -378,7 +448,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.5,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q070",
@@ -398,7 +472,11 @@
         "V5"
       ],
       "high_risk_claim_rate": 0.5,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q071",
@@ -416,7 +494,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.5,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q072",
@@ -434,7 +516,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.5,
-      "category": "false_abstention"
+      "category": "false_abstention",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": true
     },
     {
       "question_id": "Q073",
@@ -452,7 +538,11 @@
       "unknown_citation_rate": 0.0,
       "unknown_citation_ids": [],
       "high_risk_claim_rate": 0.1667,
-      "category": "missing_causal_spatial_evidence"
+      "category": "missing_causal_spatial_evidence",
+      "entity_linking_success": null,
+      "violation_node_present": false,
+      "causal_evidence_present": false,
+      "missing_layout_entity": false
     }
   ],
   "unknown_citation_details": [

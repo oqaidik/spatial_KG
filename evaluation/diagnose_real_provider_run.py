@@ -147,6 +147,39 @@ def _categorize(method: str, unanswerable: bool, abstained: bool,
     return "needs_manual_review"
 
 
+def _entity_linking_success(result: dict) -> bool | None:
+    """Whether entity linking (Phase 4C) detected at least one canonical
+    room type for this hybrid_graphrag_llm result. None if not applicable
+    (method has no anchored_entities, e.g. llm_only/vector_rag_llm)."""
+    anchors = (result.get("retrieval_context") or {}).get("anchored_entities")
+    if not isinstance(anchors, dict) or "entity_linking" not in anchors:
+        return None
+    return bool(anchors["entity_linking"].get("detected_room_types"))
+
+
+def _violation_node_present(result: dict) -> bool:
+    """Whether the retrieved graph evidence includes a Violation node
+    (Phase 4B-2/4C causal evidence), not just a bare VIOLATES label."""
+    graph_evidence = (result.get("retrieval_context") or {}).get("graph_evidence") or []
+    return any(e.get("node_label") == "Violation" for e in graph_evidence)
+
+
+def _causal_evidence_present(result: dict) -> bool:
+    """Whether a causal_violation_evidence / violation_causal_fact reasoning
+    path was retrieved (Phase 4B-2/4C)."""
+    paths = (result.get("retrieval_context") or {}).get("reasoning_paths") or []
+    return any(
+        p.get("path_type") in ("causal_violation_evidence", "violation_causal_fact")
+        for p in paths
+    )
+
+
+def _missing_layout_entity(retrieval_metrics: dict | None) -> bool | None:
+    if retrieval_metrics is None:
+        return None
+    return retrieval_metrics.get("room_hit_rate") == 0.0
+
+
 def _unknown_citation_details(answer: str, citations: dict) -> list[dict]:
     """Which cited ids in `answer` are absent from `citations` — used to
     populate the unknown-citation inspection table (item 5)."""
@@ -225,6 +258,12 @@ def build_diagnostics(payload: dict) -> dict:
                 "unknown_citation_ids": unknown_ids,
                 "high_risk_claim_rate": claim_metrics.get("high_risk_claim_rate"),
                 "category": category,
+                # Phase 4C additive diagnostics — entity linking + causal
+                # violation evidence coverage. None where not applicable.
+                "entity_linking_success": _entity_linking_success(result),
+                "violation_node_present": _violation_node_present(result),
+                "causal_evidence_present": _causal_evidence_present(result),
+                "missing_layout_entity": _missing_layout_entity(retrieval_metrics),
             })
 
     false_abstention_by_method: dict[str, dict] = {}
@@ -243,10 +282,36 @@ def build_diagnostics(payload: dict) -> dict:
             if totals["total"] else None
         )
 
+    applicable_rows = [r for r in rows if not r.get("failed")
+                      and r.get("entity_linking_success") is not None]
+    entity_linking_summary = {
+        "applicable_rows": len(applicable_rows),
+        "success_count": sum(1 for r in applicable_rows if r["entity_linking_success"]),
+        "success_rate": (
+            round(sum(1 for r in applicable_rows if r["entity_linking_success"])
+                  / len(applicable_rows), 4)
+            if applicable_rows else None
+        ),
+    }
+    non_failed = [r for r in rows if not r.get("failed")]
+    causal_evidence_summary = {
+        "violation_node_present_count": sum(
+            1 for r in non_failed if r.get("violation_node_present")
+        ),
+        "causal_evidence_present_count": sum(
+            1 for r in non_failed if r.get("causal_evidence_present")
+        ),
+        "missing_layout_entity_count": sum(
+            1 for r in non_failed if r.get("missing_layout_entity")
+        ),
+    }
+
     return {
         "n_rows": len(rows),
         "category_counts": category_counts,
         "false_abstention_by_method": false_abstention_by_method,
+        "entity_linking_summary": entity_linking_summary,
+        "causal_evidence_summary": causal_evidence_summary,
         "rows": rows,
         "unknown_citation_details": unknown_citation_rows,
         "todo_entity_linking": ENTITY_LINKING_TODO,
@@ -283,6 +348,18 @@ def write_markdown(diagnostics: dict, metadata: dict, path: Path) -> None:
         lines.append(f"| {cat} | {count} |")
 
     lines += [
+        "",
+        "## Entity linking and causal evidence coverage (Phase 4C)",
+        "",
+        f"- Entity linking applicable rows: {diagnostics['entity_linking_summary']['applicable_rows']}, "
+        f"success: {diagnostics['entity_linking_summary']['success_count']}, "
+        f"rate: {_fmt(diagnostics['entity_linking_summary']['success_rate'])}",
+        f"- Rows with a Violation node in evidence: "
+        f"{diagnostics['causal_evidence_summary']['violation_node_present_count']}",
+        f"- Rows with a causal violation-evidence reasoning path: "
+        f"{diagnostics['causal_evidence_summary']['causal_evidence_present_count']}",
+        f"- Rows missing the gold layout entity entirely: "
+        f"{diagnostics['causal_evidence_summary']['missing_layout_entity_count']}",
         "",
         "## False abstention by method",
         "",

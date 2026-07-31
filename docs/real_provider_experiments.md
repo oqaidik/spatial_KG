@@ -112,4 +112,22 @@ Before citing any number from this pipeline in a paper:
 - **Layouts are synthetic.** All 6 layouts (and all 80 benchmark questions) are hand-authored, not IFC-derived from a real building. Generalization is untested.
 - **A real-provider paper claim additionally requires**: (1) a real-provider run over the locked `test` split reported separately from `stress` and with `run_status: "complete"` (no failed calls silently dropped), (2) a human-validated sample of claim-level faithfulness judgments (or an LLM-as-judge step itself validated against human labels), (3) a stronger non-trivial baseline than `llm_only` if the paper claims more than "grounding beats no grounding", (4) resolution of the hybrid-ablation finding above, and (5) at least one real/IFC-derived layout before claiming generalization beyond this synthetic dataset.
 
+## Phase 4C additions (entity linking + causal evidence diagnostics)
+
+`retrieval/entity_linking.py` (deterministic, offline, rule-based —
+see `docs/hybrid_graphrag_baseline.md`) and the `check_room_compliance`
+valid-layout verification helper are new since the smoke test described
+above was run. `evaluation/diagnose_real_provider_run.py` now also reports,
+per row: `entity_linking_success`, `violation_node_present`,
+`causal_evidence_present`, and `missing_layout_entity`, plus aggregate
+`entity_linking_summary`/`causal_evidence_summary` blocks, so a future
+real-provider re-run can be compared against this baseline on those
+specific axes. **No new real-provider run has been executed for Phase
+4C** — these are pipeline-level unit-tested additions (see
+`tests/test_entity_linking.py`, `tests/test_phase_4c.py`) validated
+offline with the mock provider and Cypher-query unit tests, not a new
+performance result. A full real-provider re-run (dev smoke test first,
+then `--split test`) should only happen after this phase is itself
+reviewed, exactly as the existing policy below requires.
+
 **Bottom line on what's safe right now:** (A) a small real-provider **smoke test** on `--split dev --limit 5` is safe and recommended to verify the integration. (B) a **test-split real-provider run** (`--split test`) is now safe to execute (split leakage fixed, Q068 fixed, resume/failure handling hardened) and its numbers can be reported as a preliminary, honestly-scoped result. (C) **paper claims about hallucination reduction or semantic faithfulness are NOT yet supported** by anything in this repository — those require human validation and, per the ablation finding above, an improved vector-anchoring component before an RQ2 superiority claim can be made at all.

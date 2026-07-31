@@ -22,6 +22,7 @@ TODO (Phase 2D+):
 from config import settings
 from kg_builder.layout_dataset import DEFAULT_LAYOUT_ID
 from retrieval.cypher_retrieval import _node_evidence, _run, close_driver  # noqa: F401
+from retrieval.entity_linking import link_entities
 from retrieval.vector_rag import retrieve_relevant_chunks
 
 # ---------------------------------------------------------------------------
@@ -90,11 +91,20 @@ RETURN room,
 
 
 def anchor_entities(question: str, chunks: list[dict]) -> dict:
-    """Anchor question + retrieved chunks to graph entities."""
+    """Anchor question + retrieved chunks to graph entities.
+
+    Room anchoring combines two sources (Phase 4C): direct literal keyword
+    matches (`ROOM_KEYWORDS`, e.g. "bedroom", "kitchen") and the
+    deterministic entity linker (`retrieval.entity_linking`), which also
+    resolves functional/paraphrased AEC wording ("sleeping area", "cooking
+    space", "main day zone", ...) to the same canonical Room.name
+    fragments. Both are additive — literal keyword matching keeps working
+    exactly as before.
+    """
     q = question.lower()
-    room_names = sorted(
-        {name for kw, name in ROOM_KEYWORDS.items() if kw in q}
-    )
+    room_names = {name for kw, name in ROOM_KEYWORDS.items() if kw in q}
+    link_result = link_entities(question)
+    room_names |= set(link_result.normalized_terms["room_types"])
     topics = [t for t in TOPIC_KEYWORDS if t in q]
     # Only semantically relevant chunks may anchor entities via MENTIONS —
     # otherwise weakly-related chunks drag unrelated graph evidence into
@@ -106,9 +116,10 @@ def anchor_entities(question: str, chunks: list[dict]) -> dict:
     mentioned = _run(Q_CHUNK_MENTIONS, chunk_ids=chunk_ids) if chunk_ids else []
     requirement_ids = sorted({row["requirement"]["id"] for row in mentioned})
     return {
-        "rooms": room_names,
+        "rooms": sorted(room_names),
         "requirements": requirement_ids,
         "topics": topics,
+        "entity_linking": link_result.to_dict(),
     }
 
 

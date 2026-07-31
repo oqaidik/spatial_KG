@@ -128,6 +128,17 @@ Two different things were previously conflated under "empty gold evidence": genu
 python evaluation/validate_benchmark.py
 ```
 
+## Diagnostics: entity linking and causal evidence coverage (Phase 4C)
+
+`evaluation/diagnose_real_provider_run.py` now records, per question/method
+row: `entity_linking_success` (did `retrieval/entity_linking.py` detect a
+canonical room type for a `hybrid_graphrag_llm` row — `None` where not
+applicable), `violation_node_present` and `causal_evidence_present` (was a
+`Violation` node / causal reasoning path actually in the retrieved
+evidence, not just a bare `VIOLATES` label), and `missing_layout_entity`
+(retrieval never found the gold room(s)). These are additive: none of the
+Phase 4B-0/4B-1 metrics were removed or changed.
+
 ## Limitations of the automatic evaluation
 
 Stated plainly, because they bound what the current numbers mean:

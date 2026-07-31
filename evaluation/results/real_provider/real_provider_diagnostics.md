@@ -14,6 +14,13 @@ Provider: **anthropic**, model: **claude-haiku-4-5-20251001**, split: **test**, 
 | missing_reasoning_path | 1 |
 | missing_causal_spatial_evidence | 1 |
 
+## Entity linking and causal evidence coverage (Phase 4C)
+
+- Entity linking applicable rows: 0, success: 0, rate: -
+- Rows with a Violation node in evidence: 0
+- Rows with a causal violation-evidence reasoning path: 0
+- Rows missing the gold layout entity entirely: 13
+
 ## False abstention by method
 
 The single most actionable signal in this report: which methods decline to answer answerable questions, and how often.

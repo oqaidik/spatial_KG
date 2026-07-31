@@ -56,11 +56,11 @@ End-to-end precision/recall (above) can penalize a modality for evidence categor
 |---|---|---|---|---|---|---|
 | cypher_only_retrieval | 0.0 | 0.0 | 0.3333 | 0.3333 | 0.0 | 0.0 |
 | vector_only_retrieval | 0.125 | 0.75 | 0.0 | 0.0 | 0.0 | 0.0 |
-| hybrid_graphrag_retrieval | 0.125 | 0.75 | 0.2122 | 0.5 | 0.1607 | 0.4 |
+| hybrid_graphrag_retrieval | 0.125 | 0.75 | 0.2122 | 0.5 | 0.0655 | 0.4 |
 | llm_only | - | - | - | - | - | - |
 | vector_rag_llm | 0.125 | 0.75 | 0.0 | 0.0 | 0.0 | 0.0 |
 | cypher_llm | 0.0 | 0.0 | 0.3333 | 0.3333 | 0.0 | 0.0 |
-| hybrid_graphrag_llm | 0.125 | 0.75 | 0.2122 | 0.5 | 0.1607 | 0.4 |
+| hybrid_graphrag_llm | 0.125 | 0.75 | 0.2122 | 0.5 | 0.0655 | 0.4 |
 
 ## Expected hallucination risk notes
 

@@ -67,6 +67,39 @@ The scientifically accurate claim for this project right now is therefore:
 
 NOT "Hybrid GraphRAG outperforms baselines" — that claim is not supported by the current ablation and must not be made until the vector/MENTIONS anchoring is improved (or the ablation is rerun after such a fix) and shows a genuine additive contribution.
 
+## Entity linking (Phase 4C)
+
+`retrieval/entity_linking.py` adds a small, fully deterministic, offline
+phrase-family linker: functional/paraphrased AEC wording ("sleeping area",
+"cooking space", "main day zone", "wet room", "entry zone", "passageway",
+...) is regex-matched to a canonical room-type vocabulary (bedroom,
+kitchen, living, dining, bathroom, entrance, circulation, door, window,
+storage, habitable_room), plus canonical requirement topics and spatial
+relations. It returns a structured `EntityLinkResult` (detected room
+types/topics/relations, normalized graph room names, per-match source
+phrase, a confidence score) — no ML, no LLM call. `retrieval/hybrid_graphrag.anchor_entities`
+and `retrieval/cypher_retrieval._room_in_question` both now fall back to
+it when literal keyword matching finds nothing, so it is additive: exact
+keyword matching still works exactly as before.
+
+This is a **limited, rule-based linker**, not a general NLU component: it
+only recognizes the phrase families encoded in `retrieval/entity_linking.py`
+and will miss wording outside them. It was developed and validated in
+`tests/test_entity_linking.py` using dev/stress-style paraphrases only —
+never against the locked `test` split's exact wording — and does not
+special-case any individual benchmark question id.
+
+## Valid-layout compliance verification (Phase 4C)
+
+`retrieval/cypher_retrieval.check_room_compliance` answers "does room type
+X satisfy requirement Y" questions with **positive evidence**, not silence:
+it retrieves the room's observed value(s), the requirement(s) applicable to
+its type, and explicit confirmation of whether a `VIOLATES`/`HAS_VIOLATION`
+edge exists for that room/requirement pair. It only asserts "passes" when
+both the observed value and a numeric threshold are available in the
+retrieved evidence; otherwise it reports exactly what fact is missing
+rather than assuming compliance from the mere absence of a violation edge.
+
 ## Scientific status (read before citing results)
 
 - All current results come from **6 synthetic, hand-authored layouts**, not IFC-derived real buildings. Generalization to real floor plans is untested.

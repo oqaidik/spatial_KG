@@ -21,6 +21,7 @@ from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
 from kg_builder.layout_dataset import DEFAULT_LAYOUT_ID
+from retrieval.entity_linking import link_entities
 
 # ---------------------------------------------------------------------------
 # Connection handling
@@ -77,10 +78,17 @@ _ROOM_WORDS = ["bedroom", "kitchen", "living room", "living", "bathroom",
 
 
 def _room_in_question(question: str) -> str | None:
+    """Literal keyword match first (backward compatible); fall back to the
+    deterministic entity linker so functional/paraphrased room wording
+    ("sleeping area", "cooking space", ...) still anchors a room (Phase 4C).
+    """
     q = question.lower()
     for word in _ROOM_WORDS:
         if word in q:
             return word
+    linked = link_entities(question)
+    if linked.detected_room_types:
+        return linked.detected_room_types[0]
     return None
 
 
@@ -111,6 +119,27 @@ RETURN a.name AS room_a, b.name AS room_b
 ORDER BY room_a, room_b
 """
 
+Q_ROOM_BY_TYPE = """
+MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)
+WHERE toLower(r.name) CONTAINS toLower($room_word)
+   OR toLower(r.type) CONTAINS toLower($room_word)
+RETURN r AS room
+"""
+
+Q_APPLICABLE_REQUIREMENTS = """
+MATCH (q:Requirement)
+WHERE q.applies_to IS NOT NULL AND toLower($room_type) CONTAINS toLower(q.applies_to)
+OPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)
+RETURN q AS requirement, c AS clause
+"""
+
+Q_ROOM_VIOLATES_REQUIREMENT = """
+MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room {id: $room_id})
+OPTIONAL MATCH (r)-[:VIOLATES]->(q:Requirement {id: $requirement_id})
+OPTIONAL MATCH (r)-[:HAS_VIOLATION]->(v:Violation)-[:VIOLATES]->(q)
+RETURN q IS NOT NULL AS violates, v AS violation
+"""
+
 Q_ROOMS_ADJACENT = """
 MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(a:Room),
       (lc)-[:CONTAINS]->(b:Room)
@@ -118,6 +147,16 @@ WHERE toLower(a.name) CONTAINS toLower($room_a)
   AND toLower(b.name) CONTAINS toLower($room_b)
 OPTIONAL MATCH (a)-[rel:ADJACENT_TO]-(b)
 RETURN a AS room_a, b AS room_b, rel IS NOT NULL AS adjacent
+"""
+
+Q_COMPLIANCE_CHECK = """
+MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)
+WHERE toLower(r.name) CONTAINS toLower($room_word)
+   OR toLower(r.type) CONTAINS toLower($room_word)
+OPTIONAL MATCH (r)-[:VIOLATES]->(q:Requirement)
+OPTIONAL MATCH (r)-[:HAS_VIOLATION]->(v:Violation)
+RETURN r AS room, collect(DISTINCT q) AS violated_requirements,
+       collect(DISTINCT v) AS violations
 """
 
 Q_EVIDENCE_FOR_VIOLATION = """
@@ -282,6 +321,99 @@ def get_evidence_for_violation(room_id: str | None = None,
     }
 
 
+def check_room_compliance(room_word: str, layout_id: str | None = None) -> dict:
+    """Valid-layout verification (Phase 4C): for a room matched by
+    `room_word`, retrieve its observed value(s), the requirement(s) that
+    apply to its type (via `Requirement.applies_to`), and explicit evidence
+    of whether a VIOLATES/HAS_VIOLATION edge exists for that room/requirement
+    pair — i.e. positive evidence that the room passes, not just silence.
+
+    Only claims compliance when the specific fact needed is available (e.g.
+    room area + a numeric area threshold); otherwise reports what evidence
+    is missing rather than asserting all rules pass.
+    """
+    layout_id = _lid(layout_id)
+    rooms = _run(Q_ROOM_BY_TYPE, room_word=room_word, layout_id=layout_id)
+    if not rooms:
+        return {
+            "answer_type": "compliance_check",
+            "layout_id": layout_id,
+            "answer": f"No room matching '{room_word}' was found in this layout.",
+            "evidence": [],
+            "cypher_used": Q_ROOM_BY_TYPE.strip(),
+        }
+    room = rooms[0]["room"]
+    reqs = _run(Q_APPLICABLE_REQUIREMENTS, room_type=room.get("type") or room_word)
+    evidence = [_node_evidence("Room", room)]
+    checks = []
+    for row in reqs:
+        req, clause = row["requirement"], row["clause"]
+        evidence.append(_node_evidence("Requirement", req))
+        if clause:
+            evidence.append(_node_evidence("RegulationClause", clause))
+        v_rows = _run(Q_ROOM_VIOLATES_REQUIREMENT, room_id=room["id"],
+                      requirement_id=req["id"], layout_id=layout_id)
+        violates = bool(v_rows and v_rows[0]["violates"])
+        violation = v_rows[0].get("violation") if v_rows else None
+        if violation:
+            evidence.append(_node_evidence("Violation", violation))
+
+        threshold = req.get("threshold")
+        area = room.get("area_m2")
+        has_numeric_fact = threshold is not None and area is not None
+        if violates:
+            status = "fails"
+        elif has_numeric_fact:
+            status = "passes"
+        else:
+            status = "no_violation_edge_recorded"
+        checks.append({
+            "requirement": req.get("name"),
+            "requirement_id": req.get("id"),
+            "status": status,
+            "observed_area_m2": area,
+            "threshold": threshold,
+            "unit": req.get("unit"),
+        })
+
+    if not checks:
+        answer = (
+            f"{room.get('name')}: no requirements are currently modeled for "
+            f"this room type ('{room.get('type')}')."
+        )
+    else:
+        parts = []
+        for c in checks:
+            if c["status"] == "fails":
+                parts.append(f"violates {c['requirement']}")
+            elif c["status"] == "passes":
+                parts.append(
+                    f"satisfies {c['requirement']} "
+                    f"(observed {c['observed_area_m2']} m2 >= "
+                    f"{c['threshold']} {c['unit'] or 'm2'} minimum, "
+                    "no violation edge recorded)"
+                )
+            else:
+                parts.append(
+                    f"has no recorded VIOLATES edge for {c['requirement']}, "
+                    "but a numeric threshold/observed-value fact is not "
+                    "available to positively confirm compliance"
+                )
+        answer = f"{room.get('name')}: " + "; ".join(parts) + "."
+
+    return {
+        "answer_type": "compliance_check",
+        "layout_id": layout_id,
+        "answer": answer,
+        "checks": checks,
+        "evidence": evidence,
+        "cypher_used": (
+            Q_ROOM_BY_TYPE.strip() + "\n" + Q_APPLICABLE_REQUIREMENTS.strip()
+            + "\n" + Q_ROOM_VIOLATES_REQUIREMENT.strip()
+        ),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Question routing (rule-based — the deterministic Phase 2A baseline)
 # ---------------------------------------------------------------------------
@@ -338,6 +470,10 @@ def answer_sample_question(question: str, layout_id: str | None = None) -> dict:
                 + "; ".join(f"{r['room_a']}-{r['room_b']}"
                             for r in result["adjacencies"])
             )
+    elif room_word and any(
+        t in q for t in ("satisf", "compl", "pass", "meet the", "meets the")
+    ):
+        result = check_room_compliance(room_word, layout_id)
     elif "evidence" in q:
         result = get_evidence_for_violation(room_word, layout_id)
     elif "which room" in q and ("area" in q or "violat" in q):

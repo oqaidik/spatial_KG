@@ -2,8 +2,8 @@
   "n_questions": 12,
   "split": "test",
   "run_metadata": {
-    "timestamp_utc": "2026-07-28T18:55:55.953258+00:00",
-    "git_commit": "360747b3a7a333df88e3627a0c2b9bd182965de9",
+    "timestamp_utc": "2026-07-31T12:13:25.872088+00:00",
+    "git_commit": "37351ce06c1c15073f34fd50600aa3f34bc419af",
     "git_worktree_dirty": true,
     "llm_provider": "mock",
     "llm_model": "mock",
@@ -13,13 +13,13 @@
     "benchmark_file": "evaluation\\benchmark_questions.json",
     "benchmark_file_hash": "bb24ef8af00d3226",
     "regulation_corpus_hash": "4e4bb417493d2e16",
-    "prompt_hash": "ea47199341ff873c",
+    "prompt_hash": "a5dc98f409d936e6",
     "source_hashes": {
-      "retrieval/hybrid_graphrag.py": "e3441b33c313ad0c",
-      "retrieval/cypher_retrieval.py": "52487113e1f23af2",
+      "retrieval/hybrid_graphrag.py": "b4282da7b77ba644",
+      "retrieval/cypher_retrieval.py": "ccff0d3875bd474a",
       "retrieval/vector_rag.py": "354644dca8b2a872",
       "llm/answer_generation.py": "204b4fb4a5c54041",
-      "llm/prompt_templates.py": "ea47199341ff873c",
+      "llm/prompt_templates.py": "a5dc98f409d936e6",
       "llm/providers.py": "f83f2d2a30abcdb4"
     },
     "n_benchmark_questions": 12,
@@ -135,29 +135,37 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 0,
-              "retrieved": 0,
+              "true_positives": 2,
+              "retrieved": 5,
               "gold": 3
             },
-            "evidence_precision": 0.0,
-            "evidence_recall": 0.0,
-            "evidence_f1": 0.0,
-            "evidence_case": "miss_no_retrieval",
-            "room_hit_rate": 0.0,
-            "requirement_hit_rate": 0.0,
+            "evidence_precision": 0.4,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_f1": 0.5,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": 0.0,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": 0.0,
-            "graph_entity_precision": 0.0,
-            "graph_entity_recall": 0.0,
+            "graph_entity_precision": 0.4,
+            "graph_entity_recall": 1.0,
             "reasoning_path_precision": null,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
-              "requirements": [],
-              "regulation_clauses": [],
+              "rooms": [
+                "L1_R4"
+              ],
+              "requirements": [
+                "REQ1",
+                "REQ_PRIVACY"
+              ],
+              "regulation_clauses": [
+                "CL1",
+                "CL_PRIVACY"
+              ],
               "document_chunks": [],
               "reasoning_paths": []
             }
@@ -167,19 +175,19 @@
             "has_required_citations": null,
             "evidence_coverage": null,
             "admits_insufficient_evidence_when_needed": null,
-            "keyword_overlap": 0.0,
+            "keyword_overlap": 0.7143,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
           },
           "claims": {
-            "total_claims": 2,
+            "total_claims": 1,
             "cited_claim_rate": 0.0,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
-            "abstention_claim_rate": 0.5
+            "abstention_claim_rate": 0.0
           },
-          "abstained": true,
+          "abstained": false,
           "_unanswerable": false
         },
         {
@@ -568,36 +576,29 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 2,
-              "retrieved": 4,
+              "true_positives": 0,
+              "retrieved": 0,
               "gold": 2
             },
-            "evidence_precision": 0.5,
-            "evidence_recall": 1.0,
-            "evidence_f1": 0.6666666666666666,
-            "evidence_case": "normal",
-            "room_hit_rate": 1.0,
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
             "requirement_hit_rate": null,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": null,
             "reasoning_path_hit_rate": 0.0,
             "vector_chunk_precision": null,
             "vector_chunk_recall": null,
-            "graph_entity_precision": 0.5,
-            "graph_entity_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
             "reasoning_path_precision": 0.0,
             "reasoning_path_recall": 0.0,
             "retrieved_evidence": {
-              "rooms": [
-                "L5_R1",
-                "L5_R4"
-              ],
-              "requirements": [
-                "REQ_PRIVACY"
-              ],
-              "regulation_clauses": [
-                "CL_PRIVACY"
-              ],
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
               "document_chunks": [],
               "reasoning_paths": []
             }
@@ -607,13 +608,13 @@
             "has_required_citations": null,
             "evidence_coverage": null,
             "admits_insufficient_evidence_when_needed": null,
-            "keyword_overlap": 0.6,
+            "keyword_overlap": 0.2,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
           },
           "claims": {
-            "total_claims": 3,
+            "total_claims": 1,
             "cited_claim_rate": 0.0,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
@@ -764,27 +765,29 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 0,
-              "retrieved": 0,
+              "true_positives": 1,
+              "retrieved": 1,
               "gold": 4
             },
-            "evidence_precision": 0.0,
-            "evidence_recall": 0.0,
-            "evidence_f1": 0.0,
-            "evidence_case": "miss_no_retrieval",
-            "room_hit_rate": 0.0,
+            "evidence_precision": 1.0,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.4,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.5,
             "requirement_hit_rate": 0.0,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": 0.0,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": 0.0,
-            "graph_entity_precision": 0.0,
-            "graph_entity_recall": 0.0,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 0.3333333333333333,
             "reasoning_path_precision": null,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
+              "rooms": [
+                "L3_R2"
+              ],
               "requirements": [],
               "regulation_clauses": [],
               "document_chunks": [],
@@ -796,57 +799,57 @@
             "has_required_citations": null,
             "evidence_coverage": null,
             "admits_insufficient_evidence_when_needed": null,
-            "keyword_overlap": 0.1818,
+            "keyword_overlap": 0.2727,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
           },
           "claims": {
-            "total_claims": 2,
+            "total_claims": 1,
             "cited_claim_rate": 0.0,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
-            "abstention_claim_rate": 0.5
+            "abstention_claim_rate": 0.0
           },
-          "abstained": true,
+          "abstained": false,
           "_unanswerable": false
         }
       ],
       "aggregates": {
-        "macro_precision": 0.197,
-        "macro_recall": 0.2424,
-        "macro_f1": 0.2121,
-        "room_hit_rate": 0.2727,
-        "requirement_hit_rate": 0.2222,
+        "macro_precision": 0.2788,
+        "macro_recall": 0.2348,
+        "macro_f1": 0.2333,
+        "room_hit_rate": 0.3182,
+        "requirement_hit_rate": 0.3333,
         "clause_hit_rate": 0.3333,
         "document_chunk_hit_rate": 0.0,
         "reasoning_path_hit_rate": 0.0,
-        "micro_precision": 0.7,
-        "micro_recall": 0.2121,
-        "micro_f1": 0.3256,
+        "micro_precision": 0.6667,
+        "micro_recall": 0.2424,
+        "micro_f1": 0.3556,
         "citation_validity": null,
         "has_required_citations": null,
         "evidence_coverage": null,
         "admits_insufficient_evidence_when_needed": null,
-        "keyword_overlap": 0.1723,
+        "keyword_overlap": 0.2061,
         "unsupported_citation_count": 0.0,
         "cited_claim_rate": 0.0,
         "unknown_citation_rate": 0.0,
         "high_risk_claim_rate": 0.0,
-        "abstention_claim_rate": 0.375,
+        "abstention_claim_rate": 0.2917,
         "vector_chunk_precision": 0.0,
         "vector_chunk_recall": 0.0,
-        "graph_entity_precision": 0.197,
-        "graph_entity_recall": 0.2727,
+        "graph_entity_precision": 0.2788,
+        "graph_entity_recall": 0.303,
         "reasoning_path_precision": 0.0,
         "reasoning_path_recall": 0.0
       },
       "abstention": {
-        "abstention_rate": 0.75,
+        "abstention_rate": 0.5833,
         "correct_abstention_rate": null,
-        "false_abstention_rate": 0.75,
+        "false_abstention_rate": 0.5833,
         "over_answer_rate": null,
-        "answer_coverage_rate": 0.25,
+        "answer_coverage_rate": 0.4167,
         "n_unanswerable": 0,
         "n_answerable": 12
       },
@@ -1782,27 +1785,30 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 2,
-              "retrieved": 8,
+              "true_positives": 3,
+              "retrieved": 10,
               "gold": 3
             },
-            "evidence_precision": 0.25,
-            "evidence_recall": 0.6666666666666666,
-            "evidence_f1": 0.36363636363636365,
+            "evidence_precision": 0.3,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.4615384615384615,
             "evidence_case": "normal",
-            "room_hit_rate": 0.0,
+            "room_hit_rate": 1.0,
             "requirement_hit_rate": 1.0,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": 1.0,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.3333333333333333,
             "vector_chunk_recall": 1.0,
-            "graph_entity_precision": 0.2,
-            "graph_entity_recall": 0.5,
-            "reasoning_path_precision": null,
+            "graph_entity_precision": 0.2857142857142857,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
+              "rooms": [
+                "L1_R2",
+                "L1_R4"
+              ],
               "requirements": [
                 "REQ1",
                 "REQ3",
@@ -1817,7 +1823,18 @@
                 "CHUNK_04",
                 "CHUNK_06"
               ],
-              "reasoning_paths": []
+              "reasoning_paths": [
+                [
+                  "Room:L1_R4",
+                  "ADJACENT_TO",
+                  "Room:L1_R2"
+                ],
+                [
+                  "Room:L1_R4",
+                  "CONNECTED_TO",
+                  "Room:L1_R2"
+                ]
+              ]
             }
           },
           "answer": {
@@ -1840,11 +1857,11 @@
           "abstained": false,
           "_unanswerable": false,
           "retrieval_confidence": {
-            "score": 0.8,
+            "score": 1.0,
             "components": {
               "vector_score": 1.0,
               "graph_evidence_score": 1.0,
-              "reasoning_path_score": 0.0,
+              "reasoning_path_score": 1.0,
               "question_entity_match_score": 1.0
             },
             "decision": "answer"
@@ -1864,35 +1881,105 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 0,
-              "retrieved": 3,
+              "true_positives": 2,
+              "retrieved": 10,
               "gold": 2
             },
-            "evidence_precision": 0.0,
-            "evidence_recall": 0.0,
-            "evidence_f1": 0.0,
+            "evidence_precision": 0.2,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.33333333333333337,
             "evidence_case": "normal",
-            "room_hit_rate": 0.0,
+            "room_hit_rate": 1.0,
             "requirement_hit_rate": null,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": null,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": null,
-            "graph_entity_precision": 0.0,
-            "graph_entity_recall": 0.0,
-            "reasoning_path_precision": null,
+            "graph_entity_precision": 0.2857142857142857,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
-              "requirements": [],
-              "regulation_clauses": [],
+              "rooms": [
+                "L3_R1",
+                "L3_R2",
+                "L3_R3",
+                "L3_R4",
+                "L3_R5"
+              ],
+              "requirements": [
+                "REQ2"
+              ],
+              "regulation_clauses": [
+                "CL_KITCHEN"
+              ],
               "document_chunks": [
                 "CHUNK_02",
                 "CHUNK_04",
                 "CHUNK_05"
               ],
-              "reasoning_paths": []
+              "reasoning_paths": [
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R3",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2"
+                ],
+                [
+                  "Room:L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL_KITCHEN"
+                ],
+                [
+                  "Violation:VIOL_L3_R3",
+                  "SUPPORTED_BY_FACT",
+                  "Room:L3_R2"
+                ]
+              ]
             }
           },
           "answer": {
@@ -1900,7 +1987,7 @@
             "has_required_citations": null,
             "evidence_coverage": null,
             "admits_insufficient_evidence_when_needed": null,
-            "keyword_overlap": 0.1429,
+            "keyword_overlap": 0.0,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": []
@@ -1912,17 +1999,17 @@
             "high_risk_claim_rate": 0.0,
             "abstention_claim_rate": 0.0
           },
-          "abstained": true,
+          "abstained": false,
           "_unanswerable": false,
           "retrieval_confidence": {
-            "score": 0.2867,
+            "score": 0.9867,
             "components": {
               "vector_score": 0.9557,
-              "graph_evidence_score": 0.0,
-              "reasoning_path_score": 0.0,
-              "question_entity_match_score": 0.0
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
             },
-            "decision": "insufficient_evidence"
+            "decision": "answer"
           }
         },
         {
@@ -2371,27 +2458,28 @@
           "retrieval": {
             "counts": {
               "true_positives": 2,
-              "retrieved": 7,
+              "retrieved": 8,
               "gold": 2
             },
-            "evidence_precision": 0.2857142857142857,
+            "evidence_precision": 0.25,
             "evidence_recall": 1.0,
-            "evidence_f1": 0.4444444444444445,
+            "evidence_f1": 0.4,
             "evidence_case": "normal",
             "room_hit_rate": 1.0,
             "requirement_hit_rate": null,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": null,
-            "reasoning_path_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 1.0,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": null,
-            "graph_entity_precision": 0.5,
+            "graph_entity_precision": 0.4,
             "graph_entity_recall": 1.0,
-            "reasoning_path_precision": 0.0,
-            "reasoning_path_recall": 0.0,
+            "reasoning_path_precision": 0.14285714285714285,
+            "reasoning_path_recall": 1.0,
             "retrieved_evidence": {
               "rooms": [
                 "L5_R1",
+                "L5_R2",
                 "L5_R4"
               ],
               "requirements": [
@@ -2406,6 +2494,26 @@
                 "CHUNK_07"
               ],
               "reasoning_paths": [
+                [
+                  "Room:L5_R1",
+                  "ADJACENT_TO",
+                  "Room:L5_R2"
+                ],
+                [
+                  "Room:L5_R1",
+                  "ADJACENT_TO",
+                  "Room:L5_R4"
+                ],
+                [
+                  "Room:L5_R1",
+                  "CONNECTED_TO",
+                  "Room:L5_R2"
+                ],
+                [
+                  "Room:L5_R1",
+                  "CONNECTED_TO",
+                  "Room:L5_R4"
+                ],
                 [
                   "Room:L5_R4",
                   "HAS_VIOLATION",
@@ -2448,12 +2556,12 @@
           "abstained": false,
           "_unanswerable": false,
           "retrieval_confidence": {
-            "score": 0.8951,
+            "score": 0.9951,
             "components": {
               "vector_score": 0.9836,
               "graph_evidence_score": 1.0,
               "reasoning_path_score": 1.0,
-              "question_entity_match_score": 0.5
+              "question_entity_match_score": 1.0
             },
             "decision": "answer"
           }
@@ -2791,22 +2899,22 @@
         }
       ],
       "aggregates": {
-        "macro_precision": 0.1642,
-        "macro_recall": 0.5152,
-        "macro_f1": 0.2644,
-        "room_hit_rate": 0.4545,
+        "macro_precision": 0.1821,
+        "macro_recall": 0.6364,
+        "macro_f1": 0.2995,
+        "room_hit_rate": 0.6364,
         "requirement_hit_rate": 0.5556,
         "clause_hit_rate": 0.3333,
         "document_chunk_hit_rate": 0.5714,
-        "reasoning_path_hit_rate": 0.125,
-        "micro_precision": 0.2429,
-        "micro_recall": 0.5152,
-        "micro_f1": 0.3301,
+        "reasoning_path_hit_rate": 0.25,
+        "micro_precision": 0.25,
+        "micro_recall": 0.6061,
+        "micro_f1": 0.354,
         "citation_validity": null,
         "has_required_citations": null,
         "evidence_coverage": null,
         "admits_insufficient_evidence_when_needed": null,
-        "keyword_overlap": 0.0826,
+        "keyword_overlap": 0.0707,
         "unsupported_citation_count": 0.0,
         "cited_claim_rate": 0.0,
         "unknown_citation_rate": 0.0,
@@ -2814,27 +2922,27 @@
         "abstention_claim_rate": 0.0,
         "vector_chunk_precision": 0.1111,
         "vector_chunk_recall": 0.5714,
-        "graph_entity_precision": 0.2238,
-        "graph_entity_recall": 0.5,
-        "reasoning_path_precision": 0.037,
-        "reasoning_path_recall": 0.125
+        "graph_entity_precision": 0.2485,
+        "graph_entity_recall": 0.6364,
+        "reasoning_path_precision": 0.0433,
+        "reasoning_path_recall": 0.25
       },
       "abstention": {
-        "abstention_rate": 0.5,
+        "abstention_rate": 0.4167,
         "correct_abstention_rate": null,
-        "false_abstention_rate": 0.5,
+        "false_abstention_rate": 0.4167,
         "over_answer_rate": null,
-        "answer_coverage_rate": 0.5,
+        "answer_coverage_rate": 0.5833,
         "n_unanswerable": 0,
         "n_answerable": 12
       },
       "confidence": {
-        "mean_score": 0.5947,
+        "mean_score": 0.6781,
         "n_scored": 12,
         "decisions": {
-          "answer": 6,
+          "answer": 7,
           "partial_answer": 0,
-          "insufficient_evidence": 6
+          "insufficient_evidence": 5
         }
       }
     },
@@ -4229,51 +4337,65 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 0,
-              "retrieved": 0,
+              "true_positives": 2,
+              "retrieved": 5,
               "gold": 3
             },
-            "evidence_precision": 0.0,
-            "evidence_recall": 0.0,
-            "evidence_f1": 0.0,
-            "evidence_case": "miss_no_retrieval",
-            "room_hit_rate": 0.0,
-            "requirement_hit_rate": 0.0,
+            "evidence_precision": 0.4,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_f1": 0.5,
+            "evidence_case": "normal",
+            "room_hit_rate": 1.0,
+            "requirement_hit_rate": 1.0,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": 0.0,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": 0.0,
-            "graph_entity_precision": 0.0,
-            "graph_entity_recall": 0.0,
+            "graph_entity_precision": 0.4,
+            "graph_entity_recall": 1.0,
             "reasoning_path_precision": null,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
-              "requirements": [],
-              "regulation_clauses": [],
+              "rooms": [
+                "L1_R4"
+              ],
+              "requirements": [
+                "REQ1",
+                "REQ_PRIVACY"
+              ],
+              "regulation_clauses": [
+                "CL1",
+                "CL_PRIVACY"
+              ],
               "document_chunks": [],
               "reasoning_paths": []
             }
           },
           "answer": {
-            "citation_validity": null,
-            "has_required_citations": null,
-            "evidence_coverage": null,
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
             "admits_insufficient_evidence_when_needed": null,
-            "keyword_overlap": 0.1429,
+            "keyword_overlap": 0.0,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
-            "cited_ids": []
+            "cited_ids": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5"
+            ]
           },
           "claims": {
-            "total_claims": 3,
-            "cited_claim_rate": 0.0,
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
-            "abstention_claim_rate": 0.6667
+            "abstention_claim_rate": 0.0
           },
-          "abstained": true,
+          "abstained": false,
           "_unanswerable": false
         },
         {
@@ -4666,64 +4788,51 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 2,
-              "retrieved": 4,
+              "true_positives": 0,
+              "retrieved": 0,
               "gold": 2
             },
-            "evidence_precision": 0.5,
-            "evidence_recall": 1.0,
-            "evidence_f1": 0.6666666666666666,
-            "evidence_case": "normal",
-            "room_hit_rate": 1.0,
+            "evidence_precision": 0.0,
+            "evidence_recall": 0.0,
+            "evidence_f1": 0.0,
+            "evidence_case": "miss_no_retrieval",
+            "room_hit_rate": 0.0,
             "requirement_hit_rate": null,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": null,
             "reasoning_path_hit_rate": 0.0,
             "vector_chunk_precision": null,
             "vector_chunk_recall": null,
-            "graph_entity_precision": 0.5,
-            "graph_entity_recall": 1.0,
+            "graph_entity_precision": 0.0,
+            "graph_entity_recall": 0.0,
             "reasoning_path_precision": 0.0,
             "reasoning_path_recall": 0.0,
             "retrieved_evidence": {
-              "rooms": [
-                "L5_R1",
-                "L5_R4"
-              ],
-              "requirements": [
-                "REQ_PRIVACY"
-              ],
-              "regulation_clauses": [
-                "CL_PRIVACY"
-              ],
+              "rooms": [],
+              "requirements": [],
+              "regulation_clauses": [],
               "document_chunks": [],
               "reasoning_paths": []
             }
           },
           "answer": {
-            "citation_validity": 1.0,
-            "has_required_citations": true,
-            "evidence_coverage": 1.0,
+            "citation_validity": null,
+            "has_required_citations": null,
+            "evidence_coverage": null,
             "admits_insufficient_evidence_when_needed": null,
             "keyword_overlap": 0.0,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
-            "cited_ids": [
-              "G1",
-              "G2",
-              "G3",
-              "G4",
-              "G5"
-            ]
+            "cited_ids": []
           },
           "claims": {
-            "total_claims": 2,
-            "cited_claim_rate": 0.5,
+            "total_claims": 3,
+            "cited_claim_rate": 0.0,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
-            "abstention_claim_rate": 0.0
+            "abstention_claim_rate": 0.6667
           },
-          "abstained": false,
+          "abstained": true,
           "_unanswerable": false
         },
         {
@@ -4872,27 +4981,29 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 0,
-              "retrieved": 0,
+              "true_positives": 1,
+              "retrieved": 1,
               "gold": 4
             },
-            "evidence_precision": 0.0,
-            "evidence_recall": 0.0,
-            "evidence_f1": 0.0,
-            "evidence_case": "miss_no_retrieval",
-            "room_hit_rate": 0.0,
+            "evidence_precision": 1.0,
+            "evidence_recall": 0.25,
+            "evidence_f1": 0.4,
+            "evidence_case": "normal",
+            "room_hit_rate": 0.5,
             "requirement_hit_rate": 0.0,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": 0.0,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": 0.0,
-            "graph_entity_precision": 0.0,
-            "graph_entity_recall": 0.0,
+            "graph_entity_precision": 1.0,
+            "graph_entity_recall": 0.3333333333333333,
             "reasoning_path_precision": null,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
+              "rooms": [
+                "L3_R2"
+              ],
               "requirements": [],
               "regulation_clauses": [],
               "document_chunks": [],
@@ -4900,61 +5011,63 @@
             }
           },
           "answer": {
-            "citation_validity": null,
-            "has_required_citations": null,
-            "evidence_coverage": null,
+            "citation_validity": 1.0,
+            "has_required_citations": true,
+            "evidence_coverage": 1.0,
             "admits_insufficient_evidence_when_needed": null,
-            "keyword_overlap": 0.2727,
+            "keyword_overlap": 0.0,
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
-            "cited_ids": []
+            "cited_ids": [
+              "G1"
+            ]
           },
           "claims": {
-            "total_claims": 3,
-            "cited_claim_rate": 0.0,
+            "total_claims": 2,
+            "cited_claim_rate": 0.5,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
-            "abstention_claim_rate": 0.6667
+            "abstention_claim_rate": 0.0
           },
-          "abstained": true,
+          "abstained": false,
           "_unanswerable": false
         }
       ],
       "aggregates": {
-        "macro_precision": 0.197,
-        "macro_recall": 0.2424,
-        "macro_f1": 0.2121,
-        "room_hit_rate": 0.2727,
-        "requirement_hit_rate": 0.2222,
+        "macro_precision": 0.2788,
+        "macro_recall": 0.2348,
+        "macro_f1": 0.2333,
+        "room_hit_rate": 0.3182,
+        "requirement_hit_rate": 0.3333,
         "clause_hit_rate": 0.3333,
         "document_chunk_hit_rate": 0.0,
         "reasoning_path_hit_rate": 0.0,
-        "micro_precision": 0.7,
-        "micro_recall": 0.2121,
-        "micro_f1": 0.3256,
+        "micro_precision": 0.6667,
+        "micro_recall": 0.2424,
+        "micro_f1": 0.3556,
         "citation_validity": 1.0,
         "has_required_citations": 1.0,
         "evidence_coverage": 1.0,
         "admits_insufficient_evidence_when_needed": null,
-        "keyword_overlap": 0.1196,
+        "keyword_overlap": 0.0849,
         "unsupported_citation_count": 0.0,
-        "cited_claim_rate": 0.125,
+        "cited_claim_rate": 0.1667,
         "unknown_citation_rate": 0.0,
         "high_risk_claim_rate": 0.0,
-        "abstention_claim_rate": 0.5,
+        "abstention_claim_rate": 0.4445,
         "vector_chunk_precision": 0.0,
         "vector_chunk_recall": 0.0,
-        "graph_entity_precision": 0.197,
-        "graph_entity_recall": 0.2727,
+        "graph_entity_precision": 0.2788,
+        "graph_entity_recall": 0.303,
         "reasoning_path_precision": 0.0,
         "reasoning_path_recall": 0.0
       },
       "abstention": {
-        "abstention_rate": 0.75,
+        "abstention_rate": 0.6667,
         "correct_abstention_rate": null,
-        "false_abstention_rate": 0.75,
+        "false_abstention_rate": 0.6667,
         "over_answer_rate": null,
-        "answer_coverage_rate": 0.25,
+        "answer_coverage_rate": 0.3333,
         "n_unanswerable": 0,
         "n_answerable": 12
       },
@@ -5063,27 +5176,30 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 2,
-              "retrieved": 8,
+              "true_positives": 3,
+              "retrieved": 10,
               "gold": 3
             },
-            "evidence_precision": 0.25,
-            "evidence_recall": 0.6666666666666666,
-            "evidence_f1": 0.36363636363636365,
+            "evidence_precision": 0.3,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.4615384615384615,
             "evidence_case": "normal",
-            "room_hit_rate": 0.0,
+            "room_hit_rate": 1.0,
             "requirement_hit_rate": 1.0,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": 1.0,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.3333333333333333,
             "vector_chunk_recall": 1.0,
-            "graph_entity_precision": 0.2,
-            "graph_entity_recall": 0.5,
-            "reasoning_path_precision": null,
+            "graph_entity_precision": 0.2857142857142857,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
+              "rooms": [
+                "L1_R2",
+                "L1_R4"
+              ],
               "requirements": [
                 "REQ1",
                 "REQ3",
@@ -5098,7 +5214,18 @@
                 "CHUNK_04",
                 "CHUNK_06"
               ],
-              "reasoning_paths": []
+              "reasoning_paths": [
+                [
+                  "Room:L1_R4",
+                  "ADJACENT_TO",
+                  "Room:L1_R2"
+                ],
+                [
+                  "Room:L1_R4",
+                  "CONNECTED_TO",
+                  "Room:L1_R2"
+                ]
+              ]
             }
           },
           "answer": {
@@ -5115,14 +5242,18 @@
               "G3",
               "G4",
               "G5",
+              "G6",
+              "G7",
+              "P1",
+              "P2",
               "V1",
               "V2",
               "V3"
             ]
           },
           "claims": {
-            "total_claims": 3,
-            "cited_claim_rate": 0.6667,
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
             "abstention_claim_rate": 0.0
@@ -5130,11 +5261,11 @@
           "abstained": false,
           "_unanswerable": false,
           "retrieval_confidence": {
-            "score": 0.8,
+            "score": 1.0,
             "components": {
               "vector_score": 1.0,
               "graph_evidence_score": 1.0,
-              "reasoning_path_score": 0.0,
+              "reasoning_path_score": 1.0,
               "question_entity_match_score": 1.0
             },
             "decision": "answer"
@@ -5154,35 +5285,105 @@
           },
           "retrieval": {
             "counts": {
-              "true_positives": 0,
-              "retrieved": 3,
+              "true_positives": 2,
+              "retrieved": 10,
               "gold": 2
             },
-            "evidence_precision": 0.0,
-            "evidence_recall": 0.0,
-            "evidence_f1": 0.0,
+            "evidence_precision": 0.2,
+            "evidence_recall": 1.0,
+            "evidence_f1": 0.33333333333333337,
             "evidence_case": "normal",
-            "room_hit_rate": 0.0,
+            "room_hit_rate": 1.0,
             "requirement_hit_rate": null,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": null,
             "reasoning_path_hit_rate": null,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": null,
-            "graph_entity_precision": 0.0,
-            "graph_entity_recall": 0.0,
-            "reasoning_path_precision": null,
+            "graph_entity_precision": 0.2857142857142857,
+            "graph_entity_recall": 1.0,
+            "reasoning_path_precision": 0.0,
             "reasoning_path_recall": null,
             "retrieved_evidence": {
-              "rooms": [],
-              "requirements": [],
-              "regulation_clauses": [],
+              "rooms": [
+                "L3_R1",
+                "L3_R2",
+                "L3_R3",
+                "L3_R4",
+                "L3_R5"
+              ],
+              "requirements": [
+                "REQ2"
+              ],
+              "regulation_clauses": [
+                "CL_KITCHEN"
+              ],
               "document_chunks": [
                 "CHUNK_02",
                 "CHUNK_04",
                 "CHUNK_05"
               ],
-              "reasoning_paths": []
+              "reasoning_paths": [
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "ADJACENT_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R4"
+                ],
+                [
+                  "Room:L3_R2",
+                  "CONNECTED_TO",
+                  "Room:L3_R5"
+                ],
+                [
+                  "Room:L3_R3",
+                  "ADJACENT_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "CONNECTED_TO",
+                  "Room:L3_R1"
+                ],
+                [
+                  "Room:L3_R3",
+                  "HAS_VIOLATION",
+                  "Violation:VIOL_L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2"
+                ],
+                [
+                  "Room:L3_R3",
+                  "VIOLATES",
+                  "Requirement:REQ2",
+                  "SUPPORTED_BY",
+                  "RegulationClause:CL_KITCHEN"
+                ],
+                [
+                  "Violation:VIOL_L3_R3",
+                  "SUPPORTED_BY_FACT",
+                  "Room:L3_R2"
+                ]
+              ]
             }
           },
           "answer": {
@@ -5194,29 +5395,48 @@
             "unsupported_citation_count": 0,
             "unknown_citation_count": 0,
             "cited_ids": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "G8",
+              "P1",
+              "P10",
+              "P11",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
               "V1",
               "V2",
               "V3"
             ]
           },
           "claims": {
-            "total_claims": 3,
-            "cited_claim_rate": 0.3333,
+            "total_claims": 4,
+            "cited_claim_rate": 0.75,
             "unknown_citation_rate": 0.0,
             "high_risk_claim_rate": 0.0,
-            "abstention_claim_rate": 0.3333
+            "abstention_claim_rate": 0.0
           },
-          "abstained": true,
+          "abstained": false,
           "_unanswerable": false,
           "retrieval_confidence": {
-            "score": 0.2867,
+            "score": 0.9867,
             "components": {
               "vector_score": 0.9557,
-              "graph_evidence_score": 0.0,
-              "reasoning_path_score": 0.0,
-              "question_entity_match_score": 0.0
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
             },
-            "decision": "insufficient_evidence"
+            "decision": "answer"
           }
         },
         {
@@ -5703,27 +5923,28 @@
           "retrieval": {
             "counts": {
               "true_positives": 2,
-              "retrieved": 7,
+              "retrieved": 8,
               "gold": 2
             },
-            "evidence_precision": 0.2857142857142857,
+            "evidence_precision": 0.25,
             "evidence_recall": 1.0,
-            "evidence_f1": 0.4444444444444445,
+            "evidence_f1": 0.4,
             "evidence_case": "normal",
             "room_hit_rate": 1.0,
             "requirement_hit_rate": null,
             "clause_hit_rate": null,
             "document_chunk_hit_rate": null,
-            "reasoning_path_hit_rate": 0.0,
+            "reasoning_path_hit_rate": 1.0,
             "vector_chunk_precision": 0.0,
             "vector_chunk_recall": null,
-            "graph_entity_precision": 0.5,
+            "graph_entity_precision": 0.4,
             "graph_entity_recall": 1.0,
-            "reasoning_path_precision": 0.0,
-            "reasoning_path_recall": 0.0,
+            "reasoning_path_precision": 0.14285714285714285,
+            "reasoning_path_recall": 1.0,
             "retrieved_evidence": {
               "rooms": [
                 "L5_R1",
+                "L5_R2",
                 "L5_R4"
               ],
               "requirements": [
@@ -5738,6 +5959,26 @@
                 "CHUNK_07"
               ],
               "reasoning_paths": [
+                [
+                  "Room:L5_R1",
+                  "ADJACENT_TO",
+                  "Room:L5_R2"
+                ],
+                [
+                  "Room:L5_R1",
+                  "ADJACENT_TO",
+                  "Room:L5_R4"
+                ],
+                [
+                  "Room:L5_R1",
+                  "CONNECTED_TO",
+                  "Room:L5_R2"
+                ],
+                [
+                  "Room:L5_R1",
+                  "CONNECTED_TO",
+                  "Room:L5_R4"
+                ],
                 [
                   "Room:L5_R4",
                   "HAS_VIOLATION",
@@ -5774,9 +6015,14 @@
               "G3",
               "G4",
               "G5",
+              "G6",
               "P1",
               "P2",
               "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
               "V1",
               "V2",
               "V3"
@@ -5792,12 +6038,12 @@
           "abstained": false,
           "_unanswerable": false,
           "retrieval_confidence": {
-            "score": 0.8951,
+            "score": 0.9951,
             "components": {
               "vector_score": 0.9836,
               "graph_evidence_score": 1.0,
               "reasoning_path_score": 1.0,
-              "question_entity_match_score": 0.5
+              "question_entity_match_score": 1.0
             },
             "decision": "answer"
           }
@@ -6179,50 +6425,50 @@
         }
       ],
       "aggregates": {
-        "macro_precision": 0.1642,
-        "macro_recall": 0.5152,
-        "macro_f1": 0.2644,
-        "room_hit_rate": 0.4545,
+        "macro_precision": 0.1821,
+        "macro_recall": 0.6364,
+        "macro_f1": 0.2995,
+        "room_hit_rate": 0.6364,
         "requirement_hit_rate": 0.5556,
         "clause_hit_rate": 0.3333,
         "document_chunk_hit_rate": 0.5714,
-        "reasoning_path_hit_rate": 0.125,
-        "micro_precision": 0.2429,
-        "micro_recall": 0.5152,
-        "micro_f1": 0.3301,
+        "reasoning_path_hit_rate": 0.25,
+        "micro_precision": 0.25,
+        "micro_recall": 0.6061,
+        "micro_f1": 0.354,
         "citation_validity": 1.0,
         "has_required_citations": 1.0,
         "evidence_coverage": 1.0,
         "admits_insufficient_evidence_when_needed": null,
         "keyword_overlap": 0.0298,
         "unsupported_citation_count": 0.0,
-        "cited_claim_rate": 0.5347,
+        "cited_claim_rate": 0.5764,
         "unknown_citation_rate": 0.0,
         "high_risk_claim_rate": 0.0,
-        "abstention_claim_rate": 0.1666,
+        "abstention_claim_rate": 0.1389,
         "vector_chunk_precision": 0.1111,
         "vector_chunk_recall": 0.5714,
-        "graph_entity_precision": 0.2238,
-        "graph_entity_recall": 0.5,
-        "reasoning_path_precision": 0.037,
-        "reasoning_path_recall": 0.125
+        "graph_entity_precision": 0.2485,
+        "graph_entity_recall": 0.6364,
+        "reasoning_path_precision": 0.0433,
+        "reasoning_path_recall": 0.25
       },
       "abstention": {
-        "abstention_rate": 0.5,
+        "abstention_rate": 0.4167,
         "correct_abstention_rate": null,
-        "false_abstention_rate": 0.5,
+        "false_abstention_rate": 0.4167,
         "over_answer_rate": null,
-        "answer_coverage_rate": 0.5,
+        "answer_coverage_rate": 0.5833,
         "n_unanswerable": 0,
         "n_answerable": 12
       },
       "confidence": {
-        "mean_score": 0.5947,
+        "mean_score": 0.6781,
         "n_scored": 12,
         "decisions": {
-          "answer": 6,
+          "answer": 7,
           "partial_answer": 0,
-          "insufficient_evidence": 6
+          "insufficient_evidence": 5
         }
       }
     }

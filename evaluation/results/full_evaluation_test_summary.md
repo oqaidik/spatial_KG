@@ -16,37 +16,37 @@ LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 
 | Method | macro_precision | macro_recall | macro_f1 | micro_precision | micro_recall | micro_f1 | reasoning_path_hit_rate | citation_validity |
 |---|---|---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.197 | 0.2424 | 0.2121 | 0.7 | 0.2121 | 0.3256 | 0.0 | - |
+| cypher_only_retrieval | 0.2788 | 0.2348 | 0.2333 | 0.6667 | 0.2424 | 0.3556 | 0.0 | - |
 | vector_only_retrieval | 0.1111 | 0.1136 | 0.1169 | 0.1111 | 0.1212 | 0.1159 | 0.0 | - |
-| hybrid_graphrag_retrieval | 0.1642 | 0.5152 | 0.2644 | 0.2429 | 0.5152 | 0.3301 | 0.125 | - |
+| hybrid_graphrag_retrieval | 0.1821 | 0.6364 | 0.2995 | 0.25 | 0.6061 | 0.354 | 0.25 | - |
 | llm_only | - | - | - | - | - | - | - | - |
 | vector_rag_llm | 0.1111 | 0.1136 | 0.1169 | 0.1111 | 0.1212 | 0.1159 | 0.0 | 1.0 |
-| cypher_llm | 0.197 | 0.2424 | 0.2121 | 0.7 | 0.2121 | 0.3256 | 0.0 | 1.0 |
-| hybrid_graphrag_llm | 0.1642 | 0.5152 | 0.2644 | 0.2429 | 0.5152 | 0.3301 | 0.125 | 1.0 |
+| cypher_llm | 0.2788 | 0.2348 | 0.2333 | 0.6667 | 0.2424 | 0.3556 | 0.0 | 1.0 |
+| hybrid_graphrag_llm | 0.1821 | 0.6364 | 0.2995 | 0.25 | 0.6061 | 0.354 | 0.25 | 1.0 |
 
 ## Claim-level faithfulness (Phase 3C, heuristic)
 
 | Method | cited_claim_rate | unknown_citation_rate | high_risk_claim_rate | abstention_claim_rate |
 |---|---|---|---|---|
-| cypher_only_retrieval | 0.0 | 0.0 | 0.0 | 0.375 |
+| cypher_only_retrieval | 0.0 | 0.0 | 0.0 | 0.2917 |
 | vector_only_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
 | hybrid_graphrag_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
 | llm_only | 0.0 | 0.0 | 0.0 | 0.6667 |
 | vector_rag_llm | 0.5 | 0.0 | 0.0 | 0.0 |
-| cypher_llm | 0.125 | 0.0 | 0.0 | 0.5 |
-| hybrid_graphrag_llm | 0.5347 | 0.0 | 0.0 | 0.1666 |
+| cypher_llm | 0.1667 | 0.0 | 0.0 | 0.4445 |
+| hybrid_graphrag_llm | 0.5764 | 0.0 | 0.0 | 0.1389 |
 
 ## Abstention and confidence (RQ4)
 
 | Method | abstention_rate | correct_abstention_rate | false_abstention_rate | over_answer_rate | answer_coverage_rate | mean_confidence | decisions |
 |---|---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.75 | - | 0.75 | - | 0.25 | - | - |
+| cypher_only_retrieval | 0.5833 | - | 0.5833 | - | 0.4167 | - | - |
 | vector_only_retrieval | 0.0 | - | 0.0 | - | 1.0 | - | - |
-| hybrid_graphrag_retrieval | 0.5 | - | 0.5 | - | 0.5 | 0.5947 | a:6 p:0 i:6 |
+| hybrid_graphrag_retrieval | 0.4167 | - | 0.4167 | - | 0.5833 | 0.6781 | a:7 p:0 i:5 |
 | llm_only | 1.0 | - | 1.0 | - | 0.0 | - | - |
 | vector_rag_llm | 0.0 | - | 0.0 | - | 1.0 | - | - |
-| cypher_llm | 0.75 | - | 0.75 | - | 0.25 | - | - |
-| hybrid_graphrag_llm | 0.5 | - | 0.5 | - | 0.5 | 0.5947 | a:6 p:0 i:6 |
+| cypher_llm | 0.6667 | - | 0.6667 | - | 0.3333 | - | - |
+| hybrid_graphrag_llm | 0.4167 | - | 0.4167 | - | 0.5833 | 0.6781 | a:7 p:0 i:5 |
 
 ## Modality-specific evidence quality (Phase 4B-0)
 
@@ -54,13 +54,13 @@ End-to-end precision/recall (above) can penalize a modality for evidence categor
 
 | Method | vector_chunk_precision | vector_chunk_recall | graph_entity_precision | graph_entity_recall | reasoning_path_precision | reasoning_path_recall |
 |---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.0 | 0.0 | 0.197 | 0.2727 | 0.0 | 0.0 |
+| cypher_only_retrieval | 0.0 | 0.0 | 0.2788 | 0.303 | 0.0 | 0.0 |
 | vector_only_retrieval | 0.1111 | 0.5714 | 0.0 | 0.0 | 0.0 | 0.0 |
-| hybrid_graphrag_retrieval | 0.1111 | 0.5714 | 0.2238 | 0.5 | 0.037 | 0.125 |
+| hybrid_graphrag_retrieval | 0.1111 | 0.5714 | 0.2485 | 0.6364 | 0.0433 | 0.25 |
 | llm_only | - | - | - | - | - | - |
 | vector_rag_llm | 0.1111 | 0.5714 | 0.0 | 0.0 | 0.0 | 0.0 |
-| cypher_llm | 0.0 | 0.0 | 0.197 | 0.2727 | 0.0 | 0.0 |
-| hybrid_graphrag_llm | 0.1111 | 0.5714 | 0.2238 | 0.5 | 0.037 | 0.125 |
+| cypher_llm | 0.0 | 0.0 | 0.2788 | 0.303 | 0.0 | 0.0 |
+| hybrid_graphrag_llm | 0.1111 | 0.5714 | 0.2485 | 0.6364 | 0.0433 | 0.25 |
 
 ## Expected hallucination risk notes
 

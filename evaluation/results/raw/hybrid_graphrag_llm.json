@@ -25,7 +25,20 @@
           "anchored_entities": {
             "rooms": [],
             "requirements": [],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "What compliance defect does this unit contain?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
@@ -99,30 +112,51 @@
       "result": {
         "question": "Does the private sleeping area satisfy the encoded spatial rules?",
         "method": "hybrid_graphrag_llm",
-        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5], the cited entities and their properties determine the answer. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5] [G6] [G7], the cited entities and their properties determine the answer. The reasoning path [P1] [P2] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
         "retrieval_context": {
           "question": "Does the private sleeping area satisfy the encoded spatial rules?",
           "layout_id": "layout_valid_compact",
           "answer_type": "hybrid_graphrag_retrieval",
           "answer": "Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06); 4.3.1 (CHUNK_04).",
           "retrieval_confidence": {
-            "score": 0.8,
+            "score": 1.0,
             "components": {
               "vector_score": 1.0,
               "graph_evidence_score": 1.0,
-              "reasoning_path_score": 0.0,
+              "reasoning_path_score": 1.0,
               "question_entity_match_score": 1.0
             },
             "decision": "answer"
           },
           "anchored_entities": {
-            "rooms": [],
+            "rooms": [
+              "Bedroom"
+            ],
             "requirements": [
               "REQ1",
               "REQ3",
               "REQ_PRIVACY"
             ],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+              "detected_room_types": [
+                "bedroom"
+              ],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [
+                  "Bedroom"
+                ],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {
+                "bedroom": "private sleeping area"
+              },
+              "confidence": 0.65
+            }
           },
           "vector_context": [
             {
@@ -189,11 +223,48 @@
                 "code": "SAMPLE-CODE 4.4.1",
                 "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
               }
+            },
+            {
+              "node_label": "Room",
+              "id": "L1_R4",
+              "properties": {
+                "area_m2": 10.0,
+                "name": "Bedroom",
+                "door_width_m": 0.9,
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L1_R2",
+              "properties": {
+                "area_m2": 20.0,
+                "name": "Living Room",
+                "type": "living"
+              }
             }
           ],
-          "reasoning_paths": [],
+          "reasoning_paths": [
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L1_R4",
+                "ADJACENT_TO",
+                "Room:L1_R2"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L1_R4",
+                "CONNECTED_TO",
+                "Room:L1_R2"
+              ]
+            }
+          ],
           "cypher_used": [
-            "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+            "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+            "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
           ],
           "limitations": [
             "This phase performs retrieval and deterministic evidence fusion only.",
@@ -244,6 +315,32 @@
             "type": "graph_node",
             "node_label": "RegulationClause",
             "id": "CL_PRIVACY"
+          },
+          "G6": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L1_R4"
+          },
+          "G7": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L1_R2"
+          },
+          "P1": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L1_R4",
+              "ADJACENT_TO",
+              "Room:L1_R2"
+            ]
+          },
+          "P2": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L1_R4",
+              "CONNECTED_TO",
+              "Room:L1_R2"
+            ]
           }
         },
         "provider": "mock",
@@ -255,6 +352,10 @@
             "G3",
             "G4",
             "G5",
+            "G6",
+            "G7",
+            "P1",
+            "P2",
             "V1",
             "V2",
             "V3"
@@ -275,26 +376,51 @@
       "result": {
         "question": "Is the cooking space properly integrated with the main day zone?",
         "method": "hybrid_graphrag_llm",
-        "generated_answer": "The available graph and document evidence is insufficient to answer this question reliably; I cannot verify the requested facts. Only weakly related regulation text was retrieved ([V1] [V2] [V3]). (Mock provider: abstention template.)",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5] [G6] [G7] [G8], the cited entities and their properties determine the answer. The reasoning path [P1] [P2] [P3] [P4] [P5] [P6] [P7] [P8] [P9] [P10] [P11] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
         "retrieval_context": {
           "question": "Is the cooking space properly integrated with the main day zone?",
           "layout_id": "layout_invalid_kitchen_adjacency",
-          "answer_type": "insufficient_evidence",
-          "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+          "answer_type": "hybrid_graphrag_retrieval",
+          "answer": "Retrieved regulation context: 4.2.2 (CHUNK_02); 4.3.1 (CHUNK_04); 4.3.2 (CHUNK_05).",
           "retrieval_confidence": {
-            "score": 0.2867,
+            "score": 0.9867,
             "components": {
               "vector_score": 0.9557,
-              "graph_evidence_score": 0.0,
-              "reasoning_path_score": 0.0,
-              "question_entity_match_score": 0.0
+              "graph_evidence_score": 1.0,
+              "reasoning_path_score": 1.0,
+              "question_entity_match_score": 1.0
             },
-            "decision": "insufficient_evidence"
+            "decision": "answer"
           },
           "anchored_entities": {
-            "rooms": [],
+            "rooms": [
+              "Kitchen",
+              "Living Room"
+            ],
             "requirements": [],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Is the cooking space properly integrated with the main day zone?",
+              "detected_room_types": [
+                "kitchen",
+                "living"
+              ],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [
+                  "Kitchen",
+                  "Living Room"
+                ],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {
+                "kitchen": "cooking space",
+                "living": "main day zone"
+              },
+              "confidence": 0.8
+            }
           },
           "vector_context": [
             {
@@ -316,12 +442,181 @@
               "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
             }
           ],
-          "graph_evidence": [],
-          "reasoning_paths": [],
-          "cypher_used": [],
+          "graph_evidence": [
+            {
+              "node_label": "Room",
+              "id": "L3_R3",
+              "properties": {
+                "area_m2": 10.0,
+                "name": "Kitchen",
+                "type": "kitchen"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L3_R1",
+              "properties": {
+                "area_m2": 5.0,
+                "name": "Entrance",
+                "type": "entrance"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ2",
+              "properties": {
+                "applies_to": "kitchen",
+                "name": "KitchenAdjacentLiving",
+                "description": "The kitchen should be adjacent to the living room."
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_KITCHEN",
+              "properties": {
+                "code": "SAMPLE-CODE 4.2.2",
+                "text": "The kitchen shall be directly adjacent to, or openly connected with, the living or dining area."
+              }
+            },
+            {
+              "node_label": "Violation",
+              "id": "VIOL_L3_R3",
+              "properties": {
+                "observed_value": "not adjacent to living room",
+                "expected_value": "adjacent to living/dining area",
+                "type": "kitchen_adjacency",
+                "explanation": "Kitchen L3_R3 has no ADJACENT_TO or CONNECTED_TO edge to Living Room L3_R2 \u2014 the kitchen is isolated next to the entrance instead."
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L3_R2",
+              "properties": {
+                "area_m2": 21.0,
+                "name": "Living Room",
+                "type": "living"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L3_R5",
+              "properties": {
+                "area_m2": 5.0,
+                "name": "Bathroom",
+                "type": "bathroom"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L3_R4",
+              "properties": {
+                "area_m2": 11.0,
+                "name": "Bedroom",
+                "type": "bedroom"
+              }
+            }
+          ],
+          "reasoning_paths": [
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L3_R3",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L3_R3",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ]
+            },
+            {
+              "path_type": "room_violation_requirement_clause",
+              "path": [
+                "Room:L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_KITCHEN"
+              ]
+            },
+            {
+              "path_type": "causal_violation_evidence",
+              "path": [
+                "Room:L3_R3",
+                "HAS_VIOLATION",
+                "Violation:VIOL_L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2"
+              ]
+            },
+            {
+              "path_type": "violation_causal_fact",
+              "path": [
+                "Violation:VIOL_L3_R3",
+                "SUPPORTED_BY_FACT",
+                "Room:L3_R2"
+              ]
+            },
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R5"
+              ]
+            },
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R4"
+              ]
+            },
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R5"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R4"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ]
+            }
+          ],
+          "cypher_used": [
+            "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+          ],
           "limitations": [
-            "The system abstained: retrieval confidence 0.2867 is below the abstention threshold.",
-            "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
+            "This phase performs retrieval and deterministic evidence fusion only.",
+            "No LLM answer generation is used yet.",
+            "The answer template is deterministic."
           ]
         },
         "citations": {
@@ -342,12 +637,163 @@
             "chunk_id": "CHUNK_05",
             "section": "4.3.2",
             "score": 0.637
+          },
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R3"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R1"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ2"
+          },
+          "G4": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_KITCHEN"
+          },
+          "G5": {
+            "type": "graph_node",
+            "node_label": "Violation",
+            "id": "VIOL_L3_R3"
+          },
+          "G6": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R2"
+          },
+          "G7": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R5"
+          },
+          "G8": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R4"
+          },
+          "P1": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R3",
+              "ADJACENT_TO",
+              "Room:L3_R1"
+            ]
+          },
+          "P2": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R3",
+              "CONNECTED_TO",
+              "Room:L3_R1"
+            ]
+          },
+          "P3": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R3",
+              "VIOLATES",
+              "Requirement:REQ2",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_KITCHEN"
+            ]
+          },
+          "P4": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R3",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L3_R3",
+              "VIOLATES",
+              "Requirement:REQ2"
+            ]
+          },
+          "P5": {
+            "type": "reasoning_path",
+            "path": [
+              "Violation:VIOL_L3_R3",
+              "SUPPORTED_BY_FACT",
+              "Room:L3_R2"
+            ]
+          },
+          "P6": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R5"
+            ]
+          },
+          "P7": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R4"
+            ]
+          },
+          "P8": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R1"
+            ]
+          },
+          "P9": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R5"
+            ]
+          },
+          "P10": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R4"
+            ]
+          },
+          "P11": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R1"
+            ]
           }
         },
         "provider": "mock",
         "faithfulness_checks": {
           "has_citations": true,
           "cited_ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "P1",
+            "P10",
+            "P11",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8",
+            "P9",
             "V1",
             "V2",
             "V3"
@@ -357,10 +803,10 @@
           "notes": []
         },
         "limitations": [
-          "Retrieval abstained (confidence below threshold); the LLM was instructed not to answer.",
-          "Weak vector chunks are cited only as what was retrieved."
+          "Answer quality depends on retrieval coverage (keyword anchoring).",
+          "Mock provider by default; real-LLM results pending (Phase 3)."
         ],
-        "abstained": true
+        "abstained": false
       }
     },
     {
@@ -387,7 +833,20 @@
           "anchored_entities": {
             "rooms": [],
             "requirements": [],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Which encoded rule makes this candidate fail?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
@@ -482,7 +941,20 @@
             "requirements": [],
             "topics": [
               "invalid"
-            ]
+            ],
+            "entity_linking": {
+              "question": "Can the system justify this candidate's invalid label?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
@@ -712,13 +1184,34 @@
             "decision": "answer"
           },
           "anchored_entities": {
-            "rooms": [],
+            "rooms": [
+              "door"
+            ],
             "requirements": [
               "REQ3",
               "REQ_DOOR_WIDTH",
               "REQ_PRIVACY"
             ],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Is the access route acceptable under the encoded door-width requirement?",
+              "detected_room_types": [
+                "door"
+              ],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [
+                  "door"
+                ],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {
+                "door": "door"
+              },
+              "confidence": 0.65
+            }
           },
           "vector_context": [
             {
@@ -838,7 +1331,8 @@
             }
           ],
           "cypher_used": [
-            "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+            "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+            "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
           ],
           "limitations": [
             "This phase performs retrieval and deterministic evidence fusion only.",
@@ -982,7 +1476,20 @@
           "anchored_entities": {
             "rooms": [],
             "requirements": [],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Does the apartment pass all currently encoded checks?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
@@ -1075,7 +1582,20 @@
           "anchored_entities": {
             "rooms": [],
             "requirements": [],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Which graph path explains the failed compliance decision?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
@@ -1149,29 +1669,55 @@
       "result": {
         "question": "Is there evidence for a privacy problem near the entry?",
         "method": "hybrid_graphrag_llm",
-        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5], the cited entities and their properties determine the answer. The reasoning path [P1] [P2] [P3] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5] [G6], the cited entities and their properties determine the answer. The reasoning path [P1] [P2] [P3] [P4] [P5] [P6] [P7] connects the affected element to the violated requirement and its clause. The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
         "retrieval_context": {
           "question": "Is there evidence for a privacy problem near the entry?",
           "layout_id": "layout_invalid_privacy",
           "answer_type": "hybrid_graphrag_retrieval",
           "answer": "The graph confirms that Bedroom (area 10.5 m2) violates BedroomPrivacySeparation (threshold None m2). Supported by SAMPLE-CODE 4.4.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.4.2 (CHUNK_07); 4.3.2 (CHUNK_05).",
           "retrieval_confidence": {
-            "score": 0.8951,
+            "score": 0.9951,
             "components": {
               "vector_score": 0.9836,
               "graph_evidence_score": 1.0,
               "reasoning_path_score": 1.0,
-              "question_entity_match_score": 0.5
+              "question_entity_match_score": 1.0
             },
             "decision": "answer"
           },
           "anchored_entities": {
-            "rooms": [],
+            "rooms": [
+              "Entrance"
+            ],
             "requirements": [],
             "topics": [
               "privacy",
               "evidence"
-            ]
+            ],
+            "entity_linking": {
+              "question": "Is there evidence for a privacy problem near the entry?",
+              "detected_room_types": [
+                "entrance"
+              ],
+              "detected_requirement_topics": [
+                "privacy"
+              ],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [
+                  "Entrance"
+                ],
+                "requirement_topics": [
+                  "privacy"
+                ],
+                "spatial_relations": []
+              },
+              "match_source": {
+                "entrance": "entry",
+                "privacy": "privacy"
+              },
+              "confidence": 0.8
+            }
           },
           "vector_context": [
             {
@@ -1238,6 +1784,15 @@
                 "name": "Entrance",
                 "type": "entrance"
               }
+            },
+            {
+              "node_label": "Room",
+              "id": "L5_R2",
+              "properties": {
+                "area_m2": 19.0,
+                "name": "Living Room",
+                "type": "living"
+              }
             }
           ],
           "reasoning_paths": [
@@ -1268,10 +1823,43 @@
                 "SUPPORTED_BY_FACT",
                 "Room:L5_R1"
               ]
+            },
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L5_R1",
+                "ADJACENT_TO",
+                "Room:L5_R2"
+              ]
+            },
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L5_R1",
+                "ADJACENT_TO",
+                "Room:L5_R4"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L5_R1",
+                "CONNECTED_TO",
+                "Room:L5_R2"
+              ]
+            },
+            {
+              "path_type": "room_connectivity",
+              "path": [
+                "Room:L5_R1",
+                "CONNECTED_TO",
+                "Room:L5_R4"
+              ]
             }
           ],
           "cypher_used": [
-            "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+            "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+            "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
           ],
           "limitations": [
             "This phase performs retrieval and deterministic evidence fusion only.",
@@ -1323,6 +1911,11 @@
             "node_label": "Room",
             "id": "L5_R1"
           },
+          "G6": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L5_R2"
+          },
           "P1": {
             "type": "reasoning_path",
             "path": [
@@ -1350,6 +1943,38 @@
               "SUPPORTED_BY_FACT",
               "Room:L5_R1"
             ]
+          },
+          "P4": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L5_R1",
+              "ADJACENT_TO",
+              "Room:L5_R2"
+            ]
+          },
+          "P5": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L5_R1",
+              "ADJACENT_TO",
+              "Room:L5_R4"
+            ]
+          },
+          "P6": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L5_R1",
+              "CONNECTED_TO",
+              "Room:L5_R2"
+            ]
+          },
+          "P7": {
+            "type": "reasoning_path",
+            "path": [
+              "Room:L5_R1",
+              "CONNECTED_TO",
+              "Room:L5_R4"
+            ]
           }
         },
         "provider": "mock",
@@ -1361,9 +1986,14 @@
             "G3",
             "G4",
             "G5",
+            "G6",
             "P1",
             "P2",
             "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
             "V1",
             "V2",
             "V3"
@@ -1403,7 +2033,20 @@
           "anchored_entities": {
             "rooms": [],
             "requirements": [],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "What rule is violated, if any?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
@@ -1495,14 +2138,42 @@
           },
           "anchored_entities": {
             "rooms": [
-              "Bedroom"
+              "Bedroom",
+              "door"
             ],
             "requirements": [
               "REQ3",
               "REQ_DOOR_WIDTH",
               "REQ_PRIVACY"
             ],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "What accessibility rule fails for the bedroom's door?",
+              "detected_room_types": [
+                "bedroom",
+                "door"
+              ],
+              "detected_requirement_topics": [
+                "accessibility"
+              ],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [
+                  "Bedroom",
+                  "door"
+                ],
+                "requirement_topics": [
+                  "accessibility"
+                ],
+                "spatial_relations": []
+              },
+              "match_source": {
+                "bedroom": "bedroom",
+                "door": "door",
+                "accessibility": "accessibility"
+              },
+              "confidence": 0.95
+            }
           },
           "vector_context": [
             {
@@ -1852,7 +2523,20 @@
             "requirements": [
               "REQ2"
             ],
-            "topics": []
+            "topics": [],
+            "entity_linking": {
+              "question": "Does this floor plan meet the requirement that cooking and living spaces connect?",
+              "detected_room_types": [],
+              "detected_requirement_topics": [],
+              "detected_spatial_relations": [],
+              "normalized_terms": {
+                "room_types": [],
+                "requirement_topics": [],
+                "spatial_relations": []
+              },
+              "match_source": {},
+              "confidence": 0.0
+            }
           },
           "vector_context": [
             {
