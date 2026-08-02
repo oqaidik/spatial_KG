@@ -1,0 +1,251 @@
+{
+  "method": "cypher_only_retrieval",
+  "split": "stress",
+  "generated_at_utc": "2026-08-02T11:12:02.668542+00:00",
+  "outputs": [
+    {
+      "question_id": "Q061",
+      "result": {
+        "answer_type": "violation_explanation",
+        "layout_id": "layout_invalid_bedroom_area",
+        "answer": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "R4",
+            "properties": {
+              "area_m2": 7.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ1",
+            "properties": {
+              "unit": "m2",
+              "applies_to": "bedroom",
+              "name": "MinBedroomArea",
+              "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+              "threshold": 9.0
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL1",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.1",
+              "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+        "question": "What makes this apartment non-compliant?"
+      }
+    },
+    {
+      "question_id": "Q062",
+      "result": {
+        "answer_type": "violation_explanation",
+        "layout_id": "layout_invalid_privacy",
+        "answer": "The layout is invalid because: Bedroom (area 10.5 m2) violates BedroomPrivacySeparation: Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L5_R4",
+            "properties": {
+              "area_m2": 10.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY",
+            "properties": {
+              "applies_to": "bedroom",
+              "name": "BedroomPrivacySeparation",
+              "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.1",
+              "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+        "question": "Which spatial rule is broken here?"
+      }
+    },
+    {
+      "question_id": "Q063",
+      "result": {
+        "answer_type": "adjacency_check",
+        "layout_id": "layout_invalid_kitchen_adjacency",
+        "answer": "No, Kitchen does not connect to Living Room.",
+        "adjacent": false,
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L3_R3",
+            "properties": {
+              "area_m2": 10.0,
+              "name": "Kitchen",
+              "type": "kitchen"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R2",
+            "properties": {
+              "area_m2": 21.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)\nWHERE toLower(r.name) CONTAINS toLower($room_word)\n   OR toLower(r.type) CONTAINS toLower($room_word)\nRETURN r AS room\nMATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(a:Room),\n      (lc)-[:CONTAINS]->(b:Room)\nWHERE toLower(a.name) CONTAINS toLower($room_a)\n  AND toLower(b.name) CONTAINS toLower($room_b)\nOPTIONAL MATCH (a)-[rel:ADJACENT_TO]-(b)\nRETURN a AS room_a, b AS room_b, rel IS NOT NULL AS adjacent",
+        "question": "Does the cooking area connect to the main living zone?"
+      }
+    },
+    {
+      "question_id": "Q064",
+      "result": {
+        "answer_type": "violation_explanation",
+        "layout_id": "layout_valid_compact",
+        "answer": "No violations found; the layout appears valid.",
+        "evidence": [],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+        "question": "Is there any compliance problem, or is the layout acceptable?"
+      }
+    },
+    {
+      "question_id": "Q065",
+      "result": {
+        "answer_type": "violation_evidence",
+        "layout_id": "layout_invalid_bedroom_area",
+        "answer": "Bedroom violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2. Causal evidence: Bedroom floor area (7.5 m2) is below the 9.0 m2 minimum required for a habitable sleeping room. (observed: 7.5 m2, expected: >= 9.0 m2)",
+        "evidence_path": "(Room Bedroom)-[:VIOLATES]->(Requirement MinBedroomArea)-[:SUPPORTED_BY]->(RegulationClause SAMPLE-CODE 4.2.1) | causal evidence: (Room Bedroom)-[:HAS_VIOLATION]->(Violation VIOL_R4)-[:VIOLATES]->(Requirement MinBedroomArea); (Violation VIOL_R4)-[:SUPPORTED_BY_FACT]->(Room Bedroom)",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "R4",
+            "properties": {
+              "area_m2": 7.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ1",
+            "properties": {
+              "unit": "m2",
+              "applies_to": "bedroom",
+              "name": "MinBedroomArea",
+              "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+              "threshold": 9.0
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL1",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.1",
+              "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_R4",
+            "properties": {
+              "observed_value": "7.5 m2",
+              "expected_value": ">= 9.0 m2",
+              "type": "minimum_bedroom_area",
+              "explanation": "Bedroom floor area (7.5 m2) is below the 9.0 m2 minimum required for a habitable sleeping room."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "R4",
+            "properties": {
+              "area_m2": 7.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nWHERE $room_id IS NULL OR r.id = $room_id\n   OR toLower(r.name) CONTAINS toLower($room_id)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nOPTIONAL MATCH (r)-[:HAS_VIOLATION]->(v:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (v)-[:SUPPORTED_BY_FACT]->(fact:Room)\nRETURN r AS room, q AS requirement, c AS clause, v AS violation, fact AS causal_fact",
+        "question": "Show the evidence path for the failed requirement."
+      }
+    },
+    {
+      "question_id": "Q066",
+      "result": {
+        "answer_type": "adjacency_check",
+        "layout_id": "layout_invalid_bedroom_area",
+        "answer": "No, kitchen not is not adjacent to living room.",
+        "adjacent": false,
+        "evidence": [],
+        "cypher_used": "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(a:Room),\n      (lc)-[:CONTAINS]->(b:Room)\nWHERE toLower(a.name) CONTAINS toLower($room_a)\n  AND toLower(b.name) CONTAINS toLower($room_b)\nOPTIONAL MATCH (a)-[rel:ADJACENT_TO]-(b)\nRETURN a AS room_a, b AS room_b, rel IS NOT NULL AS adjacent",
+        "question": "Is the kitchen not adjacent to the living room?"
+      }
+    },
+    {
+      "question_id": "Q067",
+      "result": {
+        "answer_type": "unsupported",
+        "layout_id": "layout_invalid_bedroom_area",
+        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
+        "evidence": [],
+        "cypher_used": null,
+        "question": "What is the acoustic insulation rating of the walls between the bedroom and living room?"
+      }
+    },
+    {
+      "question_id": "Q068",
+      "result": {
+        "answer_type": "violation_explanation",
+        "layout_id": "layout_accessibility_issue",
+        "answer": "The layout is invalid because: Bedroom (area 11.5 m2) violates MinDoorWidth: Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L6_R4",
+            "properties": {
+              "area_m2": 11.5,
+              "name": "Bedroom",
+              "door_width_m": 0.7,
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH",
+            "properties": {
+              "unit": "m",
+              "applies_to": "door",
+              "name": "MinDoorWidth",
+              "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+              "threshold": 0.8
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.2",
+              "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+        "question": "Is everything fine with this apartment?"
+      }
+    }
+  ]
+}

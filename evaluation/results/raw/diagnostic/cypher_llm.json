@@ -1,0 +1,954 @@
+{
+  "method": "cypher_llm",
+  "split": "diagnostic",
+  "generated_at_utc": "2026-08-02T11:12:48.935123+00:00",
+  "outputs": [
+    {
+      "question_id": "Q069",
+      "result": {
+        "question": "What compliance defect does this unit contain?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_invalid_bedroom_area",
+          "answer": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "R4",
+              "properties": {
+                "area_m2": 7.5,
+                "name": "Bedroom",
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ1",
+              "properties": {
+                "unit": "m2",
+                "applies_to": "bedroom",
+                "name": "MinBedroomArea",
+                "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+                "threshold": 9.0
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL1",
+              "properties": {
+                "code": "SAMPLE-CODE 4.2.1",
+                "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "What compliance defect does this unit contain?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "R4"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ1"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL1"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q070",
+      "result": {
+        "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4] [G5], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "compliance_check",
+          "layout_id": "layout_valid_compact",
+          "answer": "Bedroom: satisfies MinBedroomArea (observed 10.0 m2 >= 9.0 m2 minimum, no violation edge recorded); has no recorded VIOLATES edge for BedroomPrivacySeparation, but a numeric threshold/observed-value fact is not available to positively confirm compliance.",
+          "checks": [
+            {
+              "requirement": "MinBedroomArea",
+              "requirement_id": "REQ1",
+              "status": "passes",
+              "observed_area_m2": 10.0,
+              "threshold": 9.0,
+              "unit": "m2"
+            },
+            {
+              "requirement": "BedroomPrivacySeparation",
+              "requirement_id": "REQ_PRIVACY",
+              "status": "no_violation_edge_recorded",
+              "observed_area_m2": 10.0,
+              "threshold": null,
+              "unit": null
+            }
+          ],
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L1_R4",
+              "properties": {
+                "area_m2": 10.0,
+                "name": "Bedroom",
+                "door_width_m": 0.9,
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ1",
+              "properties": {
+                "unit": "m2",
+                "applies_to": "bedroom",
+                "name": "MinBedroomArea",
+                "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+                "threshold": 9.0
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL1",
+              "properties": {
+                "code": "SAMPLE-CODE 4.2.1",
+                "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ_PRIVACY",
+              "properties": {
+                "applies_to": "bedroom",
+                "name": "BedroomPrivacySeparation",
+                "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_PRIVACY",
+              "properties": {
+                "code": "SAMPLE-CODE 4.4.1",
+                "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)\nWHERE toLower(r.name) CONTAINS toLower($room_word)\n   OR toLower(r.type) CONTAINS toLower($room_word)\nRETURN r AS room\nMATCH (q:Requirement)\nWHERE q.applies_to IS NOT NULL AND toLower($room_type) CONTAINS toLower(q.applies_to)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN q AS requirement, c AS clause\nMATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room {id: $room_id})\nOPTIONAL MATCH (r)-[:VIOLATES]->(q:Requirement {id: $requirement_id})\nOPTIONAL MATCH (r)-[:HAS_VIOLATION]->(v:Violation)-[:VIOLATES]->(q)\nRETURN q IS NOT NULL AS violates, v AS violation",
+          "question": "Does the private sleeping area satisfy the encoded spatial rules?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L1_R4"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ1"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL1"
+          },
+          "G4": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY"
+          },
+          "G5": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q071",
+      "result": {
+        "question": "Is the cooking space properly integrated with the main day zone?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "adjacency_check",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "answer": "No, Kitchen does not connect to Living Room.",
+          "adjacent": false,
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L3_R3",
+              "properties": {
+                "area_m2": 10.0,
+                "name": "Kitchen",
+                "type": "kitchen"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L3_R2",
+              "properties": {
+                "area_m2": 21.0,
+                "name": "Living Room",
+                "type": "living"
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)\nWHERE toLower(r.name) CONTAINS toLower($room_word)\n   OR toLower(r.type) CONTAINS toLower($room_word)\nRETURN r AS room\nMATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(a:Room),\n      (lc)-[:CONTAINS]->(b:Room)\nWHERE toLower(a.name) CONTAINS toLower($room_a)\n  AND toLower(b.name) CONTAINS toLower($room_b)\nOPTIONAL MATCH (a)-[rel:ADJACENT_TO]-(b)\nRETURN a AS room_a, b AS room_b, rel IS NOT NULL AS adjacent",
+          "question": "Is the cooking space properly integrated with the main day zone?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R3"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R2"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q072",
+      "result": {
+        "question": "Which encoded rule makes this candidate fail?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_invalid_bathroom_plumbing",
+          "answer": "The layout is invalid because: Bathroom (area 4.5 m2) violates WetRoomGrouping: Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L4_R5",
+              "properties": {
+                "area_m2": 4.5,
+                "name": "Bathroom",
+                "type": "bathroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ_WETROOM",
+              "properties": {
+                "applies_to": "bathroom",
+                "name": "WetRoomGrouping",
+                "description": "Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone."
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_WETROOM",
+              "properties": {
+                "code": "SAMPLE-CODE 4.5.3",
+                "text": "Wet rooms should be grouped horizontally and stacked vertically to consolidate service shafts."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "Which encoded rule makes this candidate fail?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L4_R5"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ_WETROOM"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_WETROOM"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q073",
+      "result": {
+        "question": "Can the system justify this candidate's invalid label?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_invalid_privacy",
+          "answer": "The layout is invalid because: Bedroom (area 10.5 m2) violates BedroomPrivacySeparation: Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L5_R4",
+              "properties": {
+                "area_m2": 10.5,
+                "name": "Bedroom",
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ_PRIVACY",
+              "properties": {
+                "applies_to": "bedroom",
+                "name": "BedroomPrivacySeparation",
+                "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_PRIVACY",
+              "properties": {
+                "code": "SAMPLE-CODE 4.4.1",
+                "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "Can the system justify this candidate's invalid label?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L5_R4"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q074",
+      "result": {
+        "question": "Is the access route acceptable under the encoded door-width requirement?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_accessibility_issue",
+          "answer": "The layout is invalid because: Bedroom (area 11.5 m2) violates MinDoorWidth: Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L6_R4",
+              "properties": {
+                "area_m2": 11.5,
+                "name": "Bedroom",
+                "door_width_m": 0.7,
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ_DOOR_WIDTH",
+              "properties": {
+                "unit": "m",
+                "applies_to": "door",
+                "name": "MinDoorWidth",
+                "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+                "threshold": 0.8
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_DOOR",
+              "properties": {
+                "code": "SAMPLE-CODE 4.4.2",
+                "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "Is the access route acceptable under the encoded door-width requirement?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L6_R4"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q075",
+      "result": {
+        "question": "Does the apartment pass all currently encoded checks?",
+        "method": "cypher_llm",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_valid_compact",
+          "answer": "No violations found; the layout appears valid.",
+          "evidence": [],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "Does the apartment pass all currently encoded checks?"
+        },
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q076",
+      "result": {
+        "question": "Which graph path explains the failed compliance decision?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_invalid_bathroom_plumbing",
+          "answer": "The layout is invalid because: Bathroom (area 4.5 m2) violates WetRoomGrouping: Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L4_R5",
+              "properties": {
+                "area_m2": 4.5,
+                "name": "Bathroom",
+                "type": "bathroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ_WETROOM",
+              "properties": {
+                "applies_to": "bathroom",
+                "name": "WetRoomGrouping",
+                "description": "Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone."
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_WETROOM",
+              "properties": {
+                "code": "SAMPLE-CODE 4.5.3",
+                "text": "Wet rooms should be grouped horizontally and stacked vertically to consolidate service shafts."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "Which graph path explains the failed compliance decision?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L4_R5"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ_WETROOM"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_WETROOM"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q077",
+      "result": {
+        "question": "Is there evidence for a privacy problem near the entry?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "adjacency_evidence",
+          "layout_id": "layout_invalid_privacy",
+          "answer": "Entrance is adjacent to: Living Room, Bedroom.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L5_R1",
+              "properties": {
+                "area_m2": 4.5,
+                "name": "Entrance",
+                "type": "entrance"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L5_R2",
+              "properties": {
+                "area_m2": 19.0,
+                "name": "Living Room",
+                "type": "living"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L5_R4",
+              "properties": {
+                "area_m2": 10.5,
+                "name": "Bedroom",
+                "type": "bedroom"
+              }
+            }
+          ],
+          "reasoning_paths": [
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L5_R1",
+                "ADJACENT_TO",
+                "Room:L5_R2"
+              ]
+            },
+            {
+              "path_type": "room_adjacency",
+              "path": [
+                "Room:L5_R1",
+                "ADJACENT_TO",
+                "Room:L5_R4"
+              ]
+            }
+          ],
+          "cypher_used": "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)\nWHERE toLower(r.name) CONTAINS toLower($room_word)\n   OR toLower(r.type) CONTAINS toLower($room_word)\nMATCH (r)-[:ADJACENT_TO]-(n:Room)<-[:CONTAINS]-(lc)\nRETURN r AS room, collect(DISTINCT n) AS neighbors",
+          "question": "Is there evidence for a privacy problem near the entry?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L5_R1"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L5_R2"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L5_R4"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q078",
+      "result": {
+        "question": "What rule is violated, if any?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_invalid_bedroom_area",
+          "answer": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "R4",
+              "properties": {
+                "area_m2": 7.5,
+                "name": "Bedroom",
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ1",
+              "properties": {
+                "unit": "m2",
+                "applies_to": "bedroom",
+                "name": "MinBedroomArea",
+                "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+                "threshold": 9.0
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL1",
+              "properties": {
+                "code": "SAMPLE-CODE 4.2.1",
+                "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "What rule is violated, if any?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "R4"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ1"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL1"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q079",
+      "result": {
+        "question": "What accessibility rule fails for the bedroom's door?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "violation_explanation",
+          "layout_id": "layout_accessibility_issue",
+          "answer": "The layout is invalid because: Bedroom (area 11.5 m2) violates MinDoorWidth: Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L6_R4",
+              "properties": {
+                "area_m2": 11.5,
+                "name": "Bedroom",
+                "door_width_m": 0.7,
+                "type": "bedroom"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ_DOOR_WIDTH",
+              "properties": {
+                "unit": "m",
+                "applies_to": "door",
+                "name": "MinDoorWidth",
+                "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+                "threshold": 0.8
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_DOOR",
+              "properties": {
+                "code": "SAMPLE-CODE 4.4.2",
+                "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
+          "question": "What accessibility rule fails for the bedroom's door?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L6_R4"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "Q080",
+      "result": {
+        "question": "Does this floor plan meet the requirement that cooking and living spaces connect?",
+        "method": "cypher_llm",
+        "generated_answer": "Based on the graph evidence [G1] [G2] [G3] [G4], the cited entities and their properties determine the answer. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "answer_type": "adjacency_check",
+          "layout_id": "layout_invalid_kitchen_adjacency",
+          "answer": "No, Kitchen does not connect to Living Room.",
+          "adjacent": false,
+          "evidence": [
+            {
+              "node_label": "Room",
+              "id": "L3_R3",
+              "properties": {
+                "area_m2": 10.0,
+                "name": "Kitchen",
+                "type": "kitchen"
+              }
+            },
+            {
+              "node_label": "Room",
+              "id": "L3_R2",
+              "properties": {
+                "area_m2": 21.0,
+                "name": "Living Room",
+                "type": "living"
+              }
+            },
+            {
+              "node_label": "Requirement",
+              "id": "REQ2",
+              "properties": {
+                "applies_to": "kitchen",
+                "name": "KitchenAdjacentLiving",
+                "description": "The kitchen should be adjacent to the living room."
+              }
+            },
+            {
+              "node_label": "RegulationClause",
+              "id": "CL_KITCHEN",
+              "properties": {
+                "code": "SAMPLE-CODE 4.2.2",
+                "text": "The kitchen shall be directly adjacent to, or openly connected with, the living or dining area."
+              }
+            }
+          ],
+          "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)\nWHERE toLower(r.name) CONTAINS toLower($room_word)\n   OR toLower(r.type) CONTAINS toLower($room_word)\nRETURN r AS room\nMATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(a:Room),\n      (lc)-[:CONTAINS]->(b:Room)\nWHERE toLower(a.name) CONTAINS toLower($room_a)\n  AND toLower(b.name) CONTAINS toLower($room_b)\nOPTIONAL MATCH (a)-[rel:ADJACENT_TO]-(b)\nRETURN a AS room_a, b AS room_b, rel IS NOT NULL AS adjacent\nMATCH (q:Requirement)\nWHERE q.applies_to IS NOT NULL AND toLower($room_type) CONTAINS toLower(q.applies_to)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN q AS requirement, c AS clause",
+          "question": "Does this floor plan meet the requirement that cooking and living spaces connect?"
+        },
+        "citations": {
+          "G1": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R3"
+          },
+          "G2": {
+            "type": "graph_node",
+            "node_label": "Room",
+            "id": "L3_R2"
+          },
+          "G3": {
+            "type": "graph_node",
+            "node_label": "Requirement",
+            "id": "REQ2"
+          },
+          "G4": {
+            "type": "graph_node",
+            "node_label": "RegulationClause",
+            "id": "CL_KITCHEN"
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "G1",
+            "G2",
+            "G3",
+            "G4"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is graph facts only; regulation text is unavailable.",
+          "Keyword-routed retrieval limits question coverage."
+        ]
+      }
+    }
+  ]
+}

@@ -2,19 +2,27 @@
 
 Requires LLM_PROVIDER != mock (e.g. anthropic, with ANTHROPIC_API_KEY and
 optionally LLM_MODEL set). Costs real tokens — always start with a dry run
-and then a small smoke test on the DEV split before any test-split run:
+and then a small smoke test on the DEV split before any other run:
 
     python evaluation/run_real_provider_evaluation.py --dry-run --split dev
     python evaluation/run_real_provider_evaluation.py --split dev --limit 5
-    python evaluation/run_real_provider_evaluation.py --split test --resume
+    python evaluation/run_real_provider_evaluation.py --split diagnostic --resume
 
 `--split` is REQUIRED unless `--dry-run` is passed (Phase 4B-1: silently
 defaulting to a mix of dev/test/stress questions made it too easy to burn a
 real-provider budget on the wrong set, or to accidentally evaluate on dev —
 the split used for threshold tuning). Recommended workflow: tune thresholds
 on `dev` (offline, `run_threshold_ablation.py`), smoke-test the real
-provider on a small `--split dev` slice, then run the paper-facing
-evaluation on `--split test` and report `--split stress` separately.
+provider on a small `--split dev` slice, then report `--split stress`
+separately.
+
+NOTE (Phase 4D): `test` is currently EMPTY. The questions previously tagged
+`test` (Q069-Q080) were retired to `diagnostic` — they were authored to
+stress-test paraphrase/entity-linking routing, not sampled as a clean
+held-out set, and reporting them as "the paper-facing headline run" was
+itself a bug (see evaluation/run_full_evaluation.py). There is no headline
+generalization split until a genuine `test` split is authored; `diagnostic`
+is a routing-coverage probe only.
 
 Outputs (evaluation/results/real_provider/):
     real_provider_results.json
@@ -48,7 +56,7 @@ BENCHMARK_PATH = ROOT / "evaluation" / "benchmark_questions.json"
 OUT_DIR = ROOT / "evaluation" / "results" / "real_provider"
 RESULTS_PATH = OUT_DIR / "real_provider_results.json"
 
-VALID_SPLITS = ["dev", "test", "stress", "all"]
+VALID_SPLITS = ["dev", "test", "stress", "diagnostic", "all"]
 
 METRIC_KEYS = [
     "citation_validity", "evidence_coverage", "keyword_overlap",
@@ -243,9 +251,18 @@ def main() -> None:
     parser.add_argument("--split", choices=VALID_SPLITS, default=None,
                         help="Benchmark split to evaluate. REQUIRED unless "
                              "--dry-run is also passed. 'dev' for smoke "
-                             "tests, 'test' for the paper-facing headline "
-                             "run, 'stress' reported separately, 'all' "
-                             "(dry-run only recommended) mixes everything.")
+                             "tests, 'stress' reported separately, "
+                             "'diagnostic' is a paraphrase-routing probe "
+                             "(NOT a headline result — see write_summary_md "
+                             "in run_full_evaluation.py), 'all' (dry-run "
+                             "only recommended) mixes everything. 'test' is "
+                             "currently EMPTY (Phase 4D): the questions "
+                             "previously tagged 'test' were retired to "
+                             "'diagnostic' because they were authored to "
+                             "stress paraphrase routing, not sampled as a "
+                             "clean held-out set — there is no paper-facing "
+                             "headline split until a genuine 'test' split "
+                             "is authored.")
     parser.add_argument("--limit", type=int, default=None,
                         help="Cap the number of questions within the "
                              "selected split (cost control).")
@@ -263,11 +280,13 @@ def main() -> None:
             args.split = "all"
         else:
             sys.exit(
-                "--split is required (dev | test | stress | all) unless "
-                "--dry-run is used. Recommended: tune on dev offline, "
-                "smoke-test real-provider calls on --split dev, run the "
-                "headline evaluation on --split test, report --split "
-                "stress separately."
+                "--split is required (dev | test | stress | diagnostic | "
+                "all) unless --dry-run is used. Recommended: tune on dev "
+                "offline, smoke-test real-provider calls on --split dev, "
+                "report --split stress separately. 'test' is currently "
+                "empty (Phase 4D) — there is no headline held-out split "
+                "until one is authored; 'diagnostic' is a paraphrase-"
+                "routing probe, not a headline result."
             )
 
     provider = os.getenv("LLM_PROVIDER", "mock").lower()

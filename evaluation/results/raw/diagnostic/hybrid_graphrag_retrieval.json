@@ -1,0 +1,1886 @@
+{
+  "method": "hybrid_graphrag_retrieval",
+  "split": "diagnostic",
+  "generated_at_utc": "2026-08-02T11:12:48.322011+00:00",
+  "outputs": [
+    {
+      "question_id": "Q069",
+      "result": {
+        "question": "What compliance defect does this unit contain?",
+        "layout_id": "layout_invalid_bedroom_area",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "Retrieved regulation context: 4.3.2 (CHUNK_05); 4.4.2 (CHUNK_07); 4.3.1 (CHUNK_04).",
+        "retrieval_confidence": {
+          "score": 0.8674,
+          "components": {
+            "vector_score": 0.8915,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [],
+          "requirements": [],
+          "topics": [
+            "compliance"
+          ],
+          "entity_linking": {
+            "question": "What compliance defect does this unit contain?",
+            "detected_room_types": [],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {},
+            "confidence": 0.0
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.6241,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          },
+          {
+            "chunk_id": "CHUNK_07",
+            "score": 0.5953,
+            "section": "4.4.2",
+            "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+          },
+          {
+            "chunk_id": "CHUNK_04",
+            "score": 0.5865,
+            "section": "4.3.1",
+            "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ1",
+            "properties": {
+              "unit": "m2",
+              "applies_to": "bedroom",
+              "name": "MinBedroomArea",
+              "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+              "threshold": 9.0
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "R4",
+            "properties": {
+              "area_m2": 7.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL1",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.1",
+              "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_R4",
+            "properties": {
+              "observed_value": "7.5 m2",
+              "expected_value": ">= 9.0 m2",
+              "type": "minimum_bedroom_area",
+              "explanation": "Bedroom floor area (7.5 m2) is below the 9.0 m2 minimum required for a habitable sleeping room."
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:R4",
+              "VIOLATES",
+              "Requirement:REQ1",
+              "SUPPORTED_BY",
+              "RegulationClause:CL1"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:R4",
+              "HAS_VIOLATION",
+              "Violation:VIOL_R4",
+              "VIOLATES",
+              "Requirement:REQ1"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_R4",
+              "SUPPORTED_BY_FACT",
+              "Room:R4"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q070",
+      "result": {
+        "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+        "layout_id": "layout_valid_compact",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "Retrieved regulation context: 4.2.1 (CHUNK_01); 4.4.1 (CHUNK_06); 4.3.1 (CHUNK_04).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [
+            "Bedroom"
+          ],
+          "requirements": [
+            "REQ1",
+            "REQ3",
+            "REQ_PRIVACY"
+          ],
+          "topics": [],
+          "entity_linking": {
+            "question": "Does the private sleeping area satisfy the encoded spatial rules?",
+            "detected_room_types": [
+              "bedroom"
+            ],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [
+                "Bedroom"
+              ],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {
+              "bedroom": "private sleeping area"
+            },
+            "confidence": 0.65
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_01",
+            "score": 0.724,
+            "section": "4.2.1",
+            "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+          },
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.7016,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_04",
+            "score": 0.6773,
+            "section": "4.3.1",
+            "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ1",
+            "properties": {
+              "unit": "m2",
+              "applies_to": "bedroom",
+              "name": "MinBedroomArea",
+              "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+              "threshold": 9.0
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL1",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.1",
+              "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ3",
+            "properties": {
+              "applies_to": "bathroom",
+              "name": "BathroomAccessible",
+              "description": "Every bathroom must be reachable without passing through a bedroom."
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY",
+            "properties": {
+              "applies_to": "bedroom",
+              "name": "BedroomPrivacySeparation",
+              "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.1",
+              "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L1_R4",
+            "properties": {
+              "area_m2": 10.0,
+              "name": "Bedroom",
+              "door_width_m": 0.9,
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L1_R2",
+            "properties": {
+              "area_m2": 20.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L1_R4",
+              "ADJACENT_TO",
+              "Room:L1_R2"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L1_R4",
+              "CONNECTED_TO",
+              "Room:L1_R2"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+          "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q071",
+      "result": {
+        "question": "Is the cooking space properly integrated with the main day zone?",
+        "layout_id": "layout_invalid_kitchen_adjacency",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "Retrieved regulation context: 4.2.2 (CHUNK_02); 4.3.1 (CHUNK_04); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 0.9867,
+          "components": {
+            "vector_score": 0.9557,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [
+            "Kitchen",
+            "Living Room"
+          ],
+          "requirements": [],
+          "topics": [],
+          "entity_linking": {
+            "question": "Is the cooking space properly integrated with the main day zone?",
+            "detected_room_types": [
+              "kitchen",
+              "living"
+            ],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [
+                "Kitchen",
+                "Living Room"
+              ],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {
+              "kitchen": "cooking space",
+              "living": "main day zone"
+            },
+            "confidence": 0.8
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_02",
+            "score": 0.669,
+            "section": "4.2.2",
+            "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."
+          },
+          {
+            "chunk_id": "CHUNK_04",
+            "score": 0.6412,
+            "section": "4.3.1",
+            "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area."
+          },
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.637,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Room",
+            "id": "L3_R3",
+            "properties": {
+              "area_m2": 10.0,
+              "name": "Kitchen",
+              "type": "kitchen"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R1",
+            "properties": {
+              "area_m2": 5.0,
+              "name": "Entrance",
+              "type": "entrance"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ2",
+            "properties": {
+              "applies_to": "kitchen",
+              "name": "KitchenAdjacentLiving",
+              "description": "The kitchen should be adjacent to the living room."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_KITCHEN",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.2",
+              "text": "The kitchen shall be directly adjacent to, or openly connected with, the living or dining area."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L3_R3",
+            "properties": {
+              "observed_value": "not adjacent to living room",
+              "expected_value": "adjacent to living/dining area",
+              "type": "kitchen_adjacency",
+              "explanation": "Kitchen L3_R3 has no ADJACENT_TO or CONNECTED_TO edge to Living Room L3_R2 \u2014 the kitchen is isolated next to the entrance instead."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R2",
+            "properties": {
+              "area_m2": 21.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R5",
+            "properties": {
+              "area_m2": 5.0,
+              "name": "Bathroom",
+              "type": "bathroom"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R4",
+            "properties": {
+              "area_m2": 11.0,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R3",
+              "ADJACENT_TO",
+              "Room:L3_R1"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R3",
+              "CONNECTED_TO",
+              "Room:L3_R1"
+            ]
+          },
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L3_R3",
+              "VIOLATES",
+              "Requirement:REQ2",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_KITCHEN"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L3_R3",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L3_R3",
+              "VIOLATES",
+              "Requirement:REQ2"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L3_R3",
+              "SUPPORTED_BY_FACT",
+              "Room:L3_R2"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R5"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R4"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R1"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R5"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R4"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R1"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q072",
+      "result": {
+        "question": "Which encoded rule makes this candidate fail?",
+        "layout_id": "layout_invalid_bathroom_plumbing",
+        "answer_type": "insufficient_evidence",
+        "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+        "retrieval_confidence": {
+          "score": 0.2386,
+          "components": {
+            "vector_score": 0.7955,
+            "graph_evidence_score": 0.0,
+            "reasoning_path_score": 0.0,
+            "question_entity_match_score": 0.0
+          },
+          "decision": "insufficient_evidence"
+        },
+        "anchored_entities": {
+          "rooms": [],
+          "requirements": [],
+          "topics": [],
+          "entity_linking": {
+            "question": "Which encoded rule makes this candidate fail?",
+            "detected_room_types": [],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {},
+            "confidence": 0.0
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.5568,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_07",
+            "score": 0.5537,
+            "section": "4.4.2",
+            "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+          },
+          {
+            "chunk_id": "CHUNK_01",
+            "score": 0.5453,
+            "section": "4.2.1",
+            "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+          }
+        ],
+        "graph_evidence": [],
+        "reasoning_paths": [],
+        "cypher_used": [],
+        "limitations": [
+          "The system abstained: retrieval confidence 0.2386 is below the abstention threshold.",
+          "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q073",
+      "result": {
+        "question": "Can the system justify this candidate's invalid label?",
+        "layout_id": "layout_invalid_privacy",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "The graph confirms that Bedroom (area 10.5 m2) violates BedroomPrivacySeparation (threshold None m2). Supported by SAMPLE-CODE 4.4.1. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.4.1 (CHUNK_06); 4.5.1 (CHUNK_08).",
+        "retrieval_confidence": {
+          "score": 0.8305,
+          "components": {
+            "vector_score": 0.7683,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [],
+          "requirements": [],
+          "topics": [
+            "invalid"
+          ],
+          "entity_linking": {
+            "question": "Can the system justify this candidate's invalid label?",
+            "detected_room_types": [],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {},
+            "confidence": 0.0
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_02",
+            "score": 0.5378,
+            "section": "4.2.2",
+            "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."
+          },
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.513,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_08",
+            "score": 0.511,
+            "section": "4.5.1",
+            "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY",
+            "properties": {
+              "applies_to": "bedroom",
+              "name": "BedroomPrivacySeparation",
+              "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L5_R4",
+            "properties": {
+              "area_m2": 10.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.1",
+              "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L5_R4",
+            "properties": {
+              "observed_value": "adjacent/connected to entrance",
+              "type": "bedroom_privacy",
+              "explanation": "Bedroom L5_R4 is directly ADJACENT_TO and CONNECTED_TO Entrance L5_R1, with no intervening circulation space, so it is exposed to the entrance in violation of the privacy-separation requirement.",
+              "expected_value": "separated from entrance by circulation space"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L5_R1",
+            "properties": {
+              "area_m2": 4.5,
+              "name": "Entrance",
+              "type": "entrance"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L5_R4",
+              "VIOLATES",
+              "Requirement:REQ_PRIVACY",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_PRIVACY"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L5_R4",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L5_R4",
+              "VIOLATES",
+              "Requirement:REQ_PRIVACY"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L5_R4",
+              "SUPPORTED_BY_FACT",
+              "Room:L5_R1"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q074",
+      "result": {
+        "question": "Is the access route acceptable under the encoded door-width requirement?",
+        "layout_id": "layout_accessibility_issue",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "The graph confirms that Bedroom (area 11.5 m2) violates MinDoorWidth (threshold 0.8 m). Supported by SAMPLE-CODE 4.4.2. Retrieved regulation context: 4.4.2 (CHUNK_07); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [
+            "door"
+          ],
+          "requirements": [
+            "REQ3",
+            "REQ_DOOR_WIDTH",
+            "REQ_PRIVACY"
+          ],
+          "topics": [],
+          "entity_linking": {
+            "question": "Is the access route acceptable under the encoded door-width requirement?",
+            "detected_room_types": [
+              "door"
+            ],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [
+                "door"
+              ],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {
+              "door": "door"
+            },
+            "confidence": 0.65
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_07",
+            "score": 0.7849,
+            "section": "4.4.2",
+            "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+          },
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.7134,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.6707,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ3",
+            "properties": {
+              "applies_to": "bathroom",
+              "name": "BathroomAccessible",
+              "description": "Every bathroom must be reachable without passing through a bedroom."
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH",
+            "properties": {
+              "unit": "m",
+              "applies_to": "door",
+              "name": "MinDoorWidth",
+              "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+              "threshold": 0.8
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L6_R4",
+            "properties": {
+              "area_m2": 11.5,
+              "name": "Bedroom",
+              "door_width_m": 0.7,
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.2",
+              "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L6_R4",
+            "properties": {
+              "observed_value": "0.7 m",
+              "explanation": "Bedroom L6_R4 door clear opening width (0.7 m) is below the 0.8 m accessibility minimum.",
+              "expected_value": ">= 0.8 m",
+              "type": "door_width"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY",
+            "properties": {
+              "applies_to": "bedroom",
+              "name": "BedroomPrivacySeparation",
+              "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.1",
+              "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L6_R4",
+              "VIOLATES",
+              "Requirement:REQ_DOOR_WIDTH",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_DOOR"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L6_R4",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L6_R4",
+              "VIOLATES",
+              "Requirement:REQ_DOOR_WIDTH"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L6_R4",
+              "SUPPORTED_BY_FACT",
+              "Room:L6_R4"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+          "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q075",
+      "result": {
+        "question": "Does the apartment pass all currently encoded checks?",
+        "layout_id": "layout_valid_compact",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "The graph confirms no Room in this layout has a VIOLATES relationship: the layout currently passes all encoded checks. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.5.1 (CHUNK_08); 4.2.1 (CHUNK_01).",
+        "retrieval_confidence": {
+          "score": 0.6784,
+          "components": {
+            "vector_score": 0.9281,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 0.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [],
+          "requirements": [],
+          "topics": [
+            "encoded check",
+            "pass all"
+          ],
+          "entity_linking": {
+            "question": "Does the apartment pass all currently encoded checks?",
+            "detected_room_types": [],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {},
+            "confidence": 0.0
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.6497,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_08",
+            "score": 0.6014,
+            "section": "4.5.1",
+            "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area."
+          },
+          {
+            "chunk_id": "CHUNK_01",
+            "score": 0.5989,
+            "section": "4.2.1",
+            "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+          }
+        ],
+        "graph_evidence": [],
+        "reasoning_paths": [],
+        "cypher_used": [
+          "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q076",
+      "result": {
+        "question": "Which graph path explains the failed compliance decision?",
+        "layout_id": "layout_invalid_bathroom_plumbing",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "Retrieved regulation context: 4.2.2 (CHUNK_02); 4.2.3 (CHUNK_03); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 0.8702,
+          "components": {
+            "vector_score": 0.9007,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 0.5
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [],
+          "requirements": [],
+          "topics": [
+            "compliance"
+          ],
+          "entity_linking": {
+            "question": "Which graph path explains the failed compliance decision?",
+            "detected_room_types": [],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {},
+            "confidence": 0.0
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_02",
+            "score": 0.6305,
+            "section": "4.2.2",
+            "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."
+          },
+          {
+            "chunk_id": "CHUNK_03",
+            "score": 0.6146,
+            "section": "4.2.3",
+            "text": "4.2.3 Bathroom plumbing proximity. Bathrooms and toilets should be located adjacent to a designated plumbing zone or shared service wall to minimize pipe runs and maintenance access."
+          },
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.6122,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ_WETROOM",
+            "properties": {
+              "applies_to": "bathroom",
+              "name": "WetRoomGrouping",
+              "description": "Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L4_R5",
+            "properties": {
+              "area_m2": 4.5,
+              "name": "Bathroom",
+              "type": "bathroom"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_WETROOM",
+            "properties": {
+              "code": "SAMPLE-CODE 4.5.3",
+              "text": "Wet rooms should be grouped horizontally and stacked vertically to consolidate service shafts."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L4_R5",
+            "properties": {
+              "observed_value": "not adjacent/connected to kitchen",
+              "expected_value": "grouped horizontally with other wet rooms",
+              "type": "wet_room_grouping",
+              "explanation": "Bathroom L4_R5 has no ADJACENT_TO or CONNECTED_TO edge to Kitchen L4_R3 \u2014 the wet rooms are on opposite sides of the plan instead of grouped near a shared plumbing zone."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L4_R3",
+            "properties": {
+              "area_m2": 10.0,
+              "name": "Kitchen",
+              "type": "kitchen"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L4_R5",
+              "VIOLATES",
+              "Requirement:REQ_WETROOM",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_WETROOM"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L4_R5",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L4_R5",
+              "VIOLATES",
+              "Requirement:REQ_WETROOM"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L4_R5",
+              "SUPPORTED_BY_FACT",
+              "Room:L4_R3"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q077",
+      "result": {
+        "question": "Is there evidence for a privacy problem near the entry?",
+        "layout_id": "layout_invalid_privacy",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "The graph confirms that Bedroom (area 10.5 m2) violates BedroomPrivacySeparation (threshold None m2). Supported by SAMPLE-CODE 4.4.1. Retrieved regulation context: 4.4.1 (CHUNK_06); 4.4.2 (CHUNK_07); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 0.9951,
+          "components": {
+            "vector_score": 0.9836,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [
+            "Entrance"
+          ],
+          "requirements": [],
+          "topics": [
+            "privacy",
+            "evidence"
+          ],
+          "entity_linking": {
+            "question": "Is there evidence for a privacy problem near the entry?",
+            "detected_room_types": [
+              "entrance"
+            ],
+            "detected_requirement_topics": [
+              "privacy"
+            ],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [
+                "Entrance"
+              ],
+              "requirement_topics": [
+                "privacy"
+              ],
+              "spatial_relations": []
+            },
+            "match_source": {
+              "entrance": "entry",
+              "privacy": "privacy"
+            },
+            "confidence": 0.8
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.6885,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_07",
+            "score": 0.6133,
+            "section": "4.4.2",
+            "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+          },
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.6047,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY",
+            "properties": {
+              "applies_to": "bedroom",
+              "name": "BedroomPrivacySeparation",
+              "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L5_R4",
+            "properties": {
+              "area_m2": 10.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.1",
+              "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L5_R4",
+            "properties": {
+              "observed_value": "adjacent/connected to entrance",
+              "type": "bedroom_privacy",
+              "explanation": "Bedroom L5_R4 is directly ADJACENT_TO and CONNECTED_TO Entrance L5_R1, with no intervening circulation space, so it is exposed to the entrance in violation of the privacy-separation requirement.",
+              "expected_value": "separated from entrance by circulation space"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L5_R1",
+            "properties": {
+              "area_m2": 4.5,
+              "name": "Entrance",
+              "type": "entrance"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L5_R2",
+            "properties": {
+              "area_m2": 19.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L5_R4",
+              "VIOLATES",
+              "Requirement:REQ_PRIVACY",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_PRIVACY"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L5_R4",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L5_R4",
+              "VIOLATES",
+              "Requirement:REQ_PRIVACY"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L5_R4",
+              "SUPPORTED_BY_FACT",
+              "Room:L5_R1"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L5_R1",
+              "ADJACENT_TO",
+              "Room:L5_R2"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L5_R1",
+              "ADJACENT_TO",
+              "Room:L5_R4"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L5_R1",
+              "CONNECTED_TO",
+              "Room:L5_R2"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L5_R1",
+              "CONNECTED_TO",
+              "Room:L5_R4"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+          "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q078",
+      "result": {
+        "question": "What rule is violated, if any?",
+        "layout_id": "layout_invalid_bedroom_area",
+        "answer_type": "insufficient_evidence",
+        "answer": "The current graph and retrieved document chunks do not provide enough evidence to answer this question reliably.",
+        "retrieval_confidence": {
+          "score": 0.27,
+          "components": {
+            "vector_score": 0.9001,
+            "graph_evidence_score": 0.0,
+            "reasoning_path_score": 0.0,
+            "question_entity_match_score": 0.0
+          },
+          "decision": "insufficient_evidence"
+        },
+        "anchored_entities": {
+          "rooms": [],
+          "requirements": [],
+          "topics": [],
+          "entity_linking": {
+            "question": "What rule is violated, if any?",
+            "detected_room_types": [],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {},
+            "confidence": 0.0
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.6301,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.6205,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          },
+          {
+            "chunk_id": "CHUNK_09",
+            "score": 0.6024,
+            "section": "4.5.2",
+            "text": "4.5.2 Accessible circulation. Circulation routes within the dwelling shall maintain a clear width of at least 1.20 metres on accessible routes connecting the entrance, living area, one bedroom, and one bathroom."
+          }
+        ],
+        "graph_evidence": [],
+        "reasoning_paths": [],
+        "cypher_used": [],
+        "limitations": [
+          "The system abstained: retrieval confidence 0.27 is below the abstention threshold.",
+          "Retrieved chunks are kept for analysis only and are not asserted as supporting evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "Q079",
+      "result": {
+        "question": "What accessibility rule fails for the bedroom's door?",
+        "layout_id": "layout_accessibility_issue",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "Retrieved regulation context: 4.4.2 (CHUNK_07); 4.4.1 (CHUNK_06); 4.3.2 (CHUNK_05).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [
+            "Bedroom",
+            "door"
+          ],
+          "requirements": [
+            "REQ3",
+            "REQ_DOOR_WIDTH",
+            "REQ_PRIVACY"
+          ],
+          "topics": [],
+          "entity_linking": {
+            "question": "What accessibility rule fails for the bedroom's door?",
+            "detected_room_types": [
+              "bedroom",
+              "door"
+            ],
+            "detected_requirement_topics": [
+              "accessibility"
+            ],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [
+                "Bedroom",
+                "door"
+              ],
+              "requirement_topics": [
+                "accessibility"
+              ],
+              "spatial_relations": []
+            },
+            "match_source": {
+              "bedroom": "bedroom",
+              "door": "door",
+              "accessibility": "accessibility"
+            },
+            "confidence": 0.95
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_07",
+            "score": 0.7741,
+            "section": "4.4.2",
+            "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres."
+          },
+          {
+            "chunk_id": "CHUNK_06",
+            "score": 0.7683,
+            "section": "4.4.1",
+            "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom."
+          },
+          {
+            "chunk_id": "CHUNK_05",
+            "score": 0.7229,
+            "section": "4.3.2",
+            "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ3",
+            "properties": {
+              "applies_to": "bathroom",
+              "name": "BathroomAccessible",
+              "description": "Every bathroom must be reachable without passing through a bedroom."
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH",
+            "properties": {
+              "unit": "m",
+              "applies_to": "door",
+              "name": "MinDoorWidth",
+              "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+              "threshold": 0.8
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L6_R4",
+            "properties": {
+              "area_m2": 11.5,
+              "name": "Bedroom",
+              "door_width_m": 0.7,
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.2",
+              "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L6_R4",
+            "properties": {
+              "observed_value": "0.7 m",
+              "explanation": "Bedroom L6_R4 door clear opening width (0.7 m) is below the 0.8 m accessibility minimum.",
+              "expected_value": ">= 0.8 m",
+              "type": "door_width"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_PRIVACY",
+            "properties": {
+              "applies_to": "bedroom",
+              "name": "BedroomPrivacySeparation",
+              "description": "Bedrooms must not be directly exposed to the entrance; access must pass through a circulation space."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_PRIVACY",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.1",
+              "text": "Bedrooms shall not serve as passage rooms and shall be separated from the entrance by circulation space."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L6_R5",
+            "properties": {
+              "area_m2": 5.0,
+              "name": "Bathroom",
+              "type": "bathroom"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L6_R2",
+            "properties": {
+              "area_m2": 22.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L6_R4",
+              "VIOLATES",
+              "Requirement:REQ_DOOR_WIDTH",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_DOOR"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L6_R4",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L6_R4",
+              "VIOLATES",
+              "Requirement:REQ_DOOR_WIDTH"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L6_R4",
+              "SUPPORTED_BY_FACT",
+              "Room:L6_R4"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L6_R4",
+              "ADJACENT_TO",
+              "Room:L6_R5"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L6_R4",
+              "ADJACENT_TO",
+              "Room:L6_R2"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L6_R4",
+              "CONNECTED_TO",
+              "Room:L6_R2"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+          "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    },
+    {
+      "question_id": "Q080",
+      "result": {
+        "question": "Does this floor plan meet the requirement that cooking and living spaces connect?",
+        "layout_id": "layout_invalid_kitchen_adjacency",
+        "answer_type": "hybrid_graphrag_retrieval",
+        "answer": "The graph confirms that Kitchen (area 10.0 m2) violates KitchenAdjacentLiving (threshold None m2). Supported by SAMPLE-CODE 4.2.2. Retrieved regulation context: 4.2.2 (CHUNK_02); 4.2.1 (CHUNK_01); 4.5.3 (CHUNK_10).",
+        "retrieval_confidence": {
+          "score": 1.0,
+          "components": {
+            "vector_score": 1.0,
+            "graph_evidence_score": 1.0,
+            "reasoning_path_score": 1.0,
+            "question_entity_match_score": 1.0
+          },
+          "decision": "answer"
+        },
+        "anchored_entities": {
+          "rooms": [
+            "Kitchen",
+            "Living Room"
+          ],
+          "requirements": [
+            "REQ2"
+          ],
+          "topics": [],
+          "entity_linking": {
+            "question": "Does this floor plan meet the requirement that cooking and living spaces connect?",
+            "detected_room_types": [
+              "kitchen",
+              "living"
+            ],
+            "detected_requirement_topics": [],
+            "detected_spatial_relations": [],
+            "normalized_terms": {
+              "room_types": [
+                "Kitchen",
+                "Living Room"
+              ],
+              "requirement_topics": [],
+              "spatial_relations": []
+            },
+            "match_source": {
+              "kitchen": "cooking",
+              "living": "living spaces"
+            },
+            "confidence": 0.8
+          }
+        },
+        "vector_context": [
+          {
+            "chunk_id": "CHUNK_02",
+            "score": 0.7167,
+            "section": "4.2.2",
+            "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones."
+          },
+          {
+            "chunk_id": "CHUNK_01",
+            "score": 0.6905,
+            "section": "4.2.1",
+            "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms."
+          },
+          {
+            "chunk_id": "CHUNK_10",
+            "score": 0.6901,
+            "section": "4.5.3",
+            "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts."
+          }
+        ],
+        "graph_evidence": [
+          {
+            "node_label": "Requirement",
+            "id": "REQ2",
+            "properties": {
+              "applies_to": "kitchen",
+              "name": "KitchenAdjacentLiving",
+              "description": "The kitchen should be adjacent to the living room."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R3",
+            "properties": {
+              "area_m2": 10.0,
+              "name": "Kitchen",
+              "type": "kitchen"
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_KITCHEN",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.2",
+              "text": "The kitchen shall be directly adjacent to, or openly connected with, the living or dining area."
+            }
+          },
+          {
+            "node_label": "Violation",
+            "id": "VIOL_L3_R3",
+            "properties": {
+              "observed_value": "not adjacent to living room",
+              "expected_value": "adjacent to living/dining area",
+              "type": "kitchen_adjacency",
+              "explanation": "Kitchen L3_R3 has no ADJACENT_TO or CONNECTED_TO edge to Living Room L3_R2 \u2014 the kitchen is isolated next to the entrance instead."
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R2",
+            "properties": {
+              "area_m2": 21.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R1",
+            "properties": {
+              "area_m2": 5.0,
+              "name": "Entrance",
+              "type": "entrance"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R5",
+            "properties": {
+              "area_m2": 5.0,
+              "name": "Bathroom",
+              "type": "bathroom"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R4",
+            "properties": {
+              "area_m2": 11.0,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          }
+        ],
+        "reasoning_paths": [
+          {
+            "path_type": "room_violation_requirement_clause",
+            "path": [
+              "Room:L3_R3",
+              "VIOLATES",
+              "Requirement:REQ2",
+              "SUPPORTED_BY",
+              "RegulationClause:CL_KITCHEN"
+            ]
+          },
+          {
+            "path_type": "causal_violation_evidence",
+            "path": [
+              "Room:L3_R3",
+              "HAS_VIOLATION",
+              "Violation:VIOL_L3_R3",
+              "VIOLATES",
+              "Requirement:REQ2"
+            ]
+          },
+          {
+            "path_type": "violation_causal_fact",
+            "path": [
+              "Violation:VIOL_L3_R3",
+              "SUPPORTED_BY_FACT",
+              "Room:L3_R2"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R3",
+              "ADJACENT_TO",
+              "Room:L3_R1"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R3",
+              "CONNECTED_TO",
+              "Room:L3_R1"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R5"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R4"
+            ]
+          },
+          {
+            "path_type": "room_adjacency",
+            "path": [
+              "Room:L3_R2",
+              "ADJACENT_TO",
+              "Room:L3_R1"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R5"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R4"
+            ]
+          },
+          {
+            "path_type": "room_connectivity",
+            "path": [
+              "Room:L3_R2",
+              "CONNECTED_TO",
+              "Room:L3_R1"
+            ]
+          }
+        ],
+        "cypher_used": [
+          "MATCH (q:Requirement) WHERE q.id IN $req_ids\nOPTIONAL MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)-[:VIOLATES]->(q)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations",
+          "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)\nWHERE room.name IN $room_names\nOPTIONAL MATCH (room)-[:ADJACENT_TO]-(adj:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:CONNECTED_TO]-(conn:Room)<-[:CONTAINS]-(lc)\nOPTIONAL MATCH (room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(clause:RegulationClause)\nOPTIONAL MATCH (room)-[:HAS_VIOLATION]->(violation:Violation)-[:VIOLATES]->(q)\nOPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)\nRETURN room,\n       collect(DISTINCT adj) AS adjacent_rooms,\n       collect(DISTINCT conn) AS connected_rooms,\n       collect(DISTINCT q) AS violated_requirements,\n       collect(DISTINCT clause) AS clauses,\n       collect(DISTINCT violation) AS violation_nodes,\n       collect(DISTINCT causal_fact) AS causal_facts"
+        ],
+        "limitations": [
+          "This phase performs retrieval and deterministic evidence fusion only.",
+          "No LLM answer generation is used yet.",
+          "The answer template is deterministic."
+        ]
+      }
+    }
+  ]
+}

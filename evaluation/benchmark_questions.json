@@ -2263,7 +2263,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q001-style template"
     },
     {
@@ -2293,7 +2293,7 @@
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q032-style template"
     },
     {
@@ -2320,7 +2320,7 @@
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q038-style template"
     },
     {
@@ -2356,7 +2356,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q045-style template"
     },
     {
@@ -2394,7 +2394,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q052-style template"
     },
     {
@@ -2430,7 +2430,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q060-style template"
     },
     {
@@ -2461,7 +2461,7 @@
         "requires_reasoning_path": false,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q031/Q064-style template"
     },
     {
@@ -2499,7 +2499,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q046-style template"
     },
     {
@@ -2532,7 +2532,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q050-style template"
     },
     {
@@ -2567,7 +2567,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q011-style template"
     },
     {
@@ -2603,7 +2603,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": false
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q056-style template"
     },
     {
@@ -2634,7 +2634,7 @@
         "requires_reasoning_path": true,
         "requires_spatial_validation": true
       },
-      "split": "test",
+      "split": "diagnostic",
       "test_paraphrase_of": "Q036-style template (opposite label)"
     }
   ]

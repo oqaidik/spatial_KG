@@ -18,7 +18,7 @@ def test_current_benchmark_has_no_critical_errors():
 
 def test_current_benchmark_all_questions_have_a_split():
     for q in BENCHMARK_PATH_QUESTIONS["questions"]:
-        assert q.get("split") in {"dev", "test", "stress"}
+        assert q.get("split") in {"dev", "test", "stress", "diagnostic"}
 
 
 def test_detects_duplicate_question_id():

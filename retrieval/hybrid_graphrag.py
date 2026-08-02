@@ -44,6 +44,10 @@ ROOM_KEYWORDS = {
 TOPIC_KEYWORDS = [
     "minimum area", "adjacency", "adjacent", "violation", "violates",
     "daylight", "privacy", "plumbing", "invalid", "evidence",
+    # Generic compliance-check phrasing (Phase 4D, e.g. "does the apartment
+    # pass all currently encoded checks?") — these ask for a whole-layout
+    # violation check just as much as "is this layout invalid?" does.
+    "encoded check", "compliance", "compliant", "pass all",
 ]
 
 Q_CHUNK_MENTIONS = """
@@ -69,7 +73,10 @@ OPTIONAL MATCH (violation)-[:SUPPORTED_BY_FACT]->(causal_fact:Room)
 RETURN q AS requirement, room, clause, violation, causal_fact, [] AS violations
 """
 
-VIOLATION_TOPICS = {"violation", "violates", "invalid", "evidence"}
+VIOLATION_TOPICS = {
+    "violation", "violates", "invalid", "evidence",
+    "encoded check", "compliance", "compliant", "pass all",
+}
 
 Q_EXPAND_ROOM = """
 MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(room:Room)
@@ -180,11 +187,17 @@ def expand_graph(anchors: dict, layout_id: str | None = None,
         )
     # Topic fallback: violation-focused questions expand all VIOLATES facts
     # even when no retrieved chunk MENTIONS the violated requirement.
+    checked_all_violations = False
     if use_violation_fallback and VIOLATION_TOPICS & set(anchors["topics"]) and not any(
         row["room"] for row in requirement_rows
     ):
         cypher_used.append(Q_ALL_VIOLATIONS.strip())
         requirement_rows += _run(Q_ALL_VIOLATIONS, layout_id=layout_id)
+        # A definitive "we looked, there are zero VIOLATES edges" fact is
+        # positive evidence for a "yes, it's compliant" answer, not an
+        # absence of evidence — distinct from never having checked at all
+        # (Phase 4D fix, Q075 false-abstention on valid layouts).
+        checked_all_violations = True
     if requirement_rows:
         for row in requirement_rows:
             req_key = add("Requirement", row["requirement"])
@@ -258,6 +271,7 @@ def expand_graph(anchors: dict, layout_id: str | None = None,
         "graph_evidence": list(evidence.values()),
         "reasoning_paths": unique_paths,
         "cypher_used": cypher_used,
+        "checked_all_violations": checked_all_violations,
     }
 
 
@@ -327,6 +341,11 @@ def _compose_answer(question: str, anchors: dict, expansion: dict,
                         f" Supported by {clause['properties'].get('code')}."
                     )
             parts.append(sentence)
+    elif expansion.get("checked_all_violations") and not evidence:
+        parts.append(
+            "The graph confirms no Room in this layout has a VIOLATES "
+            "relationship: the layout currently passes all encoded checks."
+        )
 
     if chunks:
         parts.append(
@@ -336,6 +355,11 @@ def _compose_answer(question: str, anchors: dict, expansion: dict,
         )
 
     if not parts:
+        if expansion.get("checked_all_violations") and not evidence:
+            return (
+                "The graph confirms no Room in this layout has a VIOLATES "
+                "relationship: the layout currently passes all encoded checks."
+            )
         return (
             "Hybrid retrieval found no graph evidence or regulation context "
             "matching this question."
@@ -368,7 +392,14 @@ def score_retrieval_confidence(chunks: list[dict], anchors: dict,
     """
     max_chunk_score = max((float(c["score"]) for c in chunks), default=0.0)
     vector_score = min(max_chunk_score / settings.VECTOR_SCORE_THRESHOLD, 1.0)
-    graph_score = 1.0 if expansion["graph_evidence"] else 0.0
+    # An explicit layout-wide violation check that confirms zero VIOLATES
+    # edges is a definitive fact ("checked, and it's compliant"), not an
+    # absence of evidence — it should score like graph evidence was found,
+    # not like the graph was never queried (Phase 4D fix, Q075).
+    graph_score = (
+        1.0 if expansion["graph_evidence"] or expansion.get("checked_all_violations")
+        else 0.0
+    )
     path_score = 1.0 if expansion["reasoning_paths"] else 0.0
     if anchors["rooms"] or anchors["requirements"]:
         entity_score = 1.0

@@ -21,10 +21,15 @@ BENCHMARK_PATH = ROOT / "evaluation" / "benchmark_questions.json"
 
 
 def _locked_test_questions() -> set[str]:
+    """Locked/held-out-style wording that dev-style test fixtures must never
+    copy verbatim. Includes both `test` (currently empty, Phase 4D — see
+    evaluation/run_full_evaluation.py) and `diagnostic` (the retired-from-
+    headline Q069-Q080 paraphrase probes, still sensitive locked wording
+    even though they're no longer reported as a headline result)."""
     with open(BENCHMARK_PATH, encoding="utf-8") as f:
         data = json.load(f)
     return {q["question"].strip().lower() for q in data["questions"]
-            if q.get("split") == "test"}
+            if q.get("split") in ("test", "diagnostic")}
 
 
 class TestNoOverlapWithLockedTestSplit:

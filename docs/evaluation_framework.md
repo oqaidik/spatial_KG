@@ -6,7 +6,7 @@ The project's motivating hypothesis is that **hybrid GraphRAG can improve compli
 
 ## Benchmark design
 
-`evaluation/benchmark_questions.json` contains **80 layout-aware questions across 10 categories** spanning **6 controlled layout candidates** (Phase 4A: 60 core questions; Phase 4B-0: +8 `stress` questions; Phase 4B-1: +12 genuinely held-out `test` questions replacing the contaminated original test split — see "Benchmark splits" below), deliberately balanced so that:
+`evaluation/benchmark_questions.json` contains **80 layout-aware questions across 10 categories** spanning **6 controlled layout candidates** (Phase 4A: 60 core `dev` questions; Phase 4B-0: +8 `stress` questions; Phase 4B-1: +12 questions intended as a held-out `test` split; Phase 4D: those 12 re-tagged `diagnostic` — see "Benchmark splits" below, `test` is currently empty pending a genuine held-out sample), deliberately balanced so that:
 
 - some questions are answerable from **text alone** (`regulation_context` — e.g. minimum door width),
 - some only from **graph facts** (`adjacency_check`, `graph_neighborhood`, `simple_factual_graph_query`),
@@ -98,23 +98,26 @@ Reasoning paths were previously compared as `frozenset`s of their flat token lis
 `evaluation/benchmark_questions.json` questions carry a `split` field:
 
 - **dev** (60 questions): used for threshold tuning (`evaluation/run_threshold_ablation.py --split dev`, the default) and any routing/keyword-list changes.
-- **test** (12 questions): locked evaluation set. Report these as the headline retrieval/answer numbers; do not tune anything against them.
-- **stress** (8 questions): paraphrases, adversarial vocabulary, negation, out-of-domain, and ambiguous questions, reported separately. The keyword-based routing in `retrieval/hybrid_graphrag.py` is deliberately NOT tuned against stress OR test wording — a low score on either split is real signal about generalization, not a bug to be keyword-patched away.
+- **test** (currently 0 questions, Phase 4D): reserved for a genuine held-out headline set. See "Phase 4D: `test` retired to `diagnostic`" below — there is no headline retrieval/answer number to report right now.
+- **stress** (8 questions): paraphrases, adversarial vocabulary, negation, out-of-domain, and ambiguous questions, reported separately. The keyword-based routing in `retrieval/hybrid_graphrag.py` is deliberately NOT tuned against stress or diagnostic wording — a low score on either split is real signal about generalization, not a bug to be keyword-patched away.
+- **diagnostic** (12 questions, Q069-Q080): functional/causal paraphrase probe (`test_paraphrase_of` in each question) used to stress-test entity-linking and violation-chain routing. **Not a headline result** — see below.
 
-**Phase 4B-1 contamination fix:** a second independent audit found the original `test` split (12 questions) was template-identical to `dev` questions — same phrasing, different question id, targeting different layouts of the same violation type. That is not a held-out set; it measures nothing beyond dev. The contaminated items were reassigned to `dev`, and `test` was rebuilt from scratch (Q069-Q080) with genuinely different phrasing, sentence structure, and vocabulary (see the examples in the questions themselves, e.g. "What compliance defect does this unit contain?" instead of "Why is this layout invalid?"). Retrieval routing (`retrieval/hybrid_graphrag.py` keyword lists) was NOT updated to recognize the new test phrasing — a low test-split score reflects a real routing gap, not a benchmark bug to silently fix by expanding keyword lists to match test wording.
+**Phase 4B-1 contamination fix (superseded by Phase 4D, see below):** a second independent audit found the original `test` split (12 questions) was template-identical to `dev` questions — same phrasing, different question id, targeting different layouts of the same violation type. That is not a held-out set; it measures nothing beyond dev. The contaminated items were reassigned to `dev`, and `test` was rebuilt from scratch (Q069-Q080) with genuinely different phrasing, sentence structure, and vocabulary (see the examples in the questions themselves, e.g. "What compliance defect does this unit contain?" instead of "Why is this layout invalid?"). Retrieval routing was NOT updated to recognize the new phrasing at the time — a low score reflected a real routing gap, not a benchmark bug to silently fix by expanding keyword lists to match the wording.
 
-`evaluation/validate_benchmark.py` now includes automated split-overlap detection (exact-duplicate and template-Jaccard-similarity checks across dev/test/stress) specifically to prevent this contamination from recurring silently.
+**Phase 4D: `test` retired to `diagnostic`.** The Phase 4B-1 rebuild above still had a structural problem: Q069-Q080 were authored specifically to probe entity-linking/causal-routing coverage (see `docs/hybrid_graphrag_baseline.md`), and were then reported as if they were a clean held-out headline sample — that conflation is itself the bug this phase fixes. These 12 questions are now tagged `split: "diagnostic"` instead of `split: "test"`; `test` is empty until a genuinely-sampled held-out split is authored (not derived from, or adversarially targeted at, the routing logic under test). **Do not report `diagnostic` numbers as a generalization/headline result** — use them only to track routing/entity-linking coverage regressions. `evaluation/run_full_evaluation.py --split diagnostic` prints this same warning in its own output banner.
 
-Every evaluation runner accepts `--split {dev,test,stress,all}`:
+`evaluation/validate_benchmark.py` includes automated split-overlap detection (exact-duplicate and template-Jaccard-similarity checks across all splits present) to catch dev/test contamination; dev/diagnostic template overlap is expected by design (diagnostic questions are deliberate paraphrases of dev templates) and is reported as a warning, not flagged critical.
+
+Every evaluation runner accepts `--split {dev,test,stress,diagnostic,all}`:
 
 ```bash
-python evaluation/run_full_evaluation.py --split test        # headline result
+python evaluation/run_full_evaluation.py --split diagnostic   # paraphrase-routing probe, NOT a headline result
 python evaluation/run_full_evaluation.py --split stress       # robustness probe, reported separately
 python evaluation/run_threshold_ablation.py --split dev       # default; only mode that is not leakage
-python evaluation/run_real_provider_evaluation.py --split test --dry-run
+python evaluation/run_real_provider_evaluation.py --split diagnostic --dry-run
 ```
 
-`run_full_evaluation.py --split all` (the default with no flag) additionally writes `full_evaluation_{dev,test,stress}_summary.md`/`_table.csv` alongside the combined `full_evaluation_summary.md`/`_table.csv` — the combined file is explicitly labeled DESCRIPTIVE ONLY in its own text; `full_evaluation_test_summary.md` is the headline result.
+`run_full_evaluation.py --split all` (the default with no flag) additionally writes `full_evaluation_{dev,stress,diagnostic}_summary.md`/`_table.csv` (plus `full_evaluation_test_*` once a `test` split exists) alongside the combined `full_evaluation_summary.md`/`_table.csv` — the combined file is explicitly labeled DESCRIPTIVE ONLY in its own text; there is currently no split whose summary should be cited as a headline generalization result.
 
 ## Negative-evidence vs. unanswerable questions (Phase 4B-0)
 

@@ -18,15 +18,17 @@ The model is never hardcoded in method logic — it comes from `LLM_MODEL`, fall
 
 ## Split selection is required (Phase 4B-1)
 
-`--split {dev,test,stress,all}` is REQUIRED unless `--dry-run` is also passed. This is deliberate: before Phase 4B-1 it was too easy to burn real-provider budget on an unspecified mix of dev/test/stress questions, or worse, to accidentally run the "headline" evaluation on `dev` (the same split used for threshold tuning — evaluating on it would be leakage, not a result).
+`--split {dev,test,stress,diagnostic,all}` is REQUIRED unless `--dry-run` is also passed. This is deliberate: before Phase 4B-1 it was too easy to burn real-provider budget on an unspecified mix of dev/test/stress questions, or worse, to accidentally run the "headline" evaluation on `dev` (the same split used for threshold tuning — evaluating on it would be leakage, not a result).
+
+**`test` is currently EMPTY (Phase 4D).** The 12 questions previously run as `--split test` and reported as the paper-facing headline result (Q069-Q080) were retagged `diagnostic`: they were authored specifically to probe entity-linking/causal-routing coverage gaps, then reported as if they were a clean held-out sample — that conflation was itself a bug (see `docs/evaluation_framework.md`, "Benchmark splits"). There is no paper-facing headline split until a genuinely-sampled `test` split is authored. Do not run a real-provider evaluation expecting a headline result from `--split test` — it will exit with "No questions found."
 
 **Recommended workflow:**
 
 1. Tune thresholds offline on `dev` (`run_threshold_ablation.py --split dev`, no LLM cost).
-2. Dry-run against `test` to see the plan and cost before spending anything: `--dry-run --split test`.
+2. Dry-run against `diagnostic` to see the plan and cost before spending anything: `--dry-run --split diagnostic`.
 3. Smoke-test the real provider on a small `dev` slice to check the integration works: `--split dev --limit 5`.
-4. Run the paper-facing evaluation on the locked `test` split: `--split test`.
-5. Run `stress` separately and report it as a robustness probe, not folded into the headline number.
+4. Run `diagnostic` as a paraphrase-routing coverage check: `--split diagnostic`. **Report its numbers as a routing-coverage diagnostic only, never as a headline/generalization result.**
+5. Run `stress` separately and report it as a robustness probe, not folded into any headline number.
 
 ## Cost control: dry run first
 
@@ -37,10 +39,10 @@ $env:LLM_PROVIDER="anthropic"
 $env:LLM_MODEL="your_model_name_here"
 $env:ANTHROPIC_API_KEY="your_api_key_here"
 
-python evaluation/run_real_provider_evaluation.py --dry-run --split test
+python evaluation/run_real_provider_evaluation.py --dry-run --split diagnostic
 ```
 
-## Run a smoke test, then the paper-facing test split
+## Run a smoke test, then the diagnostic routing-coverage split
 
 Always start with a small dev-split smoke test to verify configuration and estimate cost:
 
@@ -48,13 +50,13 @@ Always start with a small dev-split smoke test to verify configuration and estim
 python evaluation/run_real_provider_evaluation.py --split dev --limit 5
 ```
 
-Then the locked test split. `--resume` reuses any already-saved method/question outputs from a prior run (matched by question id, AND only if provider/model/benchmark-hash/prompt-hash/corpus-hash/split/thresholds all still match — see "Resume-cache safety" below) — safer and cheaper for reruns after a partial failure:
+Then `diagnostic` (there is no `test` split to run against, Phase 4D). `--resume` reuses any already-saved method/question outputs from a prior run (matched by question id, AND only if provider/model/benchmark-hash/prompt-hash/corpus-hash/split/thresholds all still match — see "Resume-cache safety" below) — safer and cheaper for reruns after a partial failure:
 
 ```bash
-python evaluation/run_real_provider_evaluation.py --split test --resume
+python evaluation/run_real_provider_evaluation.py --split diagnostic --resume
 ```
 
-Report `stress` separately, never folded into the test-split headline number:
+Report `stress` separately, never folded into the diagnostic numbers, and don't cite either as a headline result:
 
 ```bash
 python evaluation/run_real_provider_evaluation.py --split stress
@@ -106,11 +108,11 @@ Keys grant billable and potentially abusable access. `.env` is gitignored; only 
 
 Before citing any number from this pipeline in a paper:
 
-- **Mock-provider results cannot support LLM or hallucination claims.** They verify plumbing (retrieval → citation → metrics), not answer quality. Only real-provider runs count, and only against the `test` split — a `dev` or `all`-split real-provider run is a smoke test, not a headline result.
+- **Mock-provider results cannot support LLM or hallucination claims.** They verify plumbing (retrieval → citation → metrics), not answer quality. Only real-provider runs against a genuine held-out split would count — and **no such split currently exists (Phase 4D): `test` is empty**, and `diagnostic`/`dev`/`stress`/`all` real-provider runs are smoke tests or routing-coverage checks, not headline results.
 - **Citation validity and claim-faithfulness scores are heuristic claim-risk checks, not semantic faithfulness.** `citation_validity` confirms a cited id exists in the evidence map, not that the cited item supports the claim. `evaluation/claim_faithfulness.py`'s `high_risk_claim_rate` etc. are deterministic surface heuristics (see `docs/evaluation_framework.md` and `tests/test_claim_faithfulness.py` for pinned failure cases they do NOT catch). Do not describe these as "semantic faithfulness" or a calibrated hallucination rate anywhere in a paper draft.
 - **The current hybrid-fusion ablation does not support an RQ2 "hybrid beats vector-only" claim** — see `docs/hybrid_graphrag_baseline.md`: graph expansion is the actual driver of evidence quality; vector/MENTIONS anchoring currently needs improvement before fusion adds value over graph-only. Any RQ2 paper claim must either fix this or state the finding honestly as-is.
 - **Layouts are synthetic.** All 6 layouts (and all 80 benchmark questions) are hand-authored, not IFC-derived from a real building. Generalization is untested.
-- **A real-provider paper claim additionally requires**: (1) a real-provider run over the locked `test` split reported separately from `stress` and with `run_status: "complete"` (no failed calls silently dropped), (2) a human-validated sample of claim-level faithfulness judgments (or an LLM-as-judge step itself validated against human labels), (3) a stronger non-trivial baseline than `llm_only` if the paper claims more than "grounding beats no grounding", (4) resolution of the hybrid-ablation finding above, and (5) at least one real/IFC-derived layout before claiming generalization beyond this synthetic dataset.
+- **A real-provider paper claim additionally requires**: (0) **a genuine held-out `test` split to be authored** — the current benchmark has none (Phase 4D; the former `test` split, Q069-Q080, is now `diagnostic` and was never a clean held-out sample — it was written to probe specific routing gaps), (1) once authored, a real-provider run over it reported separately from `stress`/`diagnostic` and with `run_status: "complete"` (no failed calls silently dropped), (2) a human-validated sample of claim-level faithfulness judgments (or an LLM-as-judge step itself validated against human labels), (3) a stronger non-trivial baseline than `llm_only` if the paper claims more than "grounding beats no grounding", (4) resolution of the hybrid-ablation finding above, and (5) at least one real/IFC-derived layout before claiming generalization beyond this synthetic dataset.
 
 ## Phase 4C additions (entity linking + causal evidence diagnostics)
 
@@ -127,7 +129,8 @@ specific axes. **No new real-provider run has been executed for Phase
 `tests/test_entity_linking.py`, `tests/test_phase_4c.py`) validated
 offline with the mock provider and Cypher-query unit tests, not a new
 performance result. A full real-provider re-run (dev smoke test first,
-then `--split test`) should only happen after this phase is itself
-reviewed, exactly as the existing policy below requires.
+then `--split diagnostic`, since there is no `test` split — Phase 4D)
+should only happen after this phase is itself reviewed, exactly as the
+existing policy below requires.
 
-**Bottom line on what's safe right now:** (A) a small real-provider **smoke test** on `--split dev --limit 5` is safe and recommended to verify the integration. (B) a **test-split real-provider run** (`--split test`) is now safe to execute (split leakage fixed, Q068 fixed, resume/failure handling hardened) and its numbers can be reported as a preliminary, honestly-scoped result. (C) **paper claims about hallucination reduction or semantic faithfulness are NOT yet supported** by anything in this repository — those require human validation and, per the ablation finding above, an improved vector-anchoring component before an RQ2 superiority claim can be made at all.
+**Bottom line on what's safe right now:** (A) a small real-provider **smoke test** on `--split dev --limit 5` is safe and recommended to verify the integration. (B) a **`diagnostic`-split real-provider run** (`--split diagnostic`) is safe to execute as a routing-coverage check (split leakage fixed, Q068 fixed, resume/failure handling hardened) — but **its numbers must be reported as a paraphrase-routing diagnostic only, never as a headline/generalization result** (Phase 4D: reporting these as headline was itself the bug this phase fixes). There is currently no `test` split to run at all — `--split test` will error with "No questions found" until one is authored. (C) **paper claims about hallucination reduction or semantic faithfulness are NOT yet supported** by anything in this repository — those require human validation and, per the ablation finding above, an improved vector-anchoring component before an RQ2 superiority claim can be made at all.

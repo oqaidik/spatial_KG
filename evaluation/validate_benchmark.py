@@ -31,7 +31,7 @@ from kg_builder.sample_data import RELATIONSHIPS as _LEGACY_RELS  # noqa: E402
 BENCHMARK_PATH = ROOT / "evaluation" / "benchmark_questions.json"
 
 REQUIRED_FIELDS = ["question_id", "question", "question_type", "gold_evidence"]
-VALID_SPLITS = {"dev", "test", "stress"}
+VALID_SPLITS = {"dev", "test", "stress", "diagnostic"}
 
 
 class Report:
@@ -277,10 +277,13 @@ def _jaccard(a: frozenset, b: frozenset) -> float:
 
 def check_split_overlap(questions: list[dict], report: Report,
                         template_threshold: float = 0.6) -> dict:
-    """Detect exact-text duplicates and template-level overlap across
-    dev/test/stress. Exact duplicates between dev and test are CRITICAL
-    (direct leakage into the held-out set); everything else is a WARNING
-    the report lists for human review."""
+    """Detect exact-text duplicates and template-level overlap across all
+    splits present (dev/test/stress/diagnostic). Exact duplicates between
+    dev and test are CRITICAL (direct leakage into the held-out set);
+    everything else — including dev/diagnostic template overlap, which is
+    expected by design since `diagnostic` questions are paraphrases of dev
+    templates (see `test_paraphrase_of` in benchmark_questions.json) — is a
+    WARNING the report lists for human review, not a failure."""
     by_split: dict[str, list[dict]] = {}
     for q in questions:
         by_split.setdefault(q.get("split", "unassigned"), []).append(q)

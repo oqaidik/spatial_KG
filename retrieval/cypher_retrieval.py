@@ -159,6 +159,14 @@ RETURN r AS room, collect(DISTINCT q) AS violated_requirements,
        collect(DISTINCT v) AS violations
 """
 
+Q_ROOM_NEIGHBORS = """
+MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)
+WHERE toLower(r.name) CONTAINS toLower($room_word)
+   OR toLower(r.type) CONTAINS toLower($room_word)
+MATCH (r)-[:ADJACENT_TO]-(n:Room)<-[:CONTAINS]-(lc)
+RETURN r AS room, collect(DISTINCT n) AS neighbors
+"""
+
 Q_EVIDENCE_FOR_VIOLATION = """
 MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)
 WHERE $room_id IS NULL OR r.id = $room_id
@@ -250,6 +258,124 @@ def are_rooms_adjacent(room_a: str, room_b: str,
         "adjacent": adjacent,
         "evidence": evidence,
         "cypher_used": Q_ROOMS_ADJACENT.strip(),
+    }
+
+
+def get_adjacency_evidence(room_word: str | None, layout_id: str | None = None) -> dict:
+    """Adjacency-based evidence (Phase 4D): for questions about a privacy/
+    adjacency concern near a named room ("is there evidence for a privacy
+    problem near the entry?"), the supporting fact is which rooms are
+    physically adjacent to the anchor room — not a VIOLATES edge on the
+    anchor room itself. Returns the anchor room plus every ADJACENT_TO
+    neighbor as evidence, with one reasoning path per neighbor."""
+    layout_id = _lid(layout_id)
+    if not room_word:
+        return {
+            "answer_type": "adjacency_evidence",
+            "layout_id": layout_id,
+            "answer": "No room was specified to check adjacency evidence for.",
+            "evidence": [],
+            "reasoning_paths": [],
+            "cypher_used": Q_ROOM_NEIGHBORS.strip(),
+        }
+    rows = _run(Q_ROOM_NEIGHBORS, room_word=room_word, layout_id=layout_id)
+    if not rows:
+        return {
+            "answer_type": "adjacency_evidence",
+            "layout_id": layout_id,
+            "answer": f"No room matching '{room_word}' was found in this layout.",
+            "evidence": [],
+            "reasoning_paths": [],
+            "cypher_used": Q_ROOM_NEIGHBORS.strip(),
+        }
+    room = rows[0]["room"]
+    neighbors = rows[0]["neighbors"]
+    evidence = [_node_evidence("Room", room)]
+    paths = []
+    for n in neighbors:
+        evidence.append(_node_evidence("Room", n))
+        paths.append({
+            "path_type": "room_adjacency",
+            "path": [f"Room:{room['id']}", "ADJACENT_TO", f"Room:{n['id']}"],
+        })
+    answer = (
+        f"{room.get('name')} is adjacent to: "
+        + ", ".join(n.get("name") for n in neighbors) + "."
+        if neighbors else
+        f"{room.get('name')} has no recorded adjacent rooms."
+    )
+    return {
+        "answer_type": "adjacency_evidence",
+        "layout_id": layout_id,
+        "answer": answer,
+        "evidence": evidence,
+        "reasoning_paths": paths,
+        "cypher_used": Q_ROOM_NEIGHBORS.strip(),
+    }
+
+
+def check_room_connectivity(room_a_word: str, room_b_word: str,
+                            layout_id: str | None = None,
+                            include_requirements: bool = False) -> dict:
+    """Adjacency check between two functionally-described rooms (Phase 4D),
+    optionally including the requirement(s) that govern either room type —
+    only when the question explicitly asks about a "requirement" (otherwise
+    adding unrelated Requirement evidence would only hurt precision on plain
+    adjacency questions like "does the cooking area connect to the living
+    zone?")."""
+    layout_id = _lid(layout_id)
+    rows_a = _run(Q_ROOM_BY_TYPE, room_word=room_a_word, layout_id=layout_id)
+    rows_b = _run(Q_ROOM_BY_TYPE, room_word=room_b_word, layout_id=layout_id)
+    room_a = rows_a[0]["room"] if rows_a else None
+    room_b = rows_b[0]["room"] if rows_b else None
+
+    evidence = []
+    if room_a:
+        evidence.append(_node_evidence("Room", room_a))
+    if room_b:
+        evidence.append(_node_evidence("Room", room_b))
+
+    adjacent = False
+    if room_a and room_b:
+        adj_rows = _run(Q_ROOMS_ADJACENT, room_a=room_a_word, room_b=room_b_word,
+                        layout_id=layout_id)
+        adjacent = any(r["adjacent"] for r in adj_rows)
+
+    if include_requirements:
+        seen_req_ids = set()
+        for room, word in ((room_a, room_a_word), (room_b, room_b_word)):
+            if not room:
+                continue
+            for row in _run(Q_APPLICABLE_REQUIREMENTS,
+                            room_type=room.get("type") or word):
+                req = row["requirement"]
+                if req["id"] in seen_req_ids:
+                    continue
+                seen_req_ids.add(req["id"])
+                evidence.append(_node_evidence("Requirement", req))
+                if row["clause"]:
+                    evidence.append(_node_evidence("RegulationClause", row["clause"]))
+
+    if room_a and room_b:
+        answer = (
+            f"Yes, {room_a.get('name')} connects to {room_b.get('name')}."
+            if adjacent else
+            f"No, {room_a.get('name')} does not connect to {room_b.get('name')}."
+        )
+    else:
+        missing = room_a_word if not room_a else room_b_word
+        answer = f"No room matching '{missing}' was found in this layout."
+
+    return {
+        "answer_type": "adjacency_check",
+        "layout_id": layout_id,
+        "answer": answer,
+        "adjacent": adjacent,
+        "evidence": evidence,
+        "cypher_used": (
+            Q_ROOM_BY_TYPE.strip() + "\n" + Q_ROOMS_ADJACENT.strip()
+            + (("\n" + Q_APPLICABLE_REQUIREMENTS.strip()) if include_requirements else "")
+        ),
     }
 
 
@@ -451,11 +577,19 @@ _ADJ_PAIR_RE = re.compile(
 # Generic compliance/defect/rule-break phrasing (Phase 4C paraphrases) that
 # should still route to the whole-layout violation explanation rather than
 # falling through to "unsupported", even when no specific room is named.
+#
+# Narrowed (Phase 4D) to multi-word compound phrases rather than bare words
+# like "fail"/"problem"/"acceptable"/"defect" — those bare forms are common
+# enough in ordinary AEC questions (e.g. "is the door width acceptable?" or
+# "what problem does the fire code address?") that they risked routing
+# unrelated questions to the whole-layout explanation instead of the more
+# specific branch (or a correct "unsupported"). Each alternative below is
+# anchored to the specific compliance-defect phrasing the Phase 4C paraphrase
+# family actually uses.
 _GENERIC_DEFECT_RE = re.compile(
-    r"\b(defect|encoded (rule|check)|spatial rule|rule (is |)broken|"
-    r"rule fails?|rule is violated|fail(s|ed)?|graph path|acceptable|"
-    r"pass all|everything fine|is fine with|problem|justify.*invalid|"
-    r"invalid label)\b",
+    r"\b(compliance defect|encoded (rule|check)|spatial rule|rule (is |)broken|"
+    r"rule fails?|rule is violated|graph path explains|pass(es)? all|"
+    r"everything fine|is fine with|compliance problem|acceptable under)\b",
     re.IGNORECASE,
 )
 
@@ -475,7 +609,10 @@ def answer_sample_question(question: str, layout_id: str | None = None) -> dict:
     linked_rooms = link_entities(question).detected_room_types
 
     if _CONNECT_RE.search(q) and len(linked_rooms) >= 2:
-        result = are_rooms_adjacent(linked_rooms[0], linked_rooms[1], layout_id)
+        result = check_room_connectivity(
+            linked_rooms[0], linked_rooms[1], layout_id,
+            include_requirements="requirement" in q,
+        )
     elif "adjacent" in q:
         match = _ADJ_PAIR_RE.search(question.strip())
         if match:
@@ -494,7 +631,15 @@ def answer_sample_question(question: str, layout_id: str | None = None) -> dict:
     ):
         result = check_room_compliance(room_word, layout_id)
     elif "evidence" in q:
-        result = get_evidence_for_violation(room_word, layout_id)
+        # "Evidence for a privacy/adjacency problem" is a fact about which
+        # rooms are physically adjacent, not a VIOLATES edge on the named
+        # room itself — route those to the adjacency-evidence query rather
+        # than the (unrelated) direct-violation lookup (Phase 4D fix, Q077).
+        topics = link_entities(question).detected_requirement_topics
+        if {"privacy", "adjacency"} & set(topics):
+            result = get_adjacency_evidence(room_word, layout_id)
+        else:
+            result = get_evidence_for_violation(room_word, layout_id)
     elif "which room" in q and ("area" in q or "violat" in q):
         inv = get_invalid_rooms(layout_id)
         evidence = [e for v in inv["violations"] for e in v["evidence"]]

@@ -1,0 +1,183 @@
+{
+  "method": "llm_only",
+  "split": "stress",
+  "generated_at_utc": "2026-08-02T11:12:21.836957+00:00",
+  "outputs": [
+    {
+      "question_id": "Q061",
+      "result": {
+        "question": "What makes this apartment non-compliant?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q062",
+      "result": {
+        "question": "Which spatial rule is broken here?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q063",
+      "result": {
+        "question": "Does the cooking area connect to the main living zone?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q064",
+      "result": {
+        "question": "Is there any compliance problem, or is the layout acceptable?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q065",
+      "result": {
+        "question": "Show the evidence path for the failed requirement.",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q066",
+      "result": {
+        "question": "Is the kitchen not adjacent to the living room?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q067",
+      "result": {
+        "question": "What is the acoustic insulation rating of the walls between the bedroom and living room?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    },
+    {
+      "question_id": "Q068",
+      "result": {
+        "question": "Is everything fine with this apartment?",
+        "method": "llm_only",
+        "generated_answer": "Answering without retrieval: I cannot verify the actual layout. In general, building codes impose minimum areas and adjacency rules, but without evidence I cannot state which element (if any) is non-compliant. (LLM-only baseline, no citations available.)",
+        "retrieval_context": null,
+        "citations": {},
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": false,
+          "cited_ids": [],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "No retrieval: the model cannot know the actual layout.",
+          "Any specific claim about the design would be a hallucination."
+        ]
+      }
+    }
+  ]
+}

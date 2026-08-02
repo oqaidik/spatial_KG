@@ -87,9 +87,14 @@ class TestSplitSelection:
     def test_real_provider_load_questions_filters_by_split(self):
         from evaluation.run_real_provider_evaluation import _load_questions
 
-        test_qs = _load_questions("test", None)
-        assert len(test_qs) > 0
-        assert all(q.get("split", "dev") == "test" for q in test_qs)
+        # 'test' is currently empty (Phase 4D): Q069-Q080 were retired from
+        # the headline 'test' split to 'diagnostic' (see
+        # evaluation/run_full_evaluation.py). 'diagnostic' is the populated
+        # split closest in spirit to what this test is actually checking
+        # (that filtering by a specific non-'all' split works).
+        diagnostic_qs = _load_questions("diagnostic", None)
+        assert len(diagnostic_qs) > 0
+        assert all(q.get("split", "dev") == "diagnostic" for q in diagnostic_qs)
 
     def test_real_provider_load_questions_all_returns_everything(self):
         from evaluation.run_real_provider_evaluation import _load_questions

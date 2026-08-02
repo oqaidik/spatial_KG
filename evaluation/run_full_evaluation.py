@@ -23,6 +23,7 @@ import argparse
 import csv
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean
 
@@ -112,7 +113,8 @@ def _confidence_of(result: dict):
     return confidence
 
 
-def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
+def evaluate_method(method: str, run_fn, questions: list[dict],
+                    split: str = "all") -> dict:
     per_question = []
     raw_outputs = []
 
@@ -149,9 +151,26 @@ def evaluate_method(method: str, run_fn, questions: list[dict]) -> dict:
             record["retrieval_confidence"] = confidence
         per_question.append(record)
 
+    # Raw outputs are versioned by split (Phase 4D): a `--split dev` run and
+    # a `--split test`/`diagnostic` run of the same method no longer
+    # silently overwrite each other's raw/<method>.json with only whichever
+    # split happened to run last. RAW_DIR/<split>/<method>.json is the
+    # split-scoped, authoritative copy; RAW_DIR/<method>.json is kept as a
+    # "most recent run, any split" convenience copy for tools that don't
+    # care which split produced it (e.g. evaluation/extract_case_studies.py).
     RAW_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "method": method,
+        "split": split,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "outputs": raw_outputs,
+    }
     with open(RAW_DIR / f"{method}.json", "w", encoding="utf-8") as f:
-        json.dump({"method": method, "outputs": raw_outputs}, f, indent=2)
+        json.dump(payload, f, indent=2)
+    split_dir = RAW_DIR / split
+    split_dir.mkdir(parents=True, exist_ok=True)
+    with open(split_dir / f"{method}.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
 
     return aggregate_records(per_question)
 
@@ -262,7 +281,8 @@ def write_main_csv(evaluations: dict, path: Path) -> None:
             )
 
 
-def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
+def write_summary_md(evaluations: dict, n_questions: int, path: Path,
+                     split: str = "all") -> None:
     fmt = lambda v: "-" if v is None else f"{v}"  # noqa: E731
     core = ["macro_precision", "macro_recall", "macro_f1",
             "micro_precision", "micro_recall", "micro_f1",
@@ -272,20 +292,47 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
     claim = ["cited_claim_rate", "unknown_citation_rate",
              "high_risk_claim_rate", "abstention_claim_rate"]
 
+    if split == "diagnostic":
+        banner = (
+            "**DIAGNOSTIC SPLIT — NOT a headline held-out result (Phase 4D).** "
+            "These are the Q069-Q080 functional/causal paraphrase questions "
+            "(`test_paraphrase_of` in `evaluation/benchmark_questions.json`), "
+            "kept specifically to probe router/entity-linking coverage gaps "
+            "(e.g. \"What compliance defect does this unit contain?\"). They "
+            "were originally mis-tagged `test` and reported as if they were "
+            "the headline generalization result — they are not: they were "
+            "authored to stress specific paraphrase families, not sampled as "
+            "a clean held-out set. Use this report to track routing/coverage "
+            "regressions only; do not cite it as a generalization result and "
+            "do not tune thresholds against it."
+        )
+    else:
+        banner = (
+            "**If this file covers all splits combined (default `run_full_evaluation.py` "
+            "invocation), it is DESCRIPTIVE ONLY — dev, stress, and diagnostic "
+            "questions are pooled together (plus `test` once a genuine held-out "
+            "split is authored — see below). `full_evaluation_dev_summary.md` is "
+            "a tuning diagnostic, not a result; `full_evaluation_stress_summary.md` "
+            "is reported separately as a robustness probe; "
+            "`full_evaluation_diagnostic_summary.md` is a paraphrase-routing "
+            "probe, NOT a headline result (Phase 4D — see its own banner). "
+            "There is currently no populated `test` split: the questions "
+            "previously tagged `test` (Q069-Q080) were retired to `diagnostic` "
+            "because they were written to stress-test paraphrase routing, not "
+            "sampled as a clean held-out set — a genuine held-out `test` split "
+            "still needs to be authored before any headline generalization "
+            "number can be reported.**"
+        )
+
     lines = [
-        "# Full Evaluation Summary (Phase 4C)",
+        "# Full Evaluation Summary (Phase 4D)",
         "",
         f"Benchmark: **{n_questions} questions** across 10 categories, including "
         "3 deliberately unanswerable (insufficient-evidence) probes.",
         "",
         "LLM provider: mock (deterministic) unless LLM_PROVIDER is set.",
         "",
-        "**If this file covers all splits combined (default `run_full_evaluation.py` "
-        "invocation), it is DESCRIPTIVE ONLY — dev, test, and stress questions "
-        "are pooled together. Report `full_evaluation_test_summary.md` as the "
-        "headline held-out result; `full_evaluation_dev_summary.md` is a tuning "
-        "diagnostic, not a result; `full_evaluation_stress_summary.md` is "
-        "reported separately as a robustness probe.**",
+        banner,
         "",
         "## Macro vs. micro metrics",
         "",
@@ -390,8 +437,10 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
         "Grouped results: `full_evaluation_by_question_type.csv`, "
         "`full_evaluation_by_reasoning_type.csv`, "
         "`full_evaluation_by_capability.csv`, `full_evaluation_by_split.csv`. "
-        "Threshold tuning must only use the `dev` split; `test` and `stress` "
-        "results should be reported separately and treated as locked/held-out.",
+        "Threshold tuning must only use the `dev` split; `stress` and "
+        "`diagnostic` results should be reported separately and treated as "
+        "locked/held-out (diagnostic is a routing probe, not a "
+        "generalization result — see the banner above).",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -410,19 +459,27 @@ def _filter_evaluations(evaluations: dict, split: str) -> dict:
 def _write_split_outputs(evaluations: dict, n_questions: int, split_label: str,
                          prefix: str) -> None:
     write_main_csv(evaluations, RESULTS_DIR / f"{prefix}_table.csv")
-    write_summary_md(evaluations, n_questions, RESULTS_DIR / f"{prefix}_summary.md")
+    write_summary_md(evaluations, n_questions, RESULTS_DIR / f"{prefix}_summary.md",
+                     split=split_label)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--split", choices=["dev", "test", "stress", "all"], default="all",
+        "--split", choices=["dev", "test", "stress", "diagnostic", "all"],
+        default="all",
         help="Benchmark split to evaluate. 'all' (default) runs every "
              "question and writes split-specific summaries in addition to "
              "the combined report — the combined ('all') numbers are "
-             "descriptive only, NOT a headline generalization result; "
-             "report the 'test' split for that. A specific split runs only "
-             "that subset and writes only its own outputs.",
+             "descriptive only, NOT a headline generalization result. "
+             "'test' is currently EMPTY (Phase 4D): the Q069-Q080 paraphrase "
+             "questions previously tagged 'test' were retired from headline "
+             "held-out reporting and re-tagged 'diagnostic' because they "
+             "were written to probe/expose routing gaps, not to serve as a "
+             "clean held-out sample — report 'diagnostic' as a paraphrase-"
+             "robustness probe, NOT a headline generalization result, until "
+             "a genuine held-out 'test' split is authored. A specific split "
+             "runs only that subset and writes only its own outputs.",
     )
     args = parser.parse_args()
 
@@ -438,7 +495,7 @@ def main() -> None:
     try:
         for method, run_fn in METHODS.items():
             print(f"Evaluating {method} ...")
-            evaluations[method] = evaluate_method(method, run_fn, questions)
+            evaluations[method] = evaluate_method(method, run_fn, questions, args.split)
     finally:
         from retrieval.cypher_retrieval import close_driver as close_cypher
         from retrieval.vector_rag import close_driver as close_vector
@@ -474,10 +531,15 @@ def main() -> None:
             f, indent=2,
         )
 
-    # Split-specific summaries derived from the same run (Phase 4B-1): dev
-    # is a tuning diagnostic, test is the headline held-out result, stress
-    # is reported separately and never used to tune anything.
-    for split in ("dev", "test", "stress"):
+    # Split-specific summaries derived from the same run (Phase 4B-1/4D): dev
+    # is a tuning diagnostic, stress is a robustness probe reported
+    # separately and never used to tune anything, diagnostic is the Phase 4C
+    # paraphrase-routing probe (also never used to tune anything — it was
+    # retired from headline reporting, see write_summary_md). There is
+    # currently no populated 'test' split (Phase 4D) pending a genuine
+    # held-out sample; the loop below simply skips it via `if not
+    # split_questions`.
+    for split in ("dev", "test", "stress", "diagnostic"):
         split_questions = [q for q in questions if q.get("split", "dev") == split]
         if not split_questions:
             continue
@@ -490,9 +552,11 @@ def main() -> None:
                 f, indent=2,
             )
         _write_split_outputs(split_evaluations, len(split_questions), split, prefix)
-    print("Wrote per-split summaries: full_evaluation_{dev,test,stress}_{summary.md,table.csv}. "
-          "The combined full_evaluation_summary.md below is DESCRIPTIVE ONLY — "
-          "report full_evaluation_test_summary.md as the headline result.")
+    print("Wrote per-split summaries: full_evaluation_{dev,stress,diagnostic}_"
+          "{summary.md,table.csv} (plus full_evaluation_test_* if a 'test' "
+          "split is populated). The combined full_evaluation_summary.md "
+          "below is DESCRIPTIVE ONLY and pools all splits including "
+          "'diagnostic' — it is not a headline generalization result.")
 
     write_main_csv(evaluations, RESULTS_DIR / "full_evaluation_table.csv")
     write_summary_md(evaluations, len(questions),

@@ -1,0 +1,4327 @@
+{
+  "method": "vector_rag_llm",
+  "split": "dev",
+  "generated_at_utc": "2026-08-02T11:11:28.718054+00:00",
+  "outputs": [
+    {
+      "question_id": "Q001",
+      "result": {
+        "question": "Why is the sample layout invalid?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6059399843215942,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.5965909957885742,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.596534252166748,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6059399843215942
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.5965909957885742
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.596534252166748
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q002",
+      "result": {
+        "question": "Explain the compliance problem with the bedroom in this layout.",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.76308274269104,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7325332164764404,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.7112082242965698,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.76308274269104
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7325332164764404
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.7112082242965698
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q003",
+      "result": {
+        "question": "What makes this floor plan non-compliant with the building requirements?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.700498104095459,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6804499626159668,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6775017976760864,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.700498104095459
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6804499626159668
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6775017976760864
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q004",
+      "result": {
+        "question": "Which room violates the minimum area requirement?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.854985237121582,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.753021240234375,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7525125741958618,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.854985237121582
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.753021240234375
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7525125741958618
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q005",
+      "result": {
+        "question": "Is the bedroom area above or below the minimum bedroom area threshold?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.8452277183532715,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7104760408401489,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7066526412963867,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.8452277183532715
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7104760408401489
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7066526412963867
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q006",
+      "result": {
+        "question": "Does the living room satisfy the 9 square metre minimum area rule for habitable rooms?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.8836038112640381,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7601590156555176,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.7388527393341064,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.8836038112640381
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7601590156555176
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.7388527393341064
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q007",
+      "result": {
+        "question": "Is the kitchen adjacent to the living room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7945804595947266,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6995959281921387,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6912966966629028,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7945804595947266
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6995959281921387
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6912966966629028
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q008",
+      "result": {
+        "question": "Is the bedroom adjacent to the bathroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_03",
+              "score": 0.7634739875793457,
+              "text": "4.2.3 Bathroom plumbing proximity. Bathrooms and toilets should be located adjacent to a designated plumbing zone or shared service wall to minimize pipe runs and maintenance access.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7458467483520508,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7061132192611694,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_03",
+            "section": "4.2.3",
+            "score": 0.7634739875793457
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7458467483520508
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7061132192611694
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q009",
+      "result": {
+        "question": "Is the entrance adjacent to the kitchen?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7738907337188721,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7332459688186646,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6800663471221924,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7738907337188721
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7332459688186646
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6800663471221924
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q010",
+      "result": {
+        "question": "Is the entrance adjacent to the living room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7840749025344849,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7107982635498047,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7065017223358154,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7840749025344849
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7107982635498047
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7065017223358154
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q011",
+      "result": {
+        "question": "Which requirement is violated by the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7827420234680176,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7518353462219238,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7318059206008911,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7827420234680176
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7518353462219238
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7318059206008911
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q012",
+      "result": {
+        "question": "What does the MinBedroomArea requirement demand?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7478506565093994,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.704195499420166,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.6984431743621826,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7478506565093994
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.704195499420166
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.6984431743621826
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q013",
+      "result": {
+        "question": "Which formalized requirement applies to the kitchen in this project?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7504329681396484,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6579056978225708,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6476659774780273,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7504329681396484
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6579056978225708
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6476659774780273
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q014",
+      "result": {
+        "question": "What graph evidence supports the violation?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.6294798851013184,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.561105489730835,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.5537981986999512,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.6294798851013184
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.561105489730835
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.5537981986999512
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q015",
+      "result": {
+        "question": "Which regulation clause supports the MinBedroomArea requirement?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7169797420501709,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6979877948760986,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.6969881057739258,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7169797420501709
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6979877948760986
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.6969881057739258
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q016",
+      "result": {
+        "question": "Trace the full evidence chain from the violating room to the regulation text.",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6450886726379395,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6123256683349609,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.5787882804870605,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6450886726379395
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6123256683349609
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.5787882804870605
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q017",
+      "result": {
+        "question": "Which rooms are adjacent to the living room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7457553148269653,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7454805374145508,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7389886379241943,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7457553148269653
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7454805374145508
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7389886379241943
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q018",
+      "result": {
+        "question": "Which rooms are directly connected to the living room by a passable opening?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.8246952295303345,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7627301216125488,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7180271148681641,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.8246952295303345
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7627301216125488
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7180271148681641
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q019",
+      "result": {
+        "question": "Which rooms are adjacent to the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7675964832305908,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7573442459106445,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.7443461418151855,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7675964832305908
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7573442459106445
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.7443461418151855
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q020",
+      "result": {
+        "question": "What is the minimum clear opening width required for internal doors?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.9243030548095703,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.7179338932037354,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7132524251937866,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.9243030548095703
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.7179338932037354
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7132524251937866
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q021",
+      "result": {
+        "question": "What does the daylight requirement say about windows in habitable rooms?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.8833737373352051,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7179999351501465,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7088644504547119,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.8833737373352051
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7179999351501465
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7088644504547119
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q022",
+      "result": {
+        "question": "How much enclosed storage space must a dwelling provide?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.8544254302978516,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7716577053070068,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7207193374633789,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.8544254302978516
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7716577053070068
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7207193374633789
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q023",
+      "result": {
+        "question": "Does the layout satisfy the kitchen adjacency clause requiring the kitchen to adjoin the living or dining area?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.8819737434387207,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6900539398193359,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.680076003074646,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.8819737434387207
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6900539398193359
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.680076003074646
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q024",
+      "result": {
+        "question": "Does the entrance comply with the rule that it must connect to a circulation space rather than opening into a bedroom or bathroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.884475827217102,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_09",
+              "score": 0.7692034244537354,
+              "text": "4.5.2 Accessible circulation. Circulation routes within the dwelling shall maintain a clear width of at least 1.20 metres on accessible routes connecting the entrance, living area, one bedroom, and one bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7000572681427002,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.884475827217102
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_09",
+            "section": "4.5.2",
+            "score": 0.7692034244537354
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7000572681427002
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q025",
+      "result": {
+        "question": "Is the bathroom reachable without passing through the bedroom, as the privacy separation rule requires?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.8416445255279541,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_03",
+              "score": 0.7310299873352051,
+              "text": "4.2.3 Bathroom plumbing proximity. Bathrooms and toilets should be located adjacent to a designated plumbing zone or shared service wall to minimize pipe runs and maintenance access.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7046362161636353,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.8416445255279541
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_03",
+            "section": "4.2.3",
+            "score": 0.7310299873352051
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7046362161636353
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q026",
+      "result": {
+        "question": "Does the garage comply with the parking requirements?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6015880107879639,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.5971474647521973,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.594707727432251,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6015880107879639
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.5971474647521973
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.594707727432251
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q027",
+      "result": {
+        "question": "What is the glazed window area of the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.7724664211273193,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7025711536407471,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6664667129516602,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.7724664211273193
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7025711536407471
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6664667129516602
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q028",
+      "result": {
+        "question": "Are the rooms on the second floor compliant?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.7361984252929688,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7335212230682373,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7262983322143555,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.7361984252929688
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7335212230682373
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7262983322143555
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q029",
+      "result": {
+        "question": "What is the floor area of the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.814816951751709,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.7070121765136719,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6936118602752686,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.814816951751709
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.7070121765136719
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6936118602752686
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q030",
+      "result": {
+        "question": "How many rooms does the ground floor contain?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7547004222869873,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.7360067367553711,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.7224751710891724,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7547004222869873
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.7360067367553711
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.7224751710891724
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q031",
+      "result": {
+        "question": "Does this layout violate any requirement?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.66241455078125,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6536517143249512,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.6506435871124268,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.66241455078125
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6536517143249512
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.6506435871124268
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q032",
+      "result": {
+        "question": "Does the bedroom meet the minimum bedroom area requirement?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.8635668754577637,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7327980995178223,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7134811878204346,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.8635668754577637
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7327980995178223
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7134811878204346
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q033",
+      "result": {
+        "question": "Is the kitchen adjacent to the living room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7945804595947266,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6995959281921387,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6912966966629028,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7945804595947266
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6995959281921387
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6912966966629028
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q034",
+      "result": {
+        "question": "What is the floor area of the storage room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.7945170402526855,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7758464813232422,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.7085189819335938,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.7945170402526855
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7758464813232422
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.7085189819335938
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q035",
+      "result": {
+        "question": "Which rooms are adjacent to the living room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7457553148269653,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7454805374145508,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7389886379241943,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7457553148269653
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7454805374145508
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7389886379241943
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q036",
+      "result": {
+        "question": "Does the layout satisfy the kitchen adjacency clause requiring the kitchen to adjoin the living area?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.8788337707519531,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6885757446289062,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6807562112808228,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.8788337707519531
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6885757446289062
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6807562112808228
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q037",
+      "result": {
+        "question": "Why is this layout invalid?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6190979480743408,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6009269952774048,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.5942902565002441,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6190979480743408
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6009269952774048
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.5942902565002441
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q038",
+      "result": {
+        "question": "Is the kitchen adjacent to the living room?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7945804595947266,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6995959281921387,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6912966966629028,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7945804595947266
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6995959281921387
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6912966966629028
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q039",
+      "result": {
+        "question": "Which requirement is violated by the kitchen?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7455878257751465,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6872408390045166,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.686780571937561,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7455878257751465
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6872408390045166
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.686780571937561
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q040",
+      "result": {
+        "question": "What graph evidence supports the violation?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.6294798851013184,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.561105489730835,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.5537981986999512,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.6294798851013184
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.561105489730835
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.5537981986999512
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q041",
+      "result": {
+        "question": "Which rooms are adjacent to the kitchen?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.814868688583374,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.7584149837493896,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.744537353515625,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.814868688583374
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.7584149837493896
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.744537353515625
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q042",
+      "result": {
+        "question": "Does this layout have a balcony that meets the requirements?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6392490863800049,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.6378617286682129,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.622546911239624,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6392490863800049
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.6378617286682129
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.622546911239624
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q043",
+      "result": {
+        "question": "Why is this layout invalid?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6190979480743408,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6009269952774048,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.5942902565002441,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6190979480743408
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6009269952774048
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.5942902565002441
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q044",
+      "result": {
+        "question": "Is the bathroom adjacent to the kitchen?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_03",
+              "score": 0.783550500869751,
+              "text": "4.2.3 Bathroom plumbing proximity. Bathrooms and toilets should be located adjacent to a designated plumbing zone or shared service wall to minimize pipe runs and maintenance access.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.7583961486816406,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7032982110977173,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_03",
+            "section": "4.2.3",
+            "score": 0.783550500869751
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.7583961486816406
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7032982110977173
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q045",
+      "result": {
+        "question": "Which requirement is violated by the bathroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.746320366859436,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_03",
+              "score": 0.7440249919891357,
+              "text": "4.2.3 Bathroom plumbing proximity. Bathrooms and toilets should be located adjacent to a designated plumbing zone or shared service wall to minimize pipe runs and maintenance access.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7194774150848389,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.746320366859436
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_03",
+            "section": "4.2.3",
+            "score": 0.7440249919891357
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7194774150848389
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q046",
+      "result": {
+        "question": "What graph evidence supports the violation?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.6294798851013184,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.561105489730835,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.5537981986999512,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.6294798851013184
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.561105489730835
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.5537981986999512
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q047",
+      "result": {
+        "question": "What does the wet-room grouping clause recommend?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.8306574821472168,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7192566394805908,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.6862108707427979,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.8306574821472168
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7192566394805908
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.6862108707427979
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q048",
+      "result": {
+        "question": "Does the bedroom meet the minimum bedroom area requirement?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.8635668754577637,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7327980995178223,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7134811878204346,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.8635668754577637
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7327980995178223
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7134811878204346
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q049",
+      "result": {
+        "question": "Why is this layout invalid?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6190979480743408,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6009269952774048,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.5942902565002441,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6190979480743408
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6009269952774048
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.5942902565002441
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q050",
+      "result": {
+        "question": "Is the bedroom adjacent to the entrance?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7544885873794556,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7526891231536865,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.6936578750610352,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7544885873794556
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7526891231536865
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.6936578750610352
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q051",
+      "result": {
+        "question": "Which requirement is violated by the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7827420234680176,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7518353462219238,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7318059206008911,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7827420234680176
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7518353462219238
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7318059206008911
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q052",
+      "result": {
+        "question": "What graph evidence supports the violation?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.6294798851013184,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.561105489730835,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.5537981986999512,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.6294798851013184
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.561105489730835
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.5537981986999512
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q053",
+      "result": {
+        "question": "Which rooms are adjacent to the entrance?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.8091140985488892,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7403419017791748,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.7388651371002197,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.8091140985488892
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7403419017791748
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.7388651371002197
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q054",
+      "result": {
+        "question": "What is the ceiling height of the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7147588729858398,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.6449155807495117,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.6225695610046387,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7147588729858398
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.6449155807495117
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.6225695610046387
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q055",
+      "result": {
+        "question": "Why is this layout invalid?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_10",
+              "score": 0.6190979480743408,
+              "text": "4.5.3 Wet-room grouping. Wet rooms (kitchen, bathroom, toilet, laundry) should be grouped horizontally and stacked vertically across floors where practical to consolidate service shafts.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.3",
+              "category": "services"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.6009269952774048,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            },
+            {
+              "chunk_id": "CHUNK_08",
+              "score": 0.5942902565002441,
+              "text": "4.5.1 Storage provision. Each dwelling shall provide enclosed storage space of at least 2 percent of the total floor area, accessible from a circulation area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.5.1",
+              "category": "storage"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_10",
+            "section": "4.5.3",
+            "score": 0.6190979480743408
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.6009269952774048
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_08",
+            "section": "4.5.1",
+            "score": 0.5942902565002441
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q056",
+      "result": {
+        "question": "Which requirement is violated by the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7827420234680176,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7518353462219238,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7318059206008911,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7827420234680176
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7518353462219238
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7318059206008911
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q057",
+      "result": {
+        "question": "What is the door width of the bedroom?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.8088867664337158,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7059996128082275,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7039875984191895,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.8088867664337158
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7059996128082275
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7039875984191895
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q058",
+      "result": {
+        "question": "What is the minimum clear opening width required for internal doors?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.9243030548095703,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_04",
+              "score": 0.7179338932037354,
+              "text": "4.3.1 Daylight for habitable rooms. Every habitable room shall have at least one window opening to the outside, with a total glazed area of not less than 10 percent of the room floor area.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.1",
+              "category": "daylight"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.7132524251937866,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.9243030548095703
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_04",
+            "section": "4.3.1",
+            "score": 0.7179338932037354
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.7132524251937866
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q059",
+      "result": {
+        "question": "What graph evidence supports the violation?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_02",
+              "score": 0.6294798851013184,
+              "text": "4.2.2 Kitchen adjacency. The kitchen shall be directly adjacent to, or openly connected with, the living or dining area to support functional circulation between cooking and eating zones.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.2",
+              "category": "adjacency"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.561105489730835,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            },
+            {
+              "chunk_id": "CHUNK_05",
+              "score": 0.5537981986999512,
+              "text": "4.3.2 Entrance and circulation. The main entrance shall connect directly to a circulation space (hall or living area) and shall not open directly into a bedroom or bathroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.3.2",
+              "category": "circulation"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_02",
+            "section": "4.2.2",
+            "score": 0.6294798851013184
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.561105489730835
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_05",
+            "section": "4.3.2",
+            "score": 0.5537981986999512
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    },
+    {
+      "question_id": "Q060",
+      "result": {
+        "question": "Does the bedroom door meet the 0.8 metre accessibility minimum?",
+        "method": "vector_rag_llm",
+        "generated_answer": "The retrieved regulation text [V1] [V2] [V3] provides the rule context. (Mock provider: deterministic template over the supplied evidence.)",
+        "retrieval_context": {
+          "chunks": [
+            {
+              "chunk_id": "CHUNK_07",
+              "score": 0.8161492347717285,
+              "text": "4.4.2 Minimum door width. Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres; the main entrance door at least 0.90 metres.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.2",
+              "category": "accessibility"
+            },
+            {
+              "chunk_id": "CHUNK_01",
+              "score": 0.7379345893859863,
+              "text": "4.2.1 Minimum bedroom area. Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres. Rooms below this threshold shall not be classified as bedrooms.",
+              "source": "sample_building_requirements.md",
+              "section": "4.2.1",
+              "category": "space_dimensions"
+            },
+            {
+              "chunk_id": "CHUNK_06",
+              "score": 0.7277908325195312,
+              "text": "4.4.1 Bedroom privacy separation. Bedrooms shall not serve as passage rooms: access to any other habitable room or bathroom shall not require crossing a bedroom.",
+              "source": "sample_building_requirements.md",
+              "section": "4.4.1",
+              "category": "privacy"
+            }
+          ]
+        },
+        "citations": {
+          "V1": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_07",
+            "section": "4.4.2",
+            "score": 0.8161492347717285
+          },
+          "V2": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_01",
+            "section": "4.2.1",
+            "score": 0.7379345893859863
+          },
+          "V3": {
+            "type": "vector_chunk",
+            "chunk_id": "CHUNK_06",
+            "section": "4.4.1",
+            "score": 0.7277908325195312
+          }
+        },
+        "provider": "mock",
+        "faithfulness_checks": {
+          "has_citations": true,
+          "cited_ids": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "unknown_ids": [],
+          "unsupported_claims_detected": false,
+          "notes": []
+        },
+        "limitations": [
+          "Evidence is regulation text only; instance facts are unavailable.",
+          "The model can explain rules but cannot verify the layout."
+        ]
+      }
+    }
+  ]
+}

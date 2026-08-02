@@ -48,7 +48,7 @@ def test_failed_call_excluded_from_aggregates_and_marks_run_incomplete(
     monkeypatch.setattr(rpe, "_check_env", lambda provider: [])
 
     monkeypatch.setattr(
-        sys, "argv", ["run_real_provider_evaluation.py", "--split", "test", "--limit", "2"]
+        sys, "argv", ["run_real_provider_evaluation.py", "--split", "diagnostic", "--limit", "2"]
     )
 
     import retrieval.cypher_retrieval as cypher_mod
@@ -83,7 +83,7 @@ def test_successful_call_is_complete_and_scored(tmp_path, monkeypatch):
     monkeypatch.setattr(rpe, "_check_env", lambda provider: [])
 
     monkeypatch.setattr(
-        sys, "argv", ["run_real_provider_evaluation.py", "--split", "test", "--limit", "1"]
+        sys, "argv", ["run_real_provider_evaluation.py", "--split", "diagnostic", "--limit", "1"]
     )
 
     import retrieval.cypher_retrieval as cypher_mod

@@ -72,15 +72,16 @@ _ROOM_PHRASES: list[tuple[str, str]] = [
     (r"\brest(ing)?\s+room\b", "bedroom"),
     (r"\bnight\s+zone\b", "bedroom"),
     # kitchen / cooking
-    (r"\bcooking\s+(space|area|zone|room)\b", "kitchen"),
-    (r"\bfood\s+preparation\s+(zone|area|space)\b", "kitchen"),
+    (r"\bcooking\s+(space|area|zone|room)s?\b", "kitchen"),
+    (r"\bfood\s+preparation\s+(zone|area|space)s?\b", "kitchen"),
     (r"\bkitchen(ette)?\b", "kitchen"),
+    (r"\bcooking\b", "kitchen"),
     # living / dining / day zone
-    (r"\bmain\s+day\s+(zone|area)\b", "living"),
-    (r"\bday\s+(zone|area)\b", "living"),
-    (r"\bliving\s+(zone|area|room|space)\b", "living"),
-    (r"\bcommunal\s+(living\s+)?(space|area|zone)\b", "living"),
-    (r"\bdining\s+(area|zone|room|space)\b", "dining"),
+    (r"\bmain\s+day\s+(zone|area)s?\b", "living"),
+    (r"\bday\s+(zone|area)s?\b", "living"),
+    (r"\bliving\s+(zone|area|room|space)s?\b", "living"),
+    (r"\bcommunal\s+(living\s+)?(space|area|zone)s?\b", "living"),
+    (r"\bdining\s+(area|zone|room|space)s?\b", "dining"),
     (r"\bgathering\s+space\b", "living"),
     # bathroom / wet room
     (r"\bwet\s+room\b", "bathroom"),

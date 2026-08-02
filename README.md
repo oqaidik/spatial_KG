@@ -295,15 +295,18 @@ $env:LLM_MODEL="your_model_name_here"
 $env:ANTHROPIC_API_KEY="your_api_key_here"
 
 # Dry run: no API calls, prints split/plan/estimated calls/model/hash/worktree state
-python evaluation/run_real_provider_evaluation.py --dry-run --split test
+python evaluation/run_real_provider_evaluation.py --dry-run --split diagnostic
 
 # Smoke test on dev (never report dev-split numbers as a result)
 python evaluation/run_real_provider_evaluation.py --split dev --limit 5
 
-# Paper-facing headline run: the locked, held-out test split
-python evaluation/run_real_provider_evaluation.py --split test --resume
+# Diagnostic split: paraphrase-routing coverage check, NOT a headline result
+# (Phase 4D: `test` is currently EMPTY — the questions that used to run here
+# were retired to `diagnostic` because they were never a clean held-out
+# sample; see docs/evaluation_framework.md, "Benchmark splits")
+python evaluation/run_real_provider_evaluation.py --split diagnostic --resume
 
-# Stress split, reported separately — never folded into the test headline
+# Stress split, reported separately — never folded into any headline number
 python evaluation/run_real_provider_evaluation.py --split stress
 
 # Paper-oriented tables and grouped analysis
@@ -346,7 +349,7 @@ A second independent re-audit found the Phase 4B-0 fixes correct but the reposit
 
 ```bash
 python evaluation/validate_benchmark.py          # now also reports split-overlap/duplicate counts
-python evaluation/run_full_evaluation.py --split test      # headline result
+python evaluation/run_full_evaluation.py --split test      # headline result at the time (see Phase 4D below — retired)
 python evaluation/run_full_evaluation.py --split stress    # robustness probe, reported separately
 python evaluation/run_threshold_ablation.py --split dev    # explicit; this is the only non-leakage mode
 python evaluation/run_real_provider_evaluation.py --dry-run --split test
@@ -354,6 +357,24 @@ pytest
 ```
 
 Key fixes: **Q068** relabeled from `insufficient_evidence` to answerable with correct door-width-violation gold evidence; the contaminated 12-question `test` split reassigned to `dev` and rebuilt from scratch with genuinely paraphrased wording (Q069-Q080) not used to tune retrieval; `evaluation/validate_benchmark.py` now detects exact and template-level (Jaccard-similarity) overlap across splits and fails on exact dev/test duplicates; every evaluation runner takes an explicit `--split` (required on the real-provider runner unless `--dry-run`); resume-cache compatibility now also checks prompt-template hash, regulation-corpus hash, and split, and a `get_provider_config()` helper (`llm/providers.py`) ensures an unset `LLM_MODEL` is recorded as its concrete fallback, never `null`; a failed real-provider call is marked `failed: true`, excluded from metric aggregates, and flips the run's `run_status` to `incomplete`; and doc language was corrected project-wide (hybrid ablation's actual finding — full fusion currently underperforms the graph-only variant — is now stated plainly instead of assuming hybrid superiority).
+
+**Note (Phase 4D): the "headline result" framing above was itself later found to be a bug.** Q069-Q080 were authored to stress-test specific entity-linking/causal-routing phrasings, then reported as a clean held-out sample — see the next section.
+
+## Phase 4D: retire the paraphrase probe from headline reporting; fix the routing gaps it exposed
+
+Running the Phase 4C entity-linking/causal-evidence work against `--split test` (Q069-Q080) surfaced two distinct problems, now both fixed:
+
+1. **Reporting bug**: those 12 questions were never a clean held-out sample — they were deliberately written to probe specific paraphrase/causal-routing phrasings (`test_paraphrase_of` on each question) — but were tagged `split: "test"` and reported as the paper-facing headline number. They are now tagged `split: "diagnostic"`; `test` is empty until a genuinely-sampled held-out split is authored. `run_full_evaluation.py --split diagnostic` and its summary banner make clear this is a routing-coverage probe, not a generalization result.
+2. **Real routing gaps** the probe exposed: the Cypher-only router had no branches for generic compliance-defect phrasing ("What compliance defect does this unit contain?", "Does the apartment pass all currently encoded checks?") — narrowed to specific compound phrases (not bare words like "fail"/"problem"/"acceptable", which are common in ordinary AEC questions) so it doesn't over-match; a "privacy problem near the entry" question was wrongly routed to a direct-VIOLATES lookup on the anchored room instead of an adjacency-evidence query (`get_adjacency_evidence`); a "cooking and living spaces connect" question needed a new `check_room_connectivity` helper that includes governing-requirement evidence only when the question says "requirement"; and the hybrid pipeline abstained (`insufficient_evidence`) on valid-layout compliance questions even though "checked, zero VIOLATES edges" is a definitive positive fact, not an absence of evidence — fixed via a `checked_all_violations` flag threaded through `expand_graph` → `score_retrieval_confidence` → `_compose_answer`.
+
+```bash
+python evaluation/run_full_evaluation.py --split dev
+python evaluation/run_full_evaluation.py --split stress
+python evaluation/run_full_evaluation.py --split diagnostic   # NOT a headline result — see banner in its own summary.md
+pytest
+```
+
+Raw per-method outputs are now versioned by split (`evaluation/results/raw/<split>/<method>.json`) in addition to the flat `evaluation/results/raw/<method>.json` "most recent run" convenience copy, so a `--split dev` run no longer silently clobbers a `--split stress` run's raw evidence with the same filename. New tests: `tests/test_cypher_routing.py` (offline routing-decision/regex adversarial tests) and `tests/test_cypher_routing_live.py` (live-Neo4j integration tests for the fixed questions — skipped, not failed, when Neo4j isn't reachable).
 
 ## Expected Paper Contribution
 
