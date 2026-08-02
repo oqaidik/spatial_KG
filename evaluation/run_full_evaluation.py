@@ -273,7 +273,7 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path) -> None:
              "high_risk_claim_rate", "abstention_claim_rate"]
 
     lines = [
-        "# Full Evaluation Summary (Phase 3B)",
+        "# Full Evaluation Summary (Phase 4C)",
         "",
         f"Benchmark: **{n_questions} questions** across 10 categories, including "
         "3 deliberately unanswerable (insufficient-evidence) probes.",

@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-07-31T12:13:25.872088+00:00",
-  "git_commit": "37351ce06c1c15073f34fd50600aa3f34bc419af",
+  "timestamp_utc": "2026-08-02T10:09:43.573425+00:00",
+  "git_commit": "8987676dec7d651811e5b9aa522beb285bf3dee9",
   "git_worktree_dirty": true,
   "llm_provider": "mock",
   "llm_model": "mock",
@@ -13,7 +13,7 @@
   "prompt_hash": "a5dc98f409d936e6",
   "source_hashes": {
     "retrieval/hybrid_graphrag.py": "b4282da7b77ba644",
-    "retrieval/cypher_retrieval.py": "ccff0d3875bd474a",
+    "retrieval/cypher_retrieval.py": "4a8e4797a03cd939",
     "retrieval/vector_rag.py": "354644dca8b2a872",
     "llm/answer_generation.py": "204b4fb4a5c54041",
     "llm/prompt_templates.py": "a5dc98f409d936e6",

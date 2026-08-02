@@ -448,6 +448,22 @@ _ADJ_PAIR_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Generic compliance/defect/rule-break phrasing (Phase 4C paraphrases) that
+# should still route to the whole-layout violation explanation rather than
+# falling through to "unsupported", even when no specific room is named.
+_GENERIC_DEFECT_RE = re.compile(
+    r"\b(defect|encoded (rule|check)|spatial rule|rule (is |)broken|"
+    r"rule fails?|rule is violated|fail(s|ed)?|graph path|acceptable|"
+    r"pass all|everything fine|is fine with|problem|justify.*invalid|"
+    r"invalid label)\b",
+    re.IGNORECASE,
+)
+
+# "connect"/"integrated" phrasing between two functional room descriptions
+# (e.g. "cooking space" / "main day zone") — route to the adjacency check
+# using entity-linked canonical room names (Phase 4C).
+_CONNECT_RE = re.compile(r"\bconnect|integrat", re.IGNORECASE)
+
 
 def answer_sample_question(question: str, layout_id: str | None = None) -> dict:
     """Route a benchmark question to the matching Cypher retrieval function.
@@ -456,8 +472,11 @@ def answer_sample_question(question: str, layout_id: str | None = None) -> dict:
     """
     q = question.lower()
     room_word = _room_in_question(question)
+    linked_rooms = link_entities(question).detected_room_types
 
-    if "adjacent" in q:
+    if _CONNECT_RE.search(q) and len(linked_rooms) >= 2:
+        result = are_rooms_adjacent(linked_rooms[0], linked_rooms[1], layout_id)
+    elif "adjacent" in q:
         match = _ADJ_PAIR_RE.search(question.strip())
         if match:
             result = are_rooms_adjacent(match.group(1), match.group(2), layout_id)
@@ -506,7 +525,10 @@ def answer_sample_question(question: str, layout_id: str | None = None) -> dict:
             "evidence": ev["evidence"],
             "cypher_used": ev["cypher_used"],
         }
-    elif "invalid" in q or "why" in q or "violat" in q or "non-compliant" in q:
+    elif (
+        "invalid" in q or "why" in q or "violat" in q or "non-compliant" in q
+        or _GENERIC_DEFECT_RE.search(q)
+    ):
         result = _explain_invalid_layout(layout_id)
     else:
         result = {

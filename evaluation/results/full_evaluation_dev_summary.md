@@ -1,4 +1,4 @@
-# Full Evaluation Summary (Phase 3B)
+# Full Evaluation Summary (Phase 4C)
 
 Benchmark: **60 questions** across 10 categories, including 3 deliberately unanswerable (insufficient-evidence) probes.
 
@@ -16,12 +16,12 @@ LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 
 | Method | macro_precision | macro_recall | macro_f1 | micro_precision | micro_recall | micro_f1 | reasoning_path_hit_rate | citation_validity |
 |---|---|---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.559 | 0.5037 | 0.5157 | 0.6917 | 0.522 | 0.595 | 0.0 | - |
+| cypher_only_retrieval | 0.5404 | 0.5 | 0.5095 | 0.7069 | 0.5157 | 0.5964 | 0.0 | - |
 | vector_only_retrieval | 0.1556 | 0.2269 | 0.1833 | 0.1556 | 0.1761 | 0.1652 | 0.0 | - |
 | hybrid_graphrag_retrieval | 0.2676 | 0.9543 | 0.433 | 0.2565 | 0.9371 | 0.4027 | 0.7568 | - |
 | llm_only | - | - | - | - | - | - | - | - |
 | vector_rag_llm | 0.1556 | 0.2269 | 0.1833 | 0.1556 | 0.1761 | 0.1652 | 0.0 | 1.0 |
-| cypher_llm | 0.559 | 0.5037 | 0.5157 | 0.6917 | 0.522 | 0.595 | 0.0 | 1.0 |
+| cypher_llm | 0.5404 | 0.5 | 0.5095 | 0.7069 | 0.5157 | 0.5964 | 0.0 | 1.0 |
 | hybrid_graphrag_llm | 0.2676 | 0.9543 | 0.433 | 0.2565 | 0.9371 | 0.4027 | 0.7568 | 1.0 |
 
 ## Claim-level faithfulness (Phase 3C, heuristic)
@@ -33,7 +33,7 @@ LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 | hybrid_graphrag_retrieval | 0.0 | 0.0 | 0.0 | 0.0 |
 | llm_only | 0.0 | 0.0 | 0.0 | 0.6667 |
 | vector_rag_llm | 0.5 | 0.0 | 0.0 | 0.0 |
-| cypher_llm | 0.325 | 0.0 | 0.0 | 0.2333 |
+| cypher_llm | 0.3167 | 0.0 | 0.0 | 0.2445 |
 | hybrid_graphrag_llm | 0.7278 | 0.0 | 0.0 | 0.0167 |
 
 ## Abstention and confidence (RQ4)
@@ -45,7 +45,7 @@ LLM provider: mock (deterministic) unless LLM_PROVIDER is set.
 | hybrid_graphrag_retrieval | 0.05 | 0.4 | 0.0182 | 0.6 | 0.9818 | 0.936 | a:57 p:0 i:3 |
 | llm_only | 1.0 | 1.0 | 1.0 | 0.0 | 0.0 | - | - |
 | vector_rag_llm | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | - | - |
-| cypher_llm | 0.35 | 1.0 | 0.2909 | 0.0 | 0.7091 | - | - |
+| cypher_llm | 0.3667 | 1.0 | 0.3091 | 0.0 | 0.6909 | - | - |
 | hybrid_graphrag_llm | 0.05 | 0.4 | 0.0182 | 0.6 | 0.9818 | 0.936 | a:57 p:0 i:3 |
 
 ## Modality-specific evidence quality (Phase 4B-0)
@@ -54,12 +54,12 @@ End-to-end precision/recall (above) can penalize a modality for evidence categor
 
 | Method | vector_chunk_precision | vector_chunk_recall | graph_entity_precision | graph_entity_recall | reasoning_path_precision | reasoning_path_recall |
 |---|---|---|---|---|---|---|
-| cypher_only_retrieval | 0.0 | 0.0 | 0.616 | 0.6912 | 0.0 | 0.0 |
+| cypher_only_retrieval | 0.0 | 0.0 | 0.5956 | 0.6871 | 0.0 | 0.0 |
 | vector_only_retrieval | 0.1556 | 0.8235 | 0.0 | 0.0 | 0.0 | 0.0 |
 | hybrid_graphrag_retrieval | 0.1556 | 0.8235 | 0.3676 | 0.9837 | 0.1318 | 0.7568 |
 | llm_only | - | - | - | - | - | - |
 | vector_rag_llm | 0.1556 | 0.8235 | 0.0 | 0.0 | 0.0 | 0.0 |
-| cypher_llm | 0.0 | 0.0 | 0.616 | 0.6912 | 0.0 | 0.0 |
+| cypher_llm | 0.0 | 0.0 | 0.5956 | 0.6871 | 0.0 | 0.0 |
 | hybrid_graphrag_llm | 0.1556 | 0.8235 | 0.3676 | 0.9837 | 0.1318 | 0.7568 |
 
 ## Expected hallucination risk notes

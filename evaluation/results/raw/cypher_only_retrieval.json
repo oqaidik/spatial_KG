@@ -4,11 +4,40 @@
     {
       "question_id": "Q069",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "violation_explanation",
         "layout_id": "layout_invalid_bedroom_area",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
-        "evidence": [],
-        "cypher_used": null,
+        "answer": "The layout is invalid because: Bedroom (area 7.5 m2) violates MinBedroomArea: Bedrooms must have a floor area of at least 9.0 m2.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "R4",
+            "properties": {
+              "area_m2": 7.5,
+              "name": "Bedroom",
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ1",
+            "properties": {
+              "unit": "m2",
+              "applies_to": "bedroom",
+              "name": "MinBedroomArea",
+              "description": "Bedrooms must have a floor area of at least 9.0 m2.",
+              "threshold": 9.0
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL1",
+            "properties": {
+              "code": "SAMPLE-CODE 4.2.1",
+              "text": "Habitable rooms used for sleeping shall have a minimum floor area of 9 square metres."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
         "question": "What compliance defect does this unit contain?"
       }
     },
@@ -91,22 +120,69 @@
     {
       "question_id": "Q071",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "adjacency_check",
         "layout_id": "layout_invalid_kitchen_adjacency",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
-        "evidence": [],
-        "cypher_used": null,
+        "answer": "No, kitchen is not adjacent to living.",
+        "adjacent": false,
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L3_R3",
+            "properties": {
+              "area_m2": 10.0,
+              "name": "Kitchen",
+              "type": "kitchen"
+            }
+          },
+          {
+            "node_label": "Room",
+            "id": "L3_R2",
+            "properties": {
+              "area_m2": 21.0,
+              "name": "Living Room",
+              "type": "living"
+            }
+          }
+        ],
+        "cypher_used": "MATCH (lc:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(a:Room),\n      (lc)-[:CONTAINS]->(b:Room)\nWHERE toLower(a.name) CONTAINS toLower($room_a)\n  AND toLower(b.name) CONTAINS toLower($room_b)\nOPTIONAL MATCH (a)-[rel:ADJACENT_TO]-(b)\nRETURN a AS room_a, b AS room_b, rel IS NOT NULL AS adjacent",
         "question": "Is the cooking space properly integrated with the main day zone?"
       }
     },
     {
       "question_id": "Q072",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "violation_explanation",
         "layout_id": "layout_invalid_bathroom_plumbing",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
-        "evidence": [],
-        "cypher_used": null,
+        "answer": "The layout is invalid because: Bathroom (area 4.5 m2) violates WetRoomGrouping: Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L4_R5",
+            "properties": {
+              "area_m2": 4.5,
+              "name": "Bathroom",
+              "type": "bathroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_WETROOM",
+            "properties": {
+              "applies_to": "bathroom",
+              "name": "WetRoomGrouping",
+              "description": "Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_WETROOM",
+            "properties": {
+              "code": "SAMPLE-CODE 4.5.3",
+              "text": "Wet rooms should be grouped horizontally and stacked vertically to consolidate service shafts."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
         "question": "Which encoded rule makes this candidate fail?"
       }
     },
@@ -151,33 +227,90 @@
     {
       "question_id": "Q074",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "violation_explanation",
         "layout_id": "layout_accessibility_issue",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
-        "evidence": [],
-        "cypher_used": null,
+        "answer": "The layout is invalid because: Bedroom (area 11.5 m2) violates MinDoorWidth: Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L6_R4",
+            "properties": {
+              "area_m2": 11.5,
+              "name": "Bedroom",
+              "door_width_m": 0.7,
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH",
+            "properties": {
+              "unit": "m",
+              "applies_to": "door",
+              "name": "MinDoorWidth",
+              "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+              "threshold": 0.8
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.2",
+              "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
         "question": "Is the access route acceptable under the encoded door-width requirement?"
       }
     },
     {
       "question_id": "Q075",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "violation_explanation",
         "layout_id": "layout_valid_compact",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
+        "answer": "No violations found; the layout appears valid.",
         "evidence": [],
-        "cypher_used": null,
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
         "question": "Does the apartment pass all currently encoded checks?"
       }
     },
     {
       "question_id": "Q076",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "violation_explanation",
         "layout_id": "layout_invalid_bathroom_plumbing",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
-        "evidence": [],
-        "cypher_used": null,
+        "answer": "The layout is invalid because: Bathroom (area 4.5 m2) violates WetRoomGrouping: Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L4_R5",
+            "properties": {
+              "area_m2": 4.5,
+              "name": "Bathroom",
+              "type": "bathroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_WETROOM",
+            "properties": {
+              "applies_to": "bathroom",
+              "name": "WetRoomGrouping",
+              "description": "Wet rooms (kitchen, bathroom) should be grouped near the plumbing zone."
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_WETROOM",
+            "properties": {
+              "code": "SAMPLE-CODE 4.5.3",
+              "text": "Wet rooms should be grouped horizontally and stacked vertically to consolidate service shafts."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
         "question": "Which graph path explains the failed compliance decision?"
       }
     },
@@ -235,11 +368,41 @@
     {
       "question_id": "Q079",
       "result": {
-        "answer_type": "unsupported",
+        "answer_type": "violation_explanation",
         "layout_id": "layout_accessibility_issue",
-        "answer": "This question is not covered by the Cypher-only baseline. Supported: layout validity, violations, adjacency, evidence paths.",
-        "evidence": [],
-        "cypher_used": null,
+        "answer": "The layout is invalid because: Bedroom (area 11.5 m2) violates MinDoorWidth: Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+        "evidence": [
+          {
+            "node_label": "Room",
+            "id": "L6_R4",
+            "properties": {
+              "area_m2": 11.5,
+              "name": "Bedroom",
+              "door_width_m": 0.7,
+              "type": "bedroom"
+            }
+          },
+          {
+            "node_label": "Requirement",
+            "id": "REQ_DOOR_WIDTH",
+            "properties": {
+              "unit": "m",
+              "applies_to": "door",
+              "name": "MinDoorWidth",
+              "description": "Internal doors serving habitable rooms must have a clear opening width of at least 0.8 m.",
+              "threshold": 0.8
+            }
+          },
+          {
+            "node_label": "RegulationClause",
+            "id": "CL_DOOR",
+            "properties": {
+              "code": "SAMPLE-CODE 4.4.2",
+              "text": "Internal doors serving habitable rooms shall provide a clear opening width of at least 0.80 metres."
+            }
+          }
+        ],
+        "cypher_used": "MATCH (:LayoutCandidate {id: $layout_id})-[:CONTAINS]->(r:Room)-[:VIOLATES]->(q:Requirement)\nOPTIONAL MATCH (q)-[:SUPPORTED_BY]->(c:RegulationClause)\nRETURN r AS room, q AS requirement, c AS clause",
         "question": "What accessibility rule fails for the bedroom's door?"
       }
     },
