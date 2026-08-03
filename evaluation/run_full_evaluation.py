@@ -36,6 +36,10 @@ from evaluation.abstention_metrics import (  # noqa: E402
     is_unanswerable,
 )
 from evaluation.answer_metrics import compute_answer_metrics  # noqa: E402
+from evaluation.causal_metrics import (  # noqa: E402
+    aggregate_causal_metrics,
+    compute_causal_metrics,
+)
 from evaluation.claim_faithfulness import score_claims  # noqa: E402
 from evaluation.method_registry import (  # noqa: E402
     METHODS,
@@ -71,6 +75,15 @@ ANSWER_METRIC_KEYS = [
 CLAIM_METRIC_KEYS = [
     "cited_claim_rate", "unknown_citation_rate",
     "high_risk_claim_rate", "abstention_claim_rate",
+]
+# Phase 4E: causal/violation-evidence metrics, reported as a SEPARATE table
+# (see evaluation/causal_metrics.py module docstring for why these are not
+# merged into MACRO_METRIC_KEYS/MODALITY_METRIC_KEYS above).
+CAUSAL_METRIC_KEYS = [
+    "causal_node_precision", "causal_node_recall",
+    "causal_path_precision", "causal_path_recall",
+    "negative_fact_precision", "negative_fact_recall",
+    "decision_accuracy", "causal_explanation_coverage",
 ]
 CAPABILITY_KEYS = [
     "requires_text_context", "requires_graph_context",
@@ -136,6 +149,11 @@ def evaluate_method(method: str, run_fn, questions: list[dict],
         }
         if method in RETRIEVAL_METHODS and "error" not in result:
             record["retrieval"] = compute_retrieval_metrics(q["gold_evidence"], result)
+        # Phase 4E: causal-evidence metrics, computed for every question
+        # (most will be vacuous/None — only questions with gold_causal_*
+        # fields score) and reported as a SEPARATE table, never merged into
+        # the macro/micro evidence tables above.
+        record["causal"] = compute_causal_metrics(q, result if "error" not in result else {})
         record["answer"] = compute_answer_metrics(
             answer, result.get("citations") or {}, q
         )
@@ -214,9 +232,15 @@ def aggregate_records(per_question: list[dict]) -> dict:
     for key in MODALITY_METRIC_KEYS:
         aggregates[key] = _avg(r.get("retrieval", {}).get(key) for r in per_question)
 
+    # Phase 4E: causal-evidence table, reported SEPARATELY from the macro/
+    # micro evidence tables above — see evaluation/causal_metrics.py.
+    causal_records = [r["causal"] for r in per_question if "causal" in r]
+    causal = aggregate_causal_metrics(causal_records) if causal_records else None
+
     return {
         "per_question": per_question,
         "aggregates": aggregates,
+        "causal": causal,
         "abstention": compute_abstention_metrics(abstention_records),
         "confidence": {
             "mean_score": _avg(confidence_scores),
@@ -279,6 +303,25 @@ def write_main_csv(evaluations: dict, path: Path) -> None:
                 + [data["abstention"].get(k, "") for k in abst_keys]
                 + [data["confidence"]["mean_score"]]
             )
+
+
+def write_causal_csv(evaluations: dict, path: Path) -> None:
+    """Phase 4E: causal/violation-evidence metrics as their own CSV, never
+    merged into full_evaluation_table.csv's macro/micro columns."""
+    causal_keys = ["causal_node_precision", "causal_node_recall",
+                   "causal_path_precision", "causal_path_recall",
+                   "negative_fact_precision", "negative_fact_recall",
+                   "decision_accuracy", "valid_case_support_rate",
+                   "causal_explanation_coverage", "n_causal_questions",
+                   "n_valid_cases", "n_total"]
+    if not any(data.get("causal") for data in evaluations.values()):
+        return
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["method"] + causal_keys)
+        for method, data in evaluations.items():
+            causal = data.get("causal") or {}
+            writer.writerow([method] + [causal.get(k, "") for k in causal_keys])
 
 
 def write_summary_md(evaluations: dict, n_questions: int, path: Path,
@@ -414,6 +457,43 @@ def write_summary_md(evaluations: dict, n_questions: int, path: Path,
             + " | ".join(fmt(data["aggregates"].get(k)) for k in modality) + " |"
         )
 
+    causal_keys = ["causal_node_precision", "causal_node_recall",
+                   "causal_path_precision", "causal_path_recall",
+                   "negative_fact_precision", "negative_fact_recall",
+                   "decision_accuracy", "valid_case_support_rate",
+                   "causal_explanation_coverage"]
+    any_causal = any(data.get("causal") for data in evaluations.values())
+    lines += [
+        "",
+        "## Causal / violation evidence (Phase 4E)",
+        "",
+        "Scored SEPARATELY from the macro/micro/modality evidence tables "
+        "above — see `evaluation/causal_metrics.py`. Only questions carrying "
+        "the optional `gold_causal_nodes`/`gold_causal_paths`/"
+        "`gold_negative_facts`/`expected_decision` fields contribute; a "
+        "retrieved `Violation` node that does not match gold counts as a "
+        "causal false positive (this is the property "
+        "`tests/test_causal_metrics.py` checks directly).",
+        "",
+    ]
+    if not any_causal:
+        lines += ["No questions in this report carry causal gold fields — "
+                  "table omitted.", ""]
+    else:
+        lines += [
+            "| Method | " + " | ".join(causal_keys) + " | n_causal | n_valid_cases |",
+            "|---|" + "---|" * (len(causal_keys) + 2),
+        ]
+        for method, data in evaluations.items():
+            causal = data.get("causal") or {}
+            lines.append(
+                f"| {method} | "
+                + " | ".join(fmt(causal.get(k)) for k in causal_keys)
+                + f" | {causal.get('n_causal_questions', 0)} | "
+                f"{causal.get('n_valid_cases', 0)} |"
+            )
+        lines.append("")
+
     lines += [
         "",
         "## Expected hallucination risk notes",
@@ -459,6 +539,7 @@ def _filter_evaluations(evaluations: dict, split: str) -> dict:
 def _write_split_outputs(evaluations: dict, n_questions: int, split_label: str,
                          prefix: str) -> None:
     write_main_csv(evaluations, RESULTS_DIR / f"{prefix}_table.csv")
+    write_causal_csv(evaluations, RESULTS_DIR / f"{prefix}_causal_table.csv")
     write_summary_md(evaluations, n_questions, RESULTS_DIR / f"{prefix}_summary.md",
                      split=split_label)
 
@@ -491,6 +572,7 @@ def main() -> None:
     )
     print(f"Loaded {len(questions)} questions (split={args.split}).")
 
+    environment_warnings = []
     evaluations = {}
     try:
         for method, run_fn in METHODS.items():
@@ -500,13 +582,17 @@ def main() -> None:
         from retrieval.cypher_retrieval import close_driver as close_cypher
         from retrieval.vector_rag import close_driver as close_vector
 
-        close_cypher()
-        close_vector()
+        try:
+            close_cypher()
+            close_vector()
+        except Exception as exc:
+            environment_warnings.append(f"Neo4j driver close failed (likely unavailable): {exc}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
     metadata = save_run_metadata(
         RESULTS_DIR / "run_metadata.json", BENCHMARK_PATH, len(questions),
         extra={"split": args.split, "question_ids": [q["question_id"] for q in questions]},
+        environment_warnings=environment_warnings,
     )
 
     if args.split != "all":
@@ -559,6 +645,7 @@ def main() -> None:
           "'diagnostic' — it is not a headline generalization result.")
 
     write_main_csv(evaluations, RESULTS_DIR / "full_evaluation_table.csv")
+    write_causal_csv(evaluations, RESULTS_DIR / "full_evaluation_causal_table.csv")
     write_summary_md(evaluations, len(questions),
                      RESULTS_DIR / "full_evaluation_summary.md")
 

@@ -45,6 +45,17 @@ def _git_commit() -> str | None:
         return None
 
 
+def _git_branch() -> str | None:
+    try:
+        branch = subprocess.check_output(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True,
+            stderr=subprocess.DEVNULL, timeout=10,
+        ).strip()
+        return branch or None
+    except Exception:
+        return None
+
+
 def _git_dirty() -> bool | None:
     """Whether the worktree has uncommitted changes. `None` if this isn't a
     git repo or git isn't available — treated as "unknown", not "clean"."""
@@ -93,17 +104,48 @@ def _source_hashes() -> dict:
 
 
 def _dependency_versions() -> dict:
+    """Package versions via importlib.metadata (Phase 4E fix) — reads the
+    installed distribution's metadata without importing the package. The
+    previous implementation did `importlib.import_module(pkg)` just to read
+    `__version__`, which for `sentence_transformers` meant loading the full
+    torch/transformers stack (seconds of heavyweight import cost, and a
+    potential download/network touch) on every metadata collection call,
+    including ones that never otherwise use that library."""
+    import importlib.metadata as _metadata
+
     versions = {}
-    for pkg in ("neo4j", "sentence_transformers", "anthropic"):
+    for pkg in ("neo4j", "sentence-transformers", "anthropic"):
+        key = pkg.replace("-", "_")
         try:
-            import importlib
-            versions[pkg] = getattr(importlib.import_module(pkg), "__version__", "unknown")
-        except Exception:
-            versions[pkg] = None
+            versions[key] = _metadata.version(pkg)
+        except _metadata.PackageNotFoundError:
+            versions[key] = None
     return versions
 
 
-def collect_run_metadata(benchmark_path: Path, n_questions: int) -> dict:
+def run_id(prefix: str | None = None) -> str:
+    """UTC-timestamp + short git-commit run identifier, e.g.
+    `20260803T120000Z_1934b62` (or `20260803T120000Z_nogit` outside a git
+    checkout). Follows the same "no absolute paths, git-commit-anchored"
+    convention as the rest of this module so run directories/filenames sort
+    chronologically and are traceable back to the exact code that produced
+    them. `prefix` is prepended with an underscore (e.g. split name) when
+    callers want run ids grouped/sortable by split."""
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    commit = _git_commit()
+    short_commit = commit[:7] if commit else "nogit"
+    stem = f"{ts}_{short_commit}"
+    return f"{prefix}_{stem}" if prefix else stem
+
+
+def collect_run_metadata(benchmark_path: Path, n_questions: int,
+                         environment_warnings: list[str] | None = None) -> dict:
+    """`environment_warnings` (Phase 4E): caller-supplied list of non-fatal
+    environment conditions that affect how this run's numbers should be
+    read — e.g. "Neo4j unavailable, live-graph checks skipped" or
+    "tests/phase4b1_test_* ignored (permission denied)". Kept as free-text
+    strings (not a fixed enum) since new callers should be able to add a
+    warning without needing a schema change here."""
     all_questions = None
     try:
         all_questions = len(
@@ -135,7 +177,9 @@ def collect_run_metadata(benchmark_path: Path, n_questions: int) -> dict:
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": _git_commit(),
+        "git_branch": _git_branch(),
         "git_worktree_dirty": _git_dirty(),
+        "environment_warnings": list(environment_warnings) if environment_warnings else [],
         # llm_model kept for backward compatibility with earlier result
         # files; llm_model_actual/llm_model_configured are the fields that
         # should be used going forward (Phase 4B-1: an unset LLM_MODEL was
@@ -171,8 +215,10 @@ def collect_run_metadata(benchmark_path: Path, n_questions: int) -> dict:
 
 
 def save_run_metadata(path: Path, benchmark_path: Path, n_questions: int,
-                      extra: dict | None = None) -> dict:
-    metadata = collect_run_metadata(benchmark_path, n_questions)
+                      extra: dict | None = None,
+                      environment_warnings: list[str] | None = None) -> dict:
+    metadata = collect_run_metadata(benchmark_path, n_questions,
+                                    environment_warnings=environment_warnings)
     if extra:
         metadata.update(extra)
     path.parent.mkdir(parents=True, exist_ok=True)

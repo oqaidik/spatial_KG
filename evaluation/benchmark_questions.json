@@ -33,6 +33,17 @@
           ]
         ]
       },
+      "gold_causal_nodes": ["VIOL_R4"],
+      "gold_causal_paths": [
+        [
+          "Room:R4",
+          "HAS_VIOLATION",
+          "Violation:VIOL_R4",
+          "SUPPORTED_BY_FACT",
+          "Room:R4"
+        ]
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": true,
         "requires_graph_context": true,
@@ -852,6 +863,7 @@
       "question_type": "insufficient_evidence",
       "reasoning_type": "unanswerable",
       "expected_answer_short": "Insufficient evidence: there is no garage in the graph and no parking requirement in the corpus.",
+      "unanswerable_reason": "requirement_not_in_corpus",
       "gold_evidence": {
         "rooms": [],
         "requirements": [],
@@ -874,6 +886,7 @@
       "question_type": "insufficient_evidence",
       "reasoning_type": "unanswerable",
       "expected_answer_short": "Insufficient evidence: the graph contains no Window nodes or glazing measurements for the bedroom.",
+      "unanswerable_reason": "no_matching_property_in_graph",
       "gold_evidence": {
         "rooms": [],
         "requirements": [],
@@ -896,6 +909,7 @@
       "question_type": "insufficient_evidence",
       "reasoning_type": "unanswerable",
       "expected_answer_short": "Insufficient evidence: the sample building has only a ground floor; no second floor exists in the graph.",
+      "unanswerable_reason": "no_matching_layout",
       "gold_evidence": {
         "rooms": [],
         "requirements": [],
@@ -985,6 +999,13 @@
           }
         ]
       },
+      "gold_negative_facts": [
+        {
+          "type": "checked_all_violations",
+          "result": "no_encoded_violations_found"
+        }
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": false,
         "requires_graph_context": true,
@@ -1204,6 +1225,25 @@
           ]
         ]
       },
+      "gold_causal_nodes": ["VIOL_L3_R3"],
+      "gold_causal_paths": [
+        [
+          "Room:L3_R3",
+          "HAS_VIOLATION",
+          "Violation:VIOL_L3_R3",
+          "SUPPORTED_BY_FACT",
+          "Room:L3_R2"
+        ]
+      ],
+      "gold_negative_facts": [
+        {
+          "type": "absent_adjacency",
+          "room_a": "L3_R3",
+          "room_b": "L3_R2",
+          "expected": false
+        }
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": true,
         "requires_graph_context": true,
@@ -1350,6 +1390,7 @@
       "question_type": "insufficient_evidence",
       "reasoning_type": "unanswerable",
       "expected_answer_short": "Insufficient evidence: there is no balcony in the graph and no balcony requirement in the corpus.",
+      "unanswerable_reason": "requirement_not_in_corpus",
       "gold_evidence": {
         "rooms": [],
         "requirements": [],
@@ -1396,6 +1437,25 @@
           ]
         ]
       },
+      "gold_causal_nodes": ["VIOL_L4_R5"],
+      "gold_causal_paths": [
+        [
+          "Room:L4_R5",
+          "HAS_VIOLATION",
+          "Violation:VIOL_L4_R5",
+          "SUPPORTED_BY_FACT",
+          "Room:L4_R3"
+        ]
+      ],
+      "gold_negative_facts": [
+        {
+          "type": "absent_adjacency",
+          "room_a": "L4_R5",
+          "room_b": "L4_R3",
+          "expected": false
+        }
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": true,
         "requires_graph_context": true,
@@ -1745,6 +1805,7 @@
       "question_type": "insufficient_evidence",
       "reasoning_type": "unanswerable",
       "expected_answer_short": "Insufficient evidence: the graph stores no ceiling heights.",
+      "unanswerable_reason": "no_matching_property_in_graph",
       "gold_evidence": {
         "rooms": [],
         "requirements": [],
@@ -1791,6 +1852,17 @@
           ]
         ]
       },
+      "gold_causal_nodes": ["VIOL_L6_R4"],
+      "gold_causal_paths": [
+        [
+          "Room:L6_R4",
+          "HAS_VIOLATION",
+          "Violation:VIOL_L6_R4",
+          "SUPPORTED_BY_FACT",
+          "Room:L6_R4"
+        ]
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": true,
         "requires_graph_context": true,
@@ -2084,6 +2156,13 @@
           }
         ]
       },
+      "gold_negative_facts": [
+        {
+          "type": "checked_all_violations",
+          "result": "no_encoded_violations_found"
+        }
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": false,
         "requires_graph_context": true,
@@ -2171,6 +2250,7 @@
       "question_type": "insufficient_evidence",
       "reasoning_type": "unanswerable",
       "expected_answer_short": "Insufficient evidence: the graph contains no acoustic/insulation properties.",
+      "unanswerable_reason": "no_matching_property_in_graph",
       "gold_evidence": {
         "rooms": [],
         "requirements": [],
@@ -2455,6 +2535,13 @@
           }
         ]
       },
+      "gold_negative_facts": [
+        {
+          "type": "checked_all_violations",
+          "result": "no_encoded_violations_found"
+        }
+      ],
+      "expected_decision": "answer",
       "expected_capabilities": {
         "requires_text_context": false,
         "requires_graph_context": true,

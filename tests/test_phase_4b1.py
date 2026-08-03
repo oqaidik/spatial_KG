@@ -129,16 +129,24 @@ class TestThresholdAblationDefaultSplit:
 
 class TestHybridAblationParsing:
     def test_variant_list_is_stable_and_nonempty(self):
+        # Phase 4E: run_hybrid_ablation.py was rewritten in place with a new
+        # variant set (`full_hybrid` -> `full_hybrid_graphrag`); see the
+        # decision log at the top of that module for why it was renamed
+        # rather than left alongside a second script.
         from evaluation.run_hybrid_ablation import VARIANTS
 
-        assert "full_hybrid" in VARIANTS
+        assert "full_hybrid_graphrag" in VARIANTS
         assert len(VARIANTS) >= 5
 
     def test_results_json_parses_into_rows_if_present(self):
-        results_path = ROOT / "evaluation" / "results" / "hybrid_ablation_results.json"
-        if not results_path.exists():
+        # Phase 4E: results now live under evaluation/results/ablation/<run_id>/,
+        # not a flat evaluation/results/hybrid_ablation_results.json.
+        ablation_dir = ROOT / "evaluation" / "results" / "ablation"
+        if not ablation_dir.exists():
             pytest.skip("hybrid ablation has not been run yet")
-        data = json.loads(results_path.read_text(encoding="utf-8"))
+        run_dirs = sorted(ablation_dir.glob("*/results.json"))
+        if not run_dirs:
+            pytest.skip("hybrid ablation has not been run yet")
+        data = json.loads(run_dirs[-1].read_text(encoding="utf-8"))
         assert "variants" in data
-        variant_names = {row["variant"] for row in data["variants"]}
-        assert "full_hybrid" in variant_names
+        assert "full_hybrid_graphrag" in data["variants"]

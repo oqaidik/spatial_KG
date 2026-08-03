@@ -33,6 +33,20 @@ BENCHMARK_PATH = ROOT / "evaluation" / "benchmark_questions.json"
 REQUIRED_FIELDS = ["question_id", "question", "question_type", "gold_evidence"]
 VALID_SPLITS = {"dev", "test", "stress", "diagnostic"}
 
+# Phase 4E: repo-wide flag that the `test` split is currently retired/empty
+# (Q069-Q080 were moved to `diagnostic` after Phase 4D found they'd been
+# inspected and had influenced routing/code changes — see
+# docs/heldout_evaluation_protocol.md). While this is True, ANY question
+# with split="test" is a CRITICAL failure: it would silently reintroduce a
+# "held-out" set that was never actually held out from development. Flip
+# this to False only when a genuinely fresh, never-inspected test split has
+# been authored (see the protocol doc for the authoring rules).
+TEST_SPLIT_PENDING = True
+
+CAUSAL_FIELDS = ["gold_causal_nodes", "gold_causal_paths", "gold_negative_facts"]
+NEGATIVE_FACT_TYPES = {"absent_adjacency", "absent_connection", "checked_all_violations"}
+EXPECTED_DECISIONS = {"answer", "partial_answer", "insufficient_evidence"}
+
 
 class Report:
     def __init__(self):
@@ -147,6 +161,31 @@ def check_question(q: dict, index: dict, report: Report, seen_ids: set) -> None:
     elif split is None:
         report.warn(f"{qid}: no 'split' field assigned")
 
+    # Phase 4E: the `test` split must stay empty/pending (docs/
+    # heldout_evaluation_protocol.md) until an external, untouched benchmark
+    # file is supplied. A `test`-tagged question appearing while
+    # TEST_SPLIT_PENDING is True means either fabricated held-out data or a
+    # forgotten flag flip — both are CRITICAL.
+    if split == "test" and TEST_SPLIT_PENDING:
+        report.crit(
+            f"{qid}: split='test' but TEST_SPLIT_PENDING is True — the held-out "
+            "test split must stay empty until an external benchmark file is "
+            "supplied (docs/heldout_evaluation_protocol.md). Either this "
+            "question should not be split='test', or TEST_SPLIT_PENDING needs "
+            "to be deliberately flipped by someone who has confirmed the split "
+            "is genuinely externally sourced."
+        )
+
+    # Phase 4E: diagnostic questions must carry retirement provenance so it's
+    # structurally obvious (not just documentation) that they were pulled out
+    # of held-out treatment because they were inspected/used to change code.
+    if split == "diagnostic" and not q.get("test_paraphrase_of") and not q.get("diagnostic_reason"):
+        report.warn(
+            f"{qid}: split='diagnostic' but has no 'test_paraphrase_of' or "
+            "'diagnostic_reason' provenance field explaining why it was "
+            "retired from held-out treatment"
+        )
+
     layout_id = q.get("layout_id")
     from kg_builder.layout_dataset import DEFAULT_LAYOUT_ID
     effective_layout = layout_id or DEFAULT_LAYOUT_ID
@@ -215,6 +254,21 @@ def check_question(q: dict, index: dict, report: Report, seen_ids: set) -> None:
     if is_unanswerable and not gold_categories_empty:
         report.crit(f"{qid}: question_type=insufficient_evidence but gold_evidence is nonempty")
 
+    # Phase 4E: unanswerable questions must carry an explicit machine-readable
+    # reason, not just empty gold evidence — a validator/reader shouldn't have
+    # to guess WHY a question is unanswerable from the absence of data alone.
+    if is_unanswerable and not q.get("unanswerable_reason"):
+        report.crit(
+            f"{qid}: question_type=insufficient_evidence but no "
+            "'unanswerable_reason' field (e.g. 'no_matching_layout', "
+            "'requirement_not_in_corpus', 'ambiguous_room_reference')"
+        )
+    if not is_unanswerable and q.get("unanswerable_reason"):
+        report.warn(
+            f"{qid}: has 'unanswerable_reason' but question_type is not "
+            "insufficient_evidence — field looks misplaced"
+        )
+
     # Answerable + empty gold must be explicit negative-evidence/closed-world.
     if not is_unanswerable and gold_categories_empty:
         if not gold.get("negative_evidence"):
@@ -225,6 +279,90 @@ def check_question(q: dict, index: dict, report: Report, seen_ids: set) -> None:
                 "gold_evidence.negative_evidence explaining the closed-world "
                 "expectation"
             )
+
+    # ------------------------------------------------------------------
+    # Phase 4E: structural validation of the optional causal gold fields.
+    # These are additive to gold_evidence — most questions won't have them.
+    # ------------------------------------------------------------------
+    gold_causal_nodes = q.get("gold_causal_nodes")
+    if gold_causal_nodes is not None:
+        if not isinstance(gold_causal_nodes, list):
+            report.crit(f"{qid}: gold_causal_nodes must be a list")
+        else:
+            violation_ids = {
+                v["violation_id"]
+                for layout_idx_id, spec in LAYOUTS.items()
+                for v in spec.get("violations", [])
+            }
+            for vid in gold_causal_nodes:
+                if vid not in violation_ids:
+                    report.crit(
+                        f"{qid}: gold_causal_nodes references unknown "
+                        f"Violation id '{vid}'"
+                    )
+
+    gold_causal_paths = q.get("gold_causal_paths")
+    if gold_causal_paths is not None:
+        if not isinstance(gold_causal_paths, list):
+            report.crit(f"{qid}: gold_causal_paths must be a list")
+        else:
+            for path in gold_causal_paths:
+                if not isinstance(path, list) or len(path) < 3 or len(path) % 2 == 0:
+                    report.crit(f"{qid}: malformed gold_causal_path {path}")
+                    continue
+                for i in range(0, len(path) - 2, 2):
+                    from_label, from_id = _parse_path_node(path[i])
+                    rel = path[i + 1]
+                    to_label, to_id = _parse_path_node(path[i + 2])
+                    edge = (from_label, from_id, rel, to_label, to_id)
+                    if edge not in layout_idx["edges"]:
+                        report.crit(
+                            f"{qid}: gold_causal_path edge {edge} does not "
+                            f"exist in layout '{effective_layout}'"
+                        )
+                if not any(tok.startswith("Violation:") for tok in path[0::2]):
+                    report.crit(
+                        f"{qid}: gold_causal_path {path} does not pass "
+                        "through any Violation: node — causal paths must "
+                        "involve the violation-evidence layer, otherwise "
+                        "use gold_evidence.reasoning_paths instead"
+                    )
+
+    gold_negative_facts = q.get("gold_negative_facts")
+    if gold_negative_facts is not None:
+        if not isinstance(gold_negative_facts, list):
+            report.crit(f"{qid}: gold_negative_facts must be a list")
+        else:
+            for nf in gold_negative_facts:
+                if not isinstance(nf, dict) or "type" not in nf:
+                    report.crit(f"{qid}: malformed gold_negative_facts entry {nf}")
+                    continue
+                if nf["type"] not in NEGATIVE_FACT_TYPES:
+                    report.crit(
+                        f"{qid}: gold_negative_facts entry has unknown type "
+                        f"'{nf['type']}' (expected one of {sorted(NEGATIVE_FACT_TYPES)})"
+                    )
+                elif nf["type"] in ("absent_adjacency", "absent_connection"):
+                    if "room_a" not in nf or "room_b" not in nf:
+                        report.crit(
+                            f"{qid}: {nf['type']} negative fact missing "
+                            "room_a/room_b"
+                        )
+                    else:
+                        for rid in (nf["room_a"], nf["room_b"]):
+                            if rid not in layout_idx["rooms"]:
+                                report.crit(
+                                    f"{qid}: gold_negative_facts room "
+                                    f"'{rid}' does not exist in layout "
+                                    f"'{effective_layout}'"
+                                )
+
+    expected_decision = q.get("expected_decision")
+    if expected_decision is not None and expected_decision not in EXPECTED_DECISIONS:
+        report.crit(
+            f"{qid}: expected_decision '{expected_decision}' not one of "
+            f"{sorted(EXPECTED_DECISIONS)}"
+        )
 
 
 # ---------------------------------------------------------------------------

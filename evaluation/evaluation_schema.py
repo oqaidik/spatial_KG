@@ -51,6 +51,56 @@ ANSWER_METRICS = [
     "unknown_citation_count",
 ]
 
+# Phase 4E: optional causal-evidence gold fields. Additive to gold_evidence
+# (rooms/requirements/regulation_clauses/document_chunks/reasoning_paths) —
+# a question may carry any subset of these; absence means "not scored on
+# causal metrics", not "no violation". See evaluation/causal_metrics.py and
+# docs/heldout_evaluation_protocol.md.
+#
+# gold_causal_nodes: list[str] of Violation node ids the answer must cite
+#   (e.g. ["VIOL_R4"]).
+# gold_causal_paths: list[list[str]], same node/relation-alternating shape
+#   as gold_evidence.reasoning_paths, but restricted to paths that pass
+#   through a Violation node (e.g. Room->HAS_VIOLATION->Violation->
+#   SUPPORTED_BY_FACT->Room).
+# gold_negative_facts: list[dict] typed negative facts for absent-edge
+#   violations or closed-world "nothing wrong" checks, e.g.
+#   {"type": "absent_adjacency", "room_a": "...", "room_b": "...",
+#    "expected": false} or
+#   {"type": "checked_all_violations", "result": "no_encoded_violations_found"}.
+# expected_decision: one of "answer" | "partial_answer" | "insufficient_evidence"
+#   — matches the retrieval_confidence["decision"] vocabulary produced by
+#   retrieval/hybrid_graphrag.py score_retrieval_confidence (NOT a separate
+#   "violation_found"/"no_violation" vocabulary — decision_accuracy in
+#   evaluation/causal_metrics.py compares directly against that field, so
+#   this constant must stay in sync with evaluation/validate_benchmark.py's
+#   EXPECTED_DECISIONS and with the actual decision values the pipeline
+#   emits).
+# unanswerable_reason: required when question_type == "insufficient_evidence";
+#   short machine-readable reason category, e.g. "no_matching_layout",
+#   "requirement_not_in_corpus", "ambiguous_room_reference".
+CAUSAL_GOLD_FIELDS = [
+    "gold_causal_nodes",
+    "gold_causal_paths",
+    "gold_negative_facts",
+    "expected_decision",
+    "unanswerable_reason",
+]
+EXPECTED_DECISIONS = ["answer", "partial_answer", "insufficient_evidence"]
+NEGATIVE_FACT_TYPES = ["absent_adjacency", "absent_connection", "checked_all_violations"]
+
+CAUSAL_METRICS = [
+    "causal_node_precision",
+    "causal_node_recall",
+    "causal_path_precision",
+    "causal_path_recall",
+    "negative_fact_precision",
+    "negative_fact_recall",
+    "decision_accuracy",
+    "valid_case_support_rate",
+    "causal_explanation_coverage",
+]
+
 METHOD_NAMES = [
     "cypher_only_retrieval",
     "vector_only_retrieval",
