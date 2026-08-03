@@ -1,0 +1,8 @@
+variant,evidence_precision,evidence_recall,evidence_f1,reasoning_path_hit_rate,vector_chunk_precision,vector_chunk_recall,graph_entity_precision,graph_entity_recall,micro_f1,causal_causal_node_precision,causal_causal_node_recall,causal_causal_path_precision,causal_causal_path_recall,causal_negative_fact_precision,causal_negative_fact_recall,causal_decision_accuracy,causal_causal_explanation_coverage,abstention_abstention_rate,abstention_correct_abstention_rate,abstention_false_abstention_rate,abstention_over_answer_rate,abstention_answer_coverage_rate,abstention_n_unanswerable,abstention_n_answerable
+vector_only_retrieval,0.125,0.1389,0.1508,0.0,0.125,0.75,0.0,0.0,0.1364,,,,,1.0,1.0,0.0,,0.75,1.0,0.7143,0.0,0.2857,1,7
+cypher_only_retrieval,0.8333,0.7083,0.7619,0.0,0.0,0.0,0.8333,0.8333,0.8235,0.0,,,,1.0,1.0,0.0,,0.125,1.0,0.0,0.0,1.0,1,7
+graph_only_with_entity_linking,0.3837,0.5694,0.4669,0.6,0.0,0.0,0.3837,0.6667,0.4444,0.0,,0.0,,1.0,1.0,0.0,,0.25,0.0,0.2857,1.0,0.7143,1,7
+hybrid_without_entity_linking,0.2594,0.7083,0.4385,0.6,0.125,0.75,0.3837,0.6667,0.3768,0.0,,0.0,,1.0,1.0,1.0,,0.25,0.0,0.2857,1.0,0.7143,1,7
+hybrid_without_vector_chunks,0.3837,0.5694,0.4669,0.6,0.0,0.0,0.3837,0.6667,0.4444,0.0,,0.0,,1.0,1.0,0.0,,0.25,0.0,0.2857,1.0,0.7143,1,7
+hybrid_without_causal_paths,0.2413,0.7083,0.4101,0.6,0.125,0.75,0.3551,0.6667,0.3514,,,0.0,,1.0,1.0,1.0,,0.25,0.0,0.2857,1.0,0.7143,1,7
+full_hybrid_graphrag,0.2413,0.7083,0.4101,0.6,0.125,0.75,0.3551,0.6667,0.3514,0.0,,0.0,,1.0,1.0,1.0,,0.25,0.0,0.2857,1.0,0.7143,1,7

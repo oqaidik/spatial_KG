@@ -1,0 +1,4754 @@
+{
+  "run_metadata": {
+    "timestamp_utc": "2026-08-03T13:06:35.792059+00:00",
+    "git_commit": "fc1a150dc923846740da93da49c1050a4fc1f1d5",
+    "git_branch": "phase-4e-heldout-and-causal-eval",
+    "git_worktree_dirty": true,
+    "environment_warnings": [],
+    "llm_provider": "mock",
+    "llm_model": "mock",
+    "llm_model_actual": "mock",
+    "llm_model_configured": null,
+    "llm_model_default_used": true,
+    "benchmark_file": "evaluation\\benchmark_questions.json",
+    "benchmark_file_hash": "13b1964a203a2e87",
+    "regulation_corpus_hash": "4e4bb417493d2e16",
+    "prompt_hash": "a5dc98f409d936e6",
+    "source_hashes": {
+      "retrieval/hybrid_graphrag.py": "c5e8abb6a5795c38",
+      "retrieval/cypher_retrieval.py": "43f7a8e439621f13",
+      "retrieval/vector_rag.py": "354644dca8b2a872",
+      "llm/answer_generation.py": "204b4fb4a5c54041",
+      "llm/prompt_templates.py": "a5dc98f409d936e6",
+      "llm/providers.py": "f83f2d2a30abcdb4"
+    },
+    "n_benchmark_questions": 8,
+    "n_benchmark_questions_total": 80,
+    "is_partial_run": true,
+    "layout_count": 5,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "vector_index_name": "document_chunk_embedding",
+    "dependency_versions": {
+      "neo4j": "6.2.0",
+      "sentence_transformers": "5.6.0",
+      "anthropic": "0.120.2"
+    },
+    "config": {
+      "HYBRID_CONFIDENCE_THRESHOLD": 0.6,
+      "HYBRID_PARTIAL_THRESHOLD": 0.35,
+      "VECTOR_SCORE_THRESHOLD": 0.7,
+      "ENABLE_HYBRID_ABSTENTION": true
+    },
+    "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "split": "stress",
+    "run_id": "stress_20260803T130635Z_fc1a150"
+  },
+  "variants": {
+    "vector_only_retrieval": {
+      "aggregates": {
+        "evidence_precision": 0.125,
+        "evidence_recall": 0.1389,
+        "evidence_f1": 0.1508,
+        "reasoning_path_hit_rate": 0.0,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.0,
+        "graph_entity_recall": 0.0,
+        "micro_f1": 0.1364
+      },
+      "causal_aggregates": {
+        "causal_node_precision": null,
+        "causal_node_recall": null,
+        "causal_path_precision": null,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 0.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.75,
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.7143,
+        "over_answer_rate": 0.0,
+        "answer_coverage_rate": 0.2857,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.2063,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.2063,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    },
+    "cypher_only_retrieval": {
+      "aggregates": {
+        "evidence_precision": 0.8333,
+        "evidence_recall": 0.7083,
+        "evidence_f1": 0.7619,
+        "reasoning_path_hit_rate": 0.0,
+        "vector_chunk_precision": 0.0,
+        "vector_chunk_recall": 0.0,
+        "graph_entity_precision": 0.8333,
+        "graph_entity_recall": 0.8333,
+        "micro_f1": 0.8235
+      },
+      "causal_aggregates": {
+        "causal_node_precision": 0.0,
+        "causal_node_recall": null,
+        "causal_path_precision": null,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 0.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.125,
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.0,
+        "over_answer_rate": 0.0,
+        "answer_coverage_rate": 1.0,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.8571,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.619,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 1.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.8571,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.8571,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.8571,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 1.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.619,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    },
+    "graph_only_with_entity_linking": {
+      "aggregates": {
+        "evidence_precision": 0.3837,
+        "evidence_recall": 0.5694,
+        "evidence_f1": 0.4669,
+        "reasoning_path_hit_rate": 0.6,
+        "vector_chunk_precision": 0.0,
+        "vector_chunk_recall": 0.0,
+        "graph_entity_precision": 0.3837,
+        "graph_entity_recall": 0.6667,
+        "micro_f1": 0.4444
+      },
+      "causal_aggregates": {
+        "causal_node_precision": 0.0,
+        "causal_node_recall": null,
+        "causal_path_precision": 0.0,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 0.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.25,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.2857,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.7143,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.7857,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.4444,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.4444,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.7857,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    },
+    "hybrid_without_entity_linking": {
+      "aggregates": {
+        "evidence_precision": 0.2594,
+        "evidence_recall": 0.7083,
+        "evidence_f1": 0.4385,
+        "reasoning_path_hit_rate": 0.6,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.3837,
+        "graph_entity_recall": 0.6667,
+        "micro_f1": 0.3768
+      },
+      "causal_aggregates": {
+        "causal_node_precision": 0.0,
+        "causal_node_recall": null,
+        "causal_path_precision": 0.0,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 1.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.25,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.2857,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.7143,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.6707,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.3333,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.3333,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.6707,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    },
+    "hybrid_without_vector_chunks": {
+      "aggregates": {
+        "evidence_precision": 0.3837,
+        "evidence_recall": 0.5694,
+        "evidence_f1": 0.4669,
+        "reasoning_path_hit_rate": 0.6,
+        "vector_chunk_precision": 0.0,
+        "vector_chunk_recall": 0.0,
+        "graph_entity_precision": 0.3837,
+        "graph_entity_recall": 0.6667,
+        "micro_f1": 0.4444
+      },
+      "causal_aggregates": {
+        "causal_node_precision": 0.0,
+        "causal_node_recall": null,
+        "causal_path_precision": 0.0,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 0.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.25,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.2857,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.7143,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.7857,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.4444,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.4444,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.7857,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    },
+    "hybrid_without_causal_paths": {
+      "aggregates": {
+        "evidence_precision": 0.2413,
+        "evidence_recall": 0.7083,
+        "evidence_f1": 0.4101,
+        "reasoning_path_hit_rate": 0.6,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.3551,
+        "graph_entity_recall": 0.6667,
+        "micro_f1": 0.3514
+      },
+      "causal_aggregates": {
+        "causal_node_precision": null,
+        "causal_node_recall": null,
+        "causal_path_precision": 0.0,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 1.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.25,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.2857,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.7143,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.6139,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.3333,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.3333,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.6139,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    },
+    "full_hybrid_graphrag": {
+      "aggregates": {
+        "evidence_precision": 0.2413,
+        "evidence_recall": 0.7083,
+        "evidence_f1": 0.4101,
+        "reasoning_path_hit_rate": 0.6,
+        "vector_chunk_precision": 0.125,
+        "vector_chunk_recall": 0.75,
+        "graph_entity_precision": 0.3551,
+        "graph_entity_recall": 0.6667,
+        "micro_f1": 0.3514
+      },
+      "causal_aggregates": {
+        "causal_node_precision": 0.0,
+        "causal_node_recall": null,
+        "causal_path_precision": 0.0,
+        "causal_path_recall": null,
+        "negative_fact_precision": 1.0,
+        "negative_fact_recall": 1.0,
+        "decision_accuracy": 1.0,
+        "causal_explanation_coverage": null
+      },
+      "abstention": {
+        "abstention_rate": 0.25,
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.2857,
+        "over_answer_rate": 1.0,
+        "answer_coverage_rate": 0.7143,
+        "n_unanswerable": 1,
+        "n_answerable": 7
+      },
+      "by_layout": {
+        "layout_accessibility_issue": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_invalid_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.6139,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.3333,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "layout_invalid_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "layout_valid_compact": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      },
+      "by_violation_type": {
+        "bedroom_privacy": {
+          "n_questions": 1,
+          "evidence_f1": 0.2857,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "door_width": {
+          "n_questions": 1,
+          "evidence_f1": 0.0,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        },
+        "kitchen_adjacency": {
+          "n_questions": 1,
+          "evidence_f1": 0.3333,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "minimum_bedroom_area": {
+          "n_questions": 4,
+          "evidence_f1": 0.6139,
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null
+        },
+        "none": {
+          "n_questions": 1,
+          "evidence_f1": null,
+          "causal_node_precision": null,
+          "causal_node_recall": null
+        }
+      }
+    }
+  },
+  "per_question": {
+    "vector_only_retrieval": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 1,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.3333333333333333,
+          "evidence_recall": 0.25,
+          "evidence_f1": 0.28571428571428575,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_08"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 1,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.3333333333333333,
+          "evidence_recall": 0.25,
+          "evidence_f1": 0.28571428571428575,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_05",
+              "CHUNK_06",
+              "CHUNK_09"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 2
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_02",
+              "CHUNK_05"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_06",
+              "CHUNK_07",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 0.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 3
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_05",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 1,
+            "retrieved": 3,
+            "gold": 3
+          },
+          "evidence_precision": 0.3333333333333333,
+          "evidence_recall": 0.3333333333333333,
+          "evidence_f1": 0.3333333333333333,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_02",
+              "CHUNK_05",
+              "CHUNK_06"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ],
+    "cypher_only_retrieval": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 0.75,
+          "evidence_f1": 0.8571428571428571,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 0.75,
+          "evidence_f1": 0.8571428571428571,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "L5_R4"
+            ],
+            "requirements": [
+              "REQ_PRIVACY"
+            ],
+            "regulation_clauses": [
+              "CL_PRIVACY"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 2,
+            "gold": 2
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 1.0,
+          "evidence_f1": 1.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "L3_R2",
+              "L3_R3"
+            ],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 0
+          },
+          "evidence_precision": null,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "vacuous_no_gold_no_retrieval",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 0.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 3
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 1.0,
+          "evidence_f1": 1.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 3
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "miss_no_retrieval",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 0
+          },
+          "evidence_precision": null,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "vacuous_no_gold_no_retrieval",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 0.75,
+          "evidence_f1": 0.8571428571428571,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "L6_R4"
+            ],
+            "requirements": [
+              "REQ_DOOR_WIDTH"
+            ],
+            "regulation_clauses": [
+              "CL_DOOR"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ],
+    "graph_only_with_entity_linking": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 0.75,
+          "evidence_f1": 0.8571428571428571,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "miss_no_retrieval",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 7,
+            "gold": 2
+          },
+          "evidence_precision": 0.2857142857142857,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.4444444444444445,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.2857142857142857,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "L3_R1",
+              "L3_R2",
+              "L3_R3",
+              "L3_R4",
+              "L3_R5"
+            ],
+            "requirements": [
+              "REQ2"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R3",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "HAS_VIOLATION",
+                "Violation:VIOL_L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2"
+              ],
+              [
+                "Room:L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_KITCHEN"
+              ],
+              [
+                "Violation:VIOL_L3_R3",
+                "SUPPORTED_BY_FACT",
+                "Room:L3_R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 0
+          },
+          "evidence_precision": null,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "vacuous_no_gold_no_retrieval",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 0.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 3
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 1.0,
+          "evidence_f1": 1.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 5,
+            "gold": 3
+          },
+          "evidence_precision": 0.4,
+          "evidence_recall": 0.6666666666666666,
+          "evidence_f1": 0.5,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.4,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.125,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R3",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R3",
+                "CONNECTED_TO",
+                "Room:R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 7,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "CONNECTED_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "miss_no_retrieval",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ],
+    "hybrid_without_entity_linking": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 4,
+            "retrieved": 6,
+            "gold": 4
+          },
+          "evidence_precision": 0.6666666666666666,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.8,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_08"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 1,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.3333333333333333,
+          "evidence_recall": 0.25,
+          "evidence_f1": 0.28571428571428575,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_05",
+              "CHUNK_06",
+              "CHUNK_09"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 10,
+            "gold": 2
+          },
+          "evidence_precision": 0.2,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.33333333333333337,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.2857142857142857,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "L3_R1",
+              "L3_R2",
+              "L3_R3",
+              "L3_R4",
+              "L3_R5"
+            ],
+            "requirements": [
+              "REQ2"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_02",
+              "CHUNK_05"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R3",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "HAS_VIOLATION",
+                "Violation:VIOL_L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2"
+              ],
+              [
+                "Room:L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_KITCHEN"
+              ],
+              [
+                "Violation:VIOL_L3_R3",
+                "SUPPORTED_BY_FACT",
+                "Room:L3_R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_06",
+              "CHUNK_07",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 1.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 6,
+            "gold": 3
+          },
+          "evidence_precision": 0.5,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.6666666666666666,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_05",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 8,
+            "gold": 3
+          },
+          "evidence_precision": 0.375,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.5454545454545454,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.4,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.125,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_02",
+              "CHUNK_05",
+              "CHUNK_06"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R3",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R3",
+                "CONNECTED_TO",
+                "Room:R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 10,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "CONNECTED_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ],
+    "hybrid_without_vector_chunks": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 0.75,
+          "evidence_f1": 0.8571428571428571,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "miss_no_retrieval",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 7,
+            "gold": 2
+          },
+          "evidence_precision": 0.2857142857142857,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.4444444444444445,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.2857142857142857,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "L3_R1",
+              "L3_R2",
+              "L3_R3",
+              "L3_R4",
+              "L3_R5"
+            ],
+            "requirements": [
+              "REQ2"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R3",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "HAS_VIOLATION",
+                "Violation:VIOL_L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2"
+              ],
+              [
+                "Room:L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_KITCHEN"
+              ],
+              [
+                "Violation:VIOL_L3_R3",
+                "SUPPORTED_BY_FACT",
+                "Room:L3_R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 0
+          },
+          "evidence_precision": null,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "vacuous_no_gold_no_retrieval",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 0.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 3,
+            "gold": 3
+          },
+          "evidence_precision": 1.0,
+          "evidence_recall": 1.0,
+          "evidence_f1": 1.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 5,
+            "gold": 3
+          },
+          "evidence_precision": 0.4,
+          "evidence_recall": 0.6666666666666666,
+          "evidence_f1": 0.5,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.4,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.125,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R3",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R3",
+                "CONNECTED_TO",
+                "Room:R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 7,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": null,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "CONNECTED_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 0,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "miss_no_retrieval",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ],
+    "hybrid_without_causal_paths": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 4,
+            "retrieved": 6,
+            "gold": 4
+          },
+          "evidence_precision": 0.6666666666666666,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.8,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 1.0,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_08"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 1,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.3333333333333333,
+          "evidence_recall": 0.25,
+          "evidence_f1": 0.28571428571428575,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_05",
+              "CHUNK_06",
+              "CHUNK_09"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 10,
+            "gold": 2
+          },
+          "evidence_precision": 0.2,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.33333333333333337,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.2857142857142857,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "L3_R1",
+              "L3_R2",
+              "L3_R3",
+              "L3_R4",
+              "L3_R5"
+            ],
+            "requirements": [
+              "REQ2"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_02",
+              "CHUNK_05"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R3",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_KITCHEN"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_06",
+              "CHUNK_07",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 1.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 6,
+            "gold": 3
+          },
+          "evidence_precision": 0.5,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.6666666666666666,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 1.0,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_05",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 13,
+            "gold": 3
+          },
+          "evidence_precision": 0.23076923076923078,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.375,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.2,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.125,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ2",
+              "REQ3",
+              "REQ_PRIVACY"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN",
+              "CL_PRIVACY"
+            ],
+            "document_chunks": [
+              "CHUNK_02",
+              "CHUNK_05",
+              "CHUNK_06"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R3",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R3",
+                "CONNECTED_TO",
+                "Room:R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 10,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "CONNECTED_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ],
+    "full_hybrid_graphrag": [
+      {
+        "question_id": "Q061",
+        "retrieval": {
+          "counts": {
+            "true_positives": 4,
+            "retrieved": 6,
+            "gold": 4
+          },
+          "evidence_precision": 0.6666666666666666,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.8,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_08"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q062",
+        "retrieval": {
+          "counts": {
+            "true_positives": 1,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.3333333333333333,
+          "evidence_recall": 0.25,
+          "evidence_f1": 0.28571428571428575,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_05",
+              "CHUNK_06",
+              "CHUNK_09"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q063",
+        "retrieval": {
+          "counts": {
+            "true_positives": 2,
+            "retrieved": 10,
+            "gold": 2
+          },
+          "evidence_precision": 0.2,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.33333333333333337,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.2857142857142857,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "L3_R1",
+              "L3_R2",
+              "L3_R3",
+              "L3_R4",
+              "L3_R5"
+            ],
+            "requirements": [
+              "REQ2"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_02",
+              "CHUNK_05"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "ADJACENT_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R4"
+              ],
+              [
+                "Room:L3_R2",
+                "CONNECTED_TO",
+                "Room:L3_R5"
+              ],
+              [
+                "Room:L3_R3",
+                "ADJACENT_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "CONNECTED_TO",
+                "Room:L3_R1"
+              ],
+              [
+                "Room:L3_R3",
+                "HAS_VIOLATION",
+                "Violation:VIOL_L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2"
+              ],
+              [
+                "Room:L3_R3",
+                "VIOLATES",
+                "Requirement:REQ2",
+                "SUPPORTED_BY",
+                "RegulationClause:CL_KITCHEN"
+              ],
+              [
+                "Violation:VIOL_L3_R3",
+                "SUPPORTED_BY_FACT",
+                "Room:L3_R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q064",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": null,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": null,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_06",
+              "CHUNK_07",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": 1.0,
+          "negative_fact_recall": 1.0,
+          "decision_accuracy": 1.0,
+          "is_valid_case": true,
+          "valid_case_supported": true,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q065",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 6,
+            "gold": 3
+          },
+          "evidence_precision": 0.5,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.6666666666666666,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": 1.0,
+          "clause_hit_rate": 1.0,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 1.0,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.3333333333333333,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R4"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_05",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q066",
+        "retrieval": {
+          "counts": {
+            "true_positives": 3,
+            "retrieved": 13,
+            "gold": 3
+          },
+          "evidence_precision": 0.23076923076923078,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.375,
+          "evidence_case": "normal",
+          "room_hit_rate": 1.0,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": 1.0,
+          "reasoning_path_hit_rate": 1.0,
+          "vector_chunk_precision": 0.3333333333333333,
+          "vector_chunk_recall": 1.0,
+          "graph_entity_precision": 0.2,
+          "graph_entity_recall": 1.0,
+          "reasoning_path_precision": 0.125,
+          "reasoning_path_recall": 1.0,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ2",
+              "REQ3",
+              "REQ_PRIVACY"
+            ],
+            "regulation_clauses": [
+              "CL_KITCHEN",
+              "CL_PRIVACY"
+            ],
+            "document_chunks": [
+              "CHUNK_02",
+              "CHUNK_05",
+              "CHUNK_06"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R3",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R3",
+                "CONNECTED_TO",
+                "Room:R2"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q067",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 10,
+            "gold": 0
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": null,
+          "evidence_f1": null,
+          "evidence_case": "over_answer_no_gold",
+          "room_hit_rate": null,
+          "requirement_hit_rate": null,
+          "clause_hit_rate": null,
+          "document_chunk_hit_rate": null,
+          "reasoning_path_hit_rate": null,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": null,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": null,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": null,
+          "retrieved_evidence": {
+            "rooms": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "requirements": [
+              "REQ1"
+            ],
+            "regulation_clauses": [
+              "CL1"
+            ],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_07"
+            ],
+            "reasoning_paths": [
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R1"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R3"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R4"
+              ],
+              [
+                "Room:R2",
+                "CONNECTED_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "ADJACENT_TO",
+                "Room:R5"
+              ],
+              [
+                "Room:R4",
+                "CONNECTED_TO",
+                "Room:R2"
+              ],
+              [
+                "Room:R4",
+                "HAS_VIOLATION",
+                "Violation:VIOL_R4",
+                "VIOLATES",
+                "Requirement:REQ1"
+              ],
+              [
+                "Room:R4",
+                "VIOLATES",
+                "Requirement:REQ1",
+                "SUPPORTED_BY",
+                "RegulationClause:CL1"
+              ],
+              [
+                "Violation:VIOL_R4",
+                "SUPPORTED_BY_FACT",
+                "Room:R4"
+              ]
+            ]
+          }
+        },
+        "causal": {
+          "causal_node_precision": 0.0,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 1,
+          "causal_path_precision": 0.0,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      },
+      {
+        "question_id": "Q068",
+        "retrieval": {
+          "counts": {
+            "true_positives": 0,
+            "retrieved": 3,
+            "gold": 4
+          },
+          "evidence_precision": 0.0,
+          "evidence_recall": 0.0,
+          "evidence_f1": 0.0,
+          "evidence_case": "normal",
+          "room_hit_rate": 0.0,
+          "requirement_hit_rate": 0.0,
+          "clause_hit_rate": 0.0,
+          "document_chunk_hit_rate": 0.0,
+          "reasoning_path_hit_rate": 0.0,
+          "vector_chunk_precision": 0.0,
+          "vector_chunk_recall": 0.0,
+          "graph_entity_precision": 0.0,
+          "graph_entity_recall": 0.0,
+          "reasoning_path_precision": 0.0,
+          "reasoning_path_recall": 0.0,
+          "retrieved_evidence": {
+            "rooms": [],
+            "requirements": [],
+            "regulation_clauses": [],
+            "document_chunks": [
+              "CHUNK_01",
+              "CHUNK_06",
+              "CHUNK_10"
+            ],
+            "reasoning_paths": []
+          }
+        },
+        "causal": {
+          "causal_node_precision": null,
+          "causal_node_recall": null,
+          "causal_node_false_positives": 0,
+          "causal_path_precision": null,
+          "causal_path_recall": null,
+          "negative_fact_precision": null,
+          "negative_fact_recall": null,
+          "decision_accuracy": null,
+          "is_valid_case": false,
+          "valid_case_supported": null,
+          "causal_explanation_coverage": null,
+          "is_causal_question": false
+        }
+      }
+    ]
+  }
+}
