@@ -195,7 +195,19 @@ def _layout_violation_type(question: dict) -> str:
     from kg_builder.layout_dataset import DEFAULT_LAYOUT_ID, LAYOUTS
     layout_id = question.get("layout_id") or DEFAULT_LAYOUT_ID
     spec = LAYOUTS.get(layout_id, {})
-    return spec.get("violation_type", "unknown")
+    return _normalize_group_key(spec.get("violation_type", "unknown"))
+
+
+def _normalize_group_key(value) -> str:
+    """Coerce a grouping key (e.g. violation_type) to a sortable, reportable string.
+
+    Some layouts (valid, no-violation ones) carry violation_type=None in the
+    dataset itself; that's a legitimate label, not missing data, so it's
+    normalized here for grouping/sorting only — the source records are untouched.
+    """
+    if value is None or value == "":
+        return "none"
+    return str(value)
 
 
 def evaluate_variant(variant: str, questions: list[dict]) -> dict:
@@ -227,7 +239,7 @@ def evaluate_variant(variant: str, questions: list[dict]) -> dict:
             "abstained": is_abstention(result, result.get("answer", "")) if "error" not in result else False,
         })
 
-        layout_key = q.get("layout_id") or "layout_invalid_bedroom_area"
+        layout_key = _normalize_group_key(q.get("layout_id") or "layout_invalid_bedroom_area")
         by_layout.setdefault(layout_key, []).append(record)
         by_violation_type.setdefault(_layout_violation_type(q), []).append(record)
 
@@ -243,6 +255,9 @@ def evaluate_variant(variant: str, questions: list[dict]) -> dict:
     )
 
     def _group_summary(groups: dict) -> dict:
+        normalized: dict[str, list[dict]] = {}
+        for name, records in groups.items():
+            normalized.setdefault(_normalize_group_key(name), []).extend(records)
         return {
             name: {
                 "n_questions": len(records),
@@ -250,7 +265,7 @@ def evaluate_variant(variant: str, questions: list[dict]) -> dict:
                 "causal_node_precision": _avg(r["causal"].get("causal_node_precision") for r in records),
                 "causal_node_recall": _avg(r["causal"].get("causal_node_recall") for r in records),
             }
-            for name, records in sorted(groups.items())
+            for name, records in sorted(normalized.items())
         }
 
     aggregates = {k: _avg(r["retrieval"].get(k) for r in per_question) for k in FLAT_METRIC_KEYS}
